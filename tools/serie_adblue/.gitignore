@@ -1,0 +1,8 @@
+vo/raw/
+vo/takes/
+vo/f*/
+final/
+seg/
+seg_*.log
+comp/proof/
+__pycache__/

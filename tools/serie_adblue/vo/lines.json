@@ -1,0 +1,2815 @@
+{
+ "lines": [
+  {
+   "id": 0,
+   "show": "Pe dieselurile moderne, lângă rezervorul de motorină mai este unul: cel de AdBlue. Hai să vedem ce face, piesă cu piesă.",
+   "v": "Pe dieselurile moderne, lângă rezervorul de motorină mai este unul: cel de AdBlue. Hai să vedem ce face, piesă cu piesă.",
+   "kind": "hook",
+   "prompt": "[serious] Pe dieselurile moderne, lângă rezervorul de motorină mai este unul: cel de AdBlue. Hai să vedem ce face, piesă cu piesă."
+  },
+  {
+   "id": 1,
+   "show": "Motorul diesel arde cu aer în exces și la temperaturi mari. Așa se formează oxizii de azot.",
+   "v": "Motorul diesel arde cu aer în exces și la temperaturi mari. Așa se formează oxizii de azot.",
+   "kind": "row",
+   "prompt": "[calm] Motorul diesel arde cu aer în exces și la temperaturi mari. Așa se formează oxizii de azot."
+  },
+  {
+   "id": 2,
+   "show": "Euro 6, din 2014, le-a coborât limita la 80 de miligrame pe kilometru, cu peste jumătate față de Euro 5.",
+   "v": "Euro șase, din două mii paisprezece, le-a coborât limita la optzeci de miligrame pe kilometru, cu peste jumătate față de Euro cinci.",
+   "kind": "row",
+   "prompt": "[calm] Euro șase, din două mii paisprezece, le-a coborât limita la optzeci de miligrame pe kilometru, cu peste jumătate față de Euro cinci."
+  },
+  {
+   "id": 3,
+   "show": "Motorul singur nu mai ajunge. Oxizii de azot trebuie curățați pe evacuare.",
+   "v": "Motorul singur nu mai ajunge. Oxizii de azot trebuie curățați pe evacuare.",
+   "kind": "row",
+   "prompt": "[calm] Motorul singur nu mai ajunge. Oxizii de azot trebuie curățați pe evacuare."
+  },
+  {
+   "id": 4,
+   "show": "Asta face sistemul SCR, reducerea catalitică selectivă. Iar AdBlue-ul este lichidul de care are nevoie.",
+   "v": "Asta face sistemul es-ce-re, reducerea catalitică selectivă. Iar AdBlue-ul este lichidul de care are nevoie.",
+   "kind": "row",
+   "prompt": "[calm] Asta face sistemul es-ce-re, reducerea catalitică selectivă. Iar AdBlue-ul este lichidul de care are nevoie."
+  },
+  {
+   "id": 5,
+   "show": "Pe scurt: AdBlue-ul e pulverizat în gazele fierbinți și devine amoniac. Într-un catalizator, amoniacul transformă oxizii de azot în azot și apă.",
+   "v": "Pe scurt: AdBlue-ul e pulverizat în gazele fierbinți și devine amoniac. Într-un catalizator, amoniacul transformă oxizii de azot în azot și apă.",
+   "kind": "row",
+   "prompt": "[calm] Pe scurt: AdBlue-ul e pulverizat în gazele fierbinți și devine amoniac. Într-un catalizator, amoniacul transformă oxizii de azot în azot și apă."
+  },
+  {
+   "id": 6,
+   "show": "AdBlue-ul este o soluție de uree în apă demineralizată: 32,5 la sută uree, restul apă.",
+   "v": "AdBlue-ul este o soluție de uree în apă demineralizată: treizeci și doi virgulă cinci la sută uree, restul apă.",
+   "kind": "row",
+   "prompt": "[calm] AdBlue-ul este o soluție de uree în apă demineralizată: treizeci și doi virgulă cinci la sută uree, restul apă."
+  },
+  {
+   "id": 7,
+   "show": "La această concentrație îngheață cel mai târziu: la minus 11 grade. Mai multă sau mai puțină uree ridică punctul de îngheț.",
+   "v": "La această concentrație îngheață cel mai târziu: la minus unsprezece grade. Mai multă sau mai puțină uree ridică punctul de îngheț.",
+   "kind": "row",
+   "prompt": "[calm] La această concentrație îngheață cel mai târziu: la minus unsprezece grade. Mai multă sau mai puțină uree ridică punctul de îngheț."
+  },
+  {
+   "id": 8,
+   "show": "Nu este toxic și nu arde. Dar la căldură se descompune, iar lichidul vechi miroase a amoniac.",
+   "v": "Nu este toxic și nu arde. Dar la căldură se descompune, iar lichidul vechi miroase a amoniac.",
+   "kind": "row",
+   "prompt": "[calm] Nu este toxic și nu arde. Dar la căldură se descompune, iar lichidul vechi miroase a amoniac."
+  },
+  {
+   "id": 9,
+   "show": "Scurs, se usucă și lasă cristale albe. Și pătrunde ușor în spații înguste, de aceea e ferit de mufe și de piesele electrice.",
+   "v": "Scurs, se usucă și lasă cristale albe. Și pătrunde ușor în spații înguste, de aceea e ferit de mufe și de piesele electrice.",
+   "kind": "row",
+   "prompt": "[calm] Scurs, se usucă și lasă cristale albe. Și pătrunde ușor în spații înguste, de aceea e ferit de mufe și de piesele electrice."
+  },
+  {
+   "id": 10,
+   "show": "Corodează cuprul, zincul și aluminiul. De aceea, tot ce atinge e din inox sau din plastic.",
+   "v": "Corodează cuprul, zincul și aluminiul. De aceea, tot ce atinge e din inox sau din plastic.",
+   "kind": "row",
+   "prompt": "[calm] Corodează cuprul, zincul și aluminiul. De aceea, tot ce atinge e din inox sau din plastic."
+  },
+  {
+   "id": 11,
+   "show": "Consumul depinde de motor și de drum: în general între 1 și 3 litri la o mie de kilometri.",
+   "v": "Consumul depinde de motor și de drum: în general între unu și trei litri la o mie de kilometri.",
+   "kind": "row",
+   "prompt": "[calm] Consumul depinde de motor și de drum: în general între unu și trei litri la o mie de kilometri."
+  },
+  {
+   "id": 12,
+   "show": "Rezervorul e din plastic, separat de cel de motorină. La un Passat are cam 13 litri, iar după model, între 11 și 19.",
+   "v": "Rezervorul e din plastic, separat de cel de motorină. La un Passat are cam treisprezece litri, iar după model, între unsprezece și nouăsprezece.",
+   "kind": "row",
+   "prompt": "[calm] Rezervorul e din plastic, separat de cel de motorină. La un Passat are cam treisprezece litri, iar după model, între unsprezece și nouăsprezece."
+  },
+  {
+   "id": 13,
+   "show": "Gura de umplere poate fi lângă cea de motorină, în portbagaj sau sub capotă. Bușonul are o aerisire calibrată.",
+   "v": "Gura de umplere poate fi lângă cea de motorină, în portbagaj sau sub capotă. Bușonul are o aerisire calibrată.",
+   "kind": "row",
+   "prompt": "[calm] Gura de umplere poate fi lângă cea de motorină, în portbagaj sau sub capotă. Bușonul are o aerisire calibrată."
+  },
+  {
+   "id": 14,
+   "show": "Unele mașini au două rezervoare: unul activ, încălzit, și unul de rezervă, din care lichidul e mutat cu o pompă.",
+   "v": "Unele mașini au două rezervoare: unul activ, încălzit, și unul de rezervă, din care lichidul e mutat cu o pompă.",
+   "kind": "row",
+   "prompt": "[calm] Unele mașini au două rezervoare: unul activ, încălzit, și unul de rezervă, din care lichidul e mutat cu o pompă."
+  },
+  {
+   "id": 15,
+   "show": "În rezervor stă modulul de alimentare: sorbul cu filtru, pompa, încălzirea și senzorii.",
+   "v": "În rezervor stă modulul de alimentare: sorbul cu filtru, pompa, încălzirea și senzorii.",
+   "kind": "row",
+   "prompt": "[calm] În rezervor stă modulul de alimentare: sorbul cu filtru, pompa, încălzirea și senzorii."
+  },
+  {
+   "id": 16,
+   "show": "Senzorul de nivel trimite în sus un impuls de ultrasunete și cronometrează ecoul de la suprafața lichidului. Are nevoie de aer deasupra.",
+   "v": "Senzorul de nivel trimite în sus un impuls de ultrasunete și cronometrează ecoul de la suprafața lichidului. Are nevoie de aer deasupra.",
+   "kind": "row",
+   "prompt": "[calm] Senzorul de nivel trimite în sus un impuls de ultrasunete și cronometrează ecoul de la suprafața lichidului. Are nevoie de aer deasupra."
+  },
+  {
+   "id": 17,
+   "show": "Lângă el stă senzorul de temperatură. La unele mașini, și un senzor de calitate, care măsoară cât de repede trece sunetul prin lichid.",
+   "v": "Lângă el stă senzorul de temperatură. La unele mașini, și un senzor de calitate, care măsoară cât de repede trece sunetul prin lichid.",
+   "kind": "row",
+   "prompt": "[calm] Lângă el stă senzorul de temperatură. La unele mașini, și un senzor de calitate, care măsoară cât de repede trece sunetul prin lichid."
+  },
+  {
+   "id": 18,
+   "show": "Pompa are o membrană. Trage lichidul prin filtru și îl împinge spre injector.",
+   "v": "Pompa are o membrană. Trage lichidul prin filtru și îl împinge spre injector.",
+   "kind": "row",
+   "prompt": "[calm] Pompa are o membrană. Trage lichidul prin filtru și îl împinge spre injector."
+  },
+  {
+   "id": 19,
+   "show": "Pe conductă ține cam 5 până la 6,5 bari, după sistem.",
+   "v": "Pe conductă ține cam cinci până la șase virgulă cinci bari, după sistem.",
+   "kind": "row",
+   "prompt": "[calm] Pe conductă ține cam cinci până la șase virgulă cinci bari, după sistem."
+  },
+  {
+   "id": 20,
+   "show": "Unele sisteme au senzor de presiune. Altele nu: calculatorul deduce presiunea din curentul pompei, din cât îi ia membranei să pornească și să se oprească.",
+   "v": "Unele sisteme au senzor de presiune. Altele nu: calculatorul deduce presiunea din curentul pompei, din cât îi ia membranei să pornească și să se oprească.",
+   "kind": "row",
+   "prompt": "[calm] Unele sisteme au senzor de presiune. Altele nu: calculatorul deduce presiunea din curentul pompei, din cât îi ia membranei să pornească și să se oprească."
+  },
+  {
+   "id": 21,
+   "show": "Tot așa observă și defectele: o conductă care pierde, o pompă blocată, un injector înfundat.",
+   "v": "Tot așa observă și defectele: o conductă care pierde, o pompă blocată, un injector înfundat.",
+   "kind": "row",
+   "prompt": "[calm] Tot așa observă și defectele: o conductă care pierde, o pompă blocată, un injector înfundat."
+  },
+  {
+   "id": 22,
+   "show": "Conducta spre injector e încălzită de un fir de inox înfășurat pe ea.",
+   "v": "Conducta spre injector e încălzită de un fir de inox înfășurat pe ea.",
+   "kind": "row",
+   "prompt": "[calm] Conducta spre injector e încălzită de un fir de inox înfășurat pe ea."
+  },
+  {
+   "id": 23,
+   "show": "Injectorul stă pe evacuare, după catalizatorul de oxidare și înaintea catalizatorului SCR.",
+   "v": "Injectorul stă pe evacuare, după catalizatorul de oxidare și înaintea catalizatorului es-ce-re.",
+   "kind": "row",
+   "prompt": "[calm] Injectorul stă pe evacuare, după catalizatorul de oxidare și înaintea catalizatorului es-ce-re."
+  },
+  {
+   "id": 24,
+   "show": "Este o electrovalvă, asemănătoare unui injector de benzină. Calculatorul îl deschide în impulsuri scurte și așa hotărăște doza.",
+   "v": "Este o electrovalvă, asemănătoare unui injector de benzină. Calculatorul îl deschide în impulsuri scurte și așa hotărăște doza.",
+   "kind": "row",
+   "prompt": "[calm] Este o electrovalvă, asemănătoare unui injector de benzină. Calculatorul îl deschide în impulsuri scurte și așa hotărăște doza."
+  },
+  {
+   "id": 25,
+   "show": "Stă într-un loc foarte fierbinte, de aceea are o cămașă de răcire prin care trece lichidul de răcire al motorului.",
+   "v": "Stă într-un loc foarte fierbinte, de aceea are o cămașă de răcire prin care trece lichidul de răcire al motorului.",
+   "kind": "row",
+   "prompt": "[calm] Stă într-un loc foarte fierbinte, de aceea are o cămașă de răcire prin care trece lichidul de răcire al motorului."
+  },
+  {
+   "id": 26,
+   "show": "Imediat după el vine mixerul: palete care sparg picăturile și învârt gazele, ca AdBlue-ul să se împrăștie pe toată secțiunea țevii.",
+   "v": "Imediat după el vine mixerul: palete care sparg picăturile și învârt gazele, ca AdBlue-ul să se împrăștie pe toată secțiunea țevii.",
+   "kind": "row",
+   "prompt": "[calm] Imediat după el vine mixerul: palete care sparg picăturile și învârt gazele, ca AdBlue-ul să se împrăștie pe toată secțiunea țevii."
+  },
+  {
+   "id": 27,
+   "show": "În gazele fierbinți, din picături se evaporă întâi apa.",
+   "v": "În gazele fierbinți, din picături se evaporă întâi apa.",
+   "kind": "row",
+   "prompt": "[calm] În gazele fierbinți, din picături se evaporă întâi apa."
+  },
+  {
+   "id": 28,
+   "show": "Ureea rămasă se descompune cu căldură: dă amoniac și acid izocianic. Asta e termoliza.",
+   "v": "Ureea rămasă se descompune cu căldură: dă amoniac și acid izocianic. Asta e termoliza.",
+   "kind": "row",
+   "prompt": "[calm] Ureea rămasă se descompune cu căldură: dă amoniac și acid izocianic. Asta e termoliza."
+  },
+  {
+   "id": 29,
+   "show": "Acidul izocianic reacționează cu apa și dă încă o moleculă de amoniac, plus dioxid de carbon. Asta e hidroliza.",
+   "v": "Acidul izocianic reacționează cu apa și dă încă o moleculă de amoniac, plus dioxid de carbon. Asta e hidroliza.",
+   "kind": "row",
+   "prompt": "[calm] Acidul izocianic reacționează cu apa și dă încă o moleculă de amoniac, plus dioxid de carbon. Asta e hidroliza."
+  },
+  {
+   "id": 30,
+   "show": "Din fiecare moleculă de uree ies două de amoniac.",
+   "v": "Din fiecare moleculă de uree ies două de amoniac.",
+   "kind": "row",
+   "prompt": "[calm] Din fiecare moleculă de uree ies două de amoniac."
+  },
+  {
+   "id": 31,
+   "show": "În catalizatorul SCR, amoniacul se prinde de stratul activ. La Volkswagen, stratul cu cupru e pus chiar pe filtrul de particule.",
+   "v": "În catalizatorul es-ce-re, amoniacul se prinde de stratul activ. La Volkswagen, stratul cu cupru e pus chiar pe filtrul de particule.",
+   "kind": "row",
+   "prompt": "[calm] În catalizatorul es-ce-re, amoniacul se prinde de stratul activ. La Volkswagen, stratul cu cupru e pus chiar pe filtrul de particule."
+  },
+  {
+   "id": 32,
+   "show": "Acolo amoniacul reacționează cu oxizii de azot. Rezultă azot și vapori de apă.",
+   "v": "Acolo amoniacul reacționează cu oxizii de azot. Rezultă azot și vapori de apă.",
+   "kind": "row",
+   "prompt": "[calm] Acolo amoniacul reacționează cu oxizii de azot. Rezultă azot și vapori de apă."
+  },
+  {
+   "id": 33,
+   "show": "Cea mai rapidă reacție folosește în părți egale monoxid și dioxid de azot. Dioxidul îl face catalizatorul de oxidare din față.",
+   "v": "Cea mai rapidă reacție folosește în părți egale monoxid și dioxid de azot. Dioxidul îl face catalizatorul de oxidare din față.",
+   "kind": "row",
+   "prompt": "[calm] Cea mai rapidă reacție folosește în părți egale monoxid și dioxid de azot. Dioxidul îl face catalizatorul de oxidare din față."
+  },
+  {
+   "id": 34,
+   "show": "Amoniacul pe care nu-l folosește pe loc, catalizatorul îl ține de rezervă în stratul lui.",
+   "v": "Amoniacul pe care nu-l folosește pe loc, catalizatorul îl ține de rezervă în stratul lui.",
+   "kind": "row",
+   "prompt": "[calm] Amoniacul pe care nu-l folosește pe loc, catalizatorul îl ține de rezervă în stratul lui."
+  },
+  {
+   "id": 35,
+   "show": "La Passat, ce scapă totuși e prins de un catalizator de reținere, la capătul sistemului.",
+   "v": "La Passat, ce scapă totuși e prins de un catalizator de reținere, la capătul sistemului.",
+   "kind": "row",
+   "prompt": "[calm] La Passat, ce scapă totuși e prins de un catalizator de reținere, la capătul sistemului."
+  },
+  {
+   "id": 36,
+   "show": "Prea puțin AdBlue lasă oxizii de azot să treacă. Prea mult lasă amoniac să scape pe țeavă.",
+   "v": "Prea puțin AdBlue lasă oxizii de azot să treacă. Prea mult lasă amoniac să scape pe țeavă.",
+   "kind": "row",
+   "prompt": "[calm] Prea puțin AdBlue lasă oxizii de azot să treacă. Prea mult lasă amoniac să scape pe țeavă."
+  },
+  {
+   "id": 37,
+   "show": "Cât AdBlue trebuie? Calculatorul pornește de la un model: cât oxid de azot face motorul, după aer, EGR, motorină, temperaturi și presiuni.",
+   "v": "Cât AdBlue trebuie? Calculatorul pornește de la un model: cât oxid de azot face motorul, după aer, e-ge-re, motorină, temperaturi și presiuni.",
+   "kind": "row",
+   "prompt": "[calm] Cât AdBlue trebuie? Calculatorul pornește de la un model: cât oxid de azot face motorul, după aer, e-ge-re, motorină, temperaturi și presiuni."
+  },
+  {
+   "id": 38,
+   "show": "Și ascultă de senzorii de oxizi de azot. De obicei sunt doi: unul înainte de catalizator, unul după.",
+   "v": "Și ascultă de senzorii de oxizi de azot. De obicei sunt doi: unul înainte de catalizator, unul după.",
+   "kind": "row",
+   "prompt": "[calm] Și ascultă de senzorii de oxizi de azot. De obicei sunt doi: unul înainte de catalizator, unul după."
+  },
+  {
+   "id": 39,
+   "show": "Senzorul NOx are în vârf o ceramică încălzită la peste 300 de grade, cu două camere mici.",
+   "v": "Senzorul nox are în vârf o ceramică încălzită la peste trei sute de grade, cu două camere mici.",
+   "kind": "row",
+   "prompt": "[calm] Senzorul nox are în vârf o ceramică încălzită la peste trei sute de grade, cu două camere mici."
+  },
+  {
+   "id": 40,
+   "show": "În prima cameră scoate oxigenul liber. În a doua desface oxizii de azot, iar curentul de acolo devine semnalul.",
+   "v": "În prima cameră scoate oxigenul liber. În a doua desface oxizii de azot, iar curentul de acolo devine semnalul.",
+   "kind": "row",
+   "prompt": "[calm] În prima cameră scoate oxigenul liber. În a doua desface oxizii de azot, iar curentul de acolo devine semnalul."
+  },
+  {
+   "id": 41,
+   "show": "Ceramica fierbinte nu suportă apa. De aceea senzorul pornește abia după ce țeava s-a uscat. Până atunci, calculatorul merge pe model.",
+   "v": "Ceramica fierbinte nu suportă apa. De aceea senzorul pornește abia după ce țeava s-a uscat. Până atunci, calculatorul merge pe model.",
+   "kind": "row",
+   "prompt": "[calm] Ceramica fierbinte nu suportă apa. De aceea senzorul pornește abia după ce țeava s-a uscat. Până atunci, calculatorul merge pe model."
+  },
+  {
+   "id": 42,
+   "show": "Senzorul din spate are o slăbiciune: nu deosebește oxizii de azot de amoniac. De aceea calculatorul caută doza la care semnalul lui e cel mai mic.",
+   "v": "Senzorul din spate are o slăbiciune: nu deosebește oxizii de azot de amoniac. De aceea calculatorul caută doza la care semnalul lui e cel mai mic.",
+   "kind": "row",
+   "prompt": "[calm] Senzorul din spate are o slăbiciune: nu deosebește oxizii de azot de amoniac. De aceea calculatorul caută doza la care semnalul lui e cel mai mic."
+  },
+  {
+   "id": 43,
+   "show": "Injecția pornește doar când gazele sunt destul de calde: pe la 170, 180 de grade. La pornirea la rece, sistemul așteaptă.",
+   "v": "Injecția pornește doar când gazele sunt destul de calde: pe la o sută șaptezeci, o sută optzeci de grade. La pornirea la rece, sistemul așteaptă.",
+   "kind": "row",
+   "prompt": "[calm] Injecția pornește doar când gazele sunt destul de calde: pe la o sută șaptezeci, o sută optzeci de grade. La pornirea la rece, sistemul așteaptă."
+  },
+  {
+   "id": 44,
+   "show": "Legea cere ca mașina să-și păzească singură sistemul: nivelul, calitatea lichidului, consumul și dozarea.",
+   "v": "Legea cere ca mașina să-și păzească singură sistemul: nivelul, calitatea lichidului, consumul și dozarea.",
+   "kind": "row",
+   "prompt": "[calm] Legea cere ca mașina să-și păzească singură sistemul: nivelul, calitatea lichidului, consumul și dozarea."
+  },
+  {
+   "id": 45,
+   "show": "Dacă AdBlue-ul consumat diferă cu mai mult de jumătate de cel cerut, sau dozarea se întrerupe, apare avertizarea.",
+   "v": "Dacă AdBlue-ul consumat diferă cu mai mult de jumătate de cel cerut, sau dozarea se întrerupe, apare avertizarea.",
+   "kind": "row",
+   "prompt": "[calm] Dacă AdBlue-ul consumat diferă cu mai mult de jumătate de cel cerut, sau dozarea se întrerupe, apare avertizarea."
+  },
+  {
+   "id": 46,
+   "show": "Volkswagen face din când în când o probă la frâna de motor: închide clapeta de evacuare, întoarce gazele prin EGR și compară oxizii de azot măsurați cu cei calculați.",
+   "v": "Volkswagen face din când în când o probă la frâna de motor: închide clapeta de evacuare, întoarce gazele prin e-ge-re și compară oxizii de azot măsurați cu cei calculați.",
+   "kind": "row",
+   "prompt": "[calm] Volkswagen face din când în când o probă la frâna de motor: închide clapeta de evacuare, întoarce gazele prin e-ge-re și compară oxizii de azot măsurați cu cei calculați."
+  },
+  {
+   "id": 47,
+   "show": "Tot așa judecă și calitatea: dacă oxizii de azot scad greu după injecție, în rezervor poate fi apă.",
+   "v": "Tot așa judecă și calitatea: dacă oxizii de azot scad greu după injecție, în rezervor poate fi apă.",
+   "kind": "row",
+   "prompt": "[calm] Tot așa judecă și calitatea: dacă oxizii de azot scad greu după injecție, în rezervor poate fi apă."
+  },
+  {
+   "id": 48,
+   "show": "Pentru frig, sistemul are încălziri: în rezervor, pe pompă și pe conductă.",
+   "v": "Pentru frig, sistemul are încălziri: în rezervor, pe pompă și pe conductă.",
+   "kind": "row",
+   "prompt": "[calm] Pentru frig, sistemul are încălziri: în rezervor, pe pompă și pe conductă."
+  },
+  {
+   "id": 49,
+   "show": "Norma cere ca, la minus 15 grade, lichidul să fie gata de injectat în cel mult 20 de minute de la pornire.",
+   "v": "Norma cere ca, la minus cincisprezece grade, lichidul să fie gata de injectat în cel mult douăzeci de minute de la pornire.",
+   "kind": "row",
+   "prompt": "[calm] Norma cere ca, la minus cincisprezece grade, lichidul să fie gata de injectat în cel mult douăzeci de minute de la pornire."
+  },
+  {
+   "id": 50,
+   "show": "Înghețul nu strică AdBlue-ul: după dezgheț e la fel de bun. Dar gheața se dilată, cu până la 7 la sută.",
+   "v": "Înghețul nu strică AdBlue-ul: după dezgheț e la fel de bun. Dar gheața se dilată, cu până la șapte la sută.",
+   "kind": "row",
+   "prompt": "[calm] Înghețul nu strică AdBlue-ul: după dezgheț e la fel de bun. Dar gheața se dilată, cu până la șapte la sută."
+  },
+  {
+   "id": 51,
+   "show": "De aceea, după ce oprești motorul, pompa trage lichidul din conductă și din injector înapoi în rezervor. Durează de la câteva secunde la un minut.",
+   "v": "De aceea, după ce oprești motorul, pompa trage lichidul din conductă și din injector înapoi în rezervor. Durează de la câteva secunde la un minut.",
+   "kind": "row",
+   "prompt": "[calm] De aceea, după ce oprești motorul, pompa trage lichidul din conductă și din injector înapoi în rezervor. Durează de la câteva secunde la un minut."
+  },
+  {
+   "id": 52,
+   "show": "Când nivelul scade, prima avertizare vine cu cel puțin 2.400 de kilometri înainte de golire.",
+   "v": "Când nivelul scade, prima avertizare vine cu cel puțin două mii patru sute de kilometri înainte de golire.",
+   "kind": "row",
+   "prompt": "[calm] Când nivelul scade, prima avertizare vine cu cel puțin două mii patru sute de kilometri înainte de golire."
+  },
+  {
+   "id": 53,
+   "show": "Apoi avertizările se îndesesc. La zero kilometri, motorul oprit nu mai pornește. Așa cere omologarea; nu e o pană.",
+   "v": "Apoi avertizările se îndesesc. La zero kilometri, motorul oprit nu mai pornește. Așa cere omologarea; nu e o pană.",
+   "kind": "row",
+   "prompt": "[calm] Apoi avertizările se îndesesc. La zero kilometri, motorul oprit nu mai pornește. Așa cere omologarea; nu e o pană."
+  },
+  {
+   "id": 54,
+   "show": "Pentru repornire trebuie pusă o cantitate minimă, scrisă în manual: de obicei câțiva litri, nu unul.",
+   "v": "Pentru repornire trebuie pusă o cantitate minimă, scrisă în manual: de obicei câțiva litri, nu unul.",
+   "kind": "row",
+   "prompt": "[calm] Pentru repornire trebuie pusă o cantitate minimă, scrisă în manual: de obicei câțiva litri, nu unul."
+  },
+  {
+   "id": 55,
+   "show": "La un defect, numărătoarea pornește după circa 50 de kilometri. Volkswagen lasă apoi 1.000 de kilometri, Peugeot 1.100.",
+   "v": "La un defect, numărătoarea pornește după circa cincizeci de kilometri. Volkswagen lasă apoi o mie de kilometri, Peugeot o mie o sută.",
+   "kind": "row",
+   "prompt": "[calm] La un defect, numărătoarea pornește după circa cincizeci de kilometri. Volkswagen lasă apoi o mie de kilometri, Peugeot o mie o sută."
+  },
+  {
+   "id": 56,
+   "show": "Aici completarea nu ajută și nici ștergerea erorilor. Defectul trebuie găsit și reparat.",
+   "v": "Aici completarea nu ajută și nici ștergerea erorilor. Defectul trebuie găsit și reparat.",
+   "kind": "row",
+   "prompt": "[calm] Aici completarea nu ajută și nici ștergerea erorilor. Defectul trebuie găsit și reparat."
+  },
+  {
+   "id": 57,
+   "show": "Pe scurt: un rezervor, o pompă, un injector, un catalizator și câțiva senzori care se verifică unii pe alții.",
+   "v": "Pe scurt: un rezervor, o pompă, un injector, un catalizator și câțiva senzori care se verifică unii pe alții.",
+   "kind": "row",
+   "prompt": "[calm] Pe scurt: un rezervor, o pompă, un injector, un catalizator și câțiva senzori care se verifică unii pe alții."
+  },
+  {
+   "id": 58,
+   "show": "Oricare dintre ei poate aprinde același martor. În seria „De ce se strică sistemul AdBlue” îi luăm pe rând.",
+   "v": "Oricare dintre ei poate aprinde același martor. În seria De ce se strică sistemul AdBlue îi luăm pe rând.",
+   "kind": "row",
+   "prompt": "[calm] Oricare dintre ei poate aprinde același martor. În seria De ce se strică sistemul AdBlue îi luăm pe rând."
+  },
+  {
+   "id": 59,
+   "show": "La Turbo Doctor căutăm cauza înainte să schimbăm piesa. Iar diagnoza, la noi, este gratuită.",
+   "v": "La Turbo Doctor căutăm cauza înainte să schimbăm piesa. Iar diagnoza, la noi, este gratuită.",
+   "kind": "row",
+   "prompt": "[calm] La Turbo Doctor căutăm cauza înainte să schimbăm piesa. Iar diagnoza, la noi, este gratuită."
+  },
+  {
+   "id": 60,
+   "show": "„Pornire imposibilă în 1.000 de kilometri.” Rezervorul de AdBlue e plin. Atunci ce nu-i convine mașinii?",
+   "v": "Pornire imposibilă în o mie de kilometri. Rezervorul de AdBlue e plin. Atunci ce nu-i convine mașinii?",
+   "kind": "hook",
+   "prompt": "[serious] Pornire imposibilă în o mie de kilometri. Rezervorul de AdBlue e plin. Atunci ce nu-i convine mașinii?"
+  },
+  {
+   "id": 61,
+   "show": "Seria „De ce se strică sistemul AdBlue”.",
+   "v": "Seria De ce se strică sistemul AdBlue.",
+   "kind": "intro",
+   "prompt": "[calm] Seria De ce se strică sistemul AdBlue."
+  },
+  {
+   "id": 62,
+   "show": "Episodul 1 din 17: același mesaj, zeci de cauze.",
+   "v": "Episodul unu din șaptesprezece: același mesaj, zeci de cauze.",
+   "kind": "ep",
+   "prompt": "[calm] Episodul unu din șaptesprezece: același mesaj, zeci de cauze."
+  },
+  {
+   "id": 63,
+   "show": "AdBlue-ul este injectat pe evacuare. Într-un catalizator, el transformă oxizii de azot în azot și apă.",
+   "v": "AdBlue-ul este injectat pe evacuare. Într-un catalizator, el transformă oxizii de azot în azot și apă.",
+   "kind": "row",
+   "prompt": "[calm] AdBlue-ul este injectat pe evacuare. Într-un catalizator, el transformă oxizii de azot în azot și apă."
+  },
+  {
+   "id": 64,
+   "show": "Fără el, mașina nu mai respectă norma de poluare. De aceea legea obligă calculatorul să păzească sistemul.",
+   "v": "Fără el, mașina nu mai respectă norma de poluare. De aceea legea obligă calculatorul să păzească sistemul.",
+   "kind": "row",
+   "prompt": "[calm] Fără el, mașina nu mai respectă norma de poluare. De aceea legea obligă calculatorul să păzească sistemul."
+  },
+  {
+   "id": 65,
+   "show": "Calculatorul urmărește patru lucruri: nivelul din rezervor, calitatea lichidului, dozarea și oxizii de azot care ies.",
+   "v": "Calculatorul urmărește patru lucruri: nivelul din rezervor, calitatea lichidului, dozarea și oxizii de azot care ies.",
+   "kind": "row",
+   "prompt": "[calm] Calculatorul urmărește patru lucruri: nivelul din rezervor, calitatea lichidului, dozarea și oxizii de azot care ies."
+  },
+  {
+   "id": 66,
+   "show": "Când rezervorul se golește, avertizează din timp: cu cel puțin 2.400 de kilometri înainte.",
+   "v": "Când rezervorul se golește, avertizează din timp: cu cel puțin două mii patru sute de kilometri înainte.",
+   "kind": "row",
+   "prompt": "[calm] Când rezervorul se golește, avertizează din timp: cu cel puțin două mii patru sute de kilometri înainte."
+  },
+  {
+   "id": 67,
+   "show": "Când găsește un defect, nu mai așteaptă atât. După 50 de kilometri pornește numărătoarea inversă.",
+   "v": "Când găsește un defect, nu mai așteaptă atât. După cincizeci de kilometri pornește numărătoarea inversă.",
+   "kind": "row",
+   "prompt": "[calm] Când găsește un defect, nu mai așteaptă atât. După cincizeci de kilometri pornește numărătoarea inversă."
+  },
+  {
+   "id": 68,
+   "show": "La zero, motorul oprit nu mai pornește. Nu e o pană: este o regulă scrisă în omologarea mașinii.",
+   "v": "La zero, motorul oprit nu mai pornește. Nu e o pană: este o regulă scrisă în omologarea mașinii.",
+   "kind": "row",
+   "prompt": "[calm] La zero, motorul oprit nu mai pornește. Nu e o pană: este o regulă scrisă în omologarea mașinii."
+  },
+  {
+   "id": 69,
+   "show": "Iar aici e capcana: același mesaj apare și pentru o pompă, și pentru un senzor, și pentru un catalizator.",
+   "v": "Iar aici e capcana: același mesaj apare și pentru o pompă, și pentru un senzor, și pentru un catalizator.",
+   "kind": "row",
+   "prompt": "[calm] Iar aici e capcana: același mesaj apare și pentru o pompă, și pentru un senzor, și pentru un catalizator."
+  },
+  {
+   "id": 70,
+   "show": "Completarea cu AdBlue nu șterge un defect. Nici ștergerea erorilor.",
+   "v": "Completarea cu AdBlue nu șterge un defect. Nici ștergerea erorilor.",
+   "kind": "row",
+   "prompt": "[calm] Completarea cu AdBlue nu șterge un defect. Nici ștergerea erorilor."
+  },
+  {
+   "id": 71,
+   "show": "Am strâns 51 de cauze. Doar una se numește „a rămas fără AdBlue”.",
+   "v": "Am strâns cincizeci și una de cauze. Doar una se numește a rămas fără AdBlue.",
+   "kind": "row",
+   "prompt": "[calm] Am strâns cincizeci și una de cauze. Doar una se numește a rămas fără AdBlue."
+  },
+  {
+   "id": 72,
+   "show": "În episoadele următoare le luăm pe rând.",
+   "v": "În episoadele următoare le luăm pe rând.",
+   "kind": "row",
+   "prompt": "[calm] În episoadele următoare le luăm pe rând."
+  },
+  {
+   "id": 73,
+   "show": "Același mesaj în bord poate avea zeci de cauze. Codul de eroare nu este diagnoza.",
+   "v": "Același mesaj în bord poate avea zeci de cauze. Codul de eroare nu este diagnoza.",
+   "kind": "row",
+   "prompt": "[calm] Același mesaj în bord poate avea zeci de cauze. Codul de eroare nu este diagnoza."
+  },
+  {
+   "id": 74,
+   "show": "Ai pus un litru de AdBlue și mesajul a rămas pe bord. Nu e defect. E prea puțin.",
+   "v": "Ai pus un litru de AdBlue și mesajul a rămas pe bord. Nu e defect. E prea puțin.",
+   "kind": "hook",
+   "prompt": "[serious] Ai pus un litru de AdBlue și mesajul a rămas pe bord. Nu e defect. E prea puțin."
+  },
+  {
+   "id": 75,
+   "show": "Episodul 2 din 17: rezervorul gol și completarea greșită.",
+   "v": "Episodul doi din șaptesprezece: rezervorul gol și completarea greșită.",
+   "kind": "ep",
+   "prompt": "[calm] Episodul doi din șaptesprezece: rezervorul gol și completarea greșită."
+  },
+  {
+   "id": 76,
+   "show": "Calculatorul socotește câți kilometri mai ai. După model, un diesel consumă între unu și trei litri de AdBlue la mia de kilometri.",
+   "v": "Calculatorul socotește câți kilometri mai ai. După model, un diesel consumă între unu și trei litri de AdBlue la mia de kilometri.",
+   "kind": "row",
+   "prompt": "[calm] Calculatorul socotește câți kilometri mai ai. După model, un diesel consumă între unu și trei litri de AdBlue la mia de kilometri."
+  },
+  {
+   "id": 77,
+   "show": "Prima avertizare vine la 2.400 de kilometri. Următoarele se îndesesc.",
+   "v": "Prima avertizare vine la două mii patru sute de kilometri. Următoarele se îndesesc.",
+   "kind": "row",
+   "prompt": "[calm] Prima avertizare vine la două mii patru sute de kilometri. Următoarele se îndesesc."
+  },
+  {
+   "id": 78,
+   "show": "La zero, motorul oprit nu mai pornește. La Peugeot, de exemplu, trebuie puși cel puțin 5 litri ca să repornească.",
+   "v": "La zero, motorul oprit nu mai pornește. La Peugeot, de exemplu, trebuie puși cel puțin cinci litri ca să repornească.",
+   "kind": "row",
+   "prompt": "[calm] La zero, motorul oprit nu mai pornește. La Peugeot, de exemplu, trebuie puși cel puțin cinci litri ca să repornească."
+  },
+  {
+   "id": 79,
+   "show": "De ce nu ajunge un litru? Senzorul are nevoie de o diferență de nivel pe care s-o vadă sigur. La Volkswagen, 3,5 până la 4 litri.",
+   "v": "De ce nu ajunge un litru? Senzorul are nevoie de o diferență de nivel pe care s-o vadă sigur. La Volkswagen, trei virgulă cinci până la patru litri.",
+   "kind": "row",
+   "prompt": "[calm] De ce nu ajunge un litru? Senzorul are nevoie de o diferență de nivel pe care s-o vadă sigur. La Volkswagen, trei virgulă cinci până la patru litri."
+  },
+  {
+   "id": 80,
+   "show": "A doua greșeală este invers: rezervorul umplut până la refuz.",
+   "v": "A doua greșeală este invers: rezervorul umplut până la refuz.",
+   "kind": "row",
+   "prompt": "[calm] A doua greșeală este invers: rezervorul umplut până la refuz."
+  },
+  {
+   "id": 81,
+   "show": "Senzorul de nivel lucrează cu ultrasunete și are nevoie de aer deasupra lichidului. Fără aer, nu mai primește ecou și dă eroare.",
+   "v": "Senzorul de nivel lucrează cu ultrasunete și are nevoie de aer deasupra lichidului. Fără aer, nu mai primește ecou și dă eroare.",
+   "kind": "row",
+   "prompt": "[calm] Senzorul de nivel lucrează cu ultrasunete și are nevoie de aer deasupra lichidului. Fără aer, nu mai primește ecou și dă eroare."
+  },
+  {
+   "id": 82,
+   "show": "A treia: alimentarea cu contactul pus. Lichidul intră cu bule, iar bulele se lipesc de senzorul de calitate.",
+   "v": "A treia: alimentarea cu contactul pus. Lichidul intră cu bule, iar bulele se lipesc de senzorul de calitate.",
+   "kind": "row",
+   "prompt": "[calm] A treia: alimentarea cu contactul pus. Lichidul intră cu bule, iar bulele se lipesc de senzorul de calitate."
+  },
+  {
+   "id": 83,
+   "show": "Deci: motor oprit, lichid turnat încet, cantitatea minimă din manual și niciodată până sus.",
+   "v": "Deci: motor oprit, lichid turnat încet, cantitatea minimă din manual și niciodată până sus.",
+   "kind": "row",
+   "prompt": "[calm] Deci: motor oprit, lichid turnat încet, cantitatea minimă din manual și niciodată până sus."
+  },
+  {
+   "id": 84,
+   "show": "Apoi contactul pus și puțină răbdare: recunoașterea poate dura câteva minute.",
+   "v": "Apoi contactul pus și puțină răbdare: recunoașterea poate dura câteva minute.",
+   "kind": "row",
+   "prompt": "[calm] Apoi contactul pus și puțină răbdare: recunoașterea poate dura câteva minute."
+  },
+  {
+   "id": 85,
+   "show": "Dacă mesajul rămâne și după asta, nu mai e vorba de nivel. Este un defect și trebuie căutat.",
+   "v": "Dacă mesajul rămâne și după asta, nu mai e vorba de nivel. Este un defect și trebuie căutat.",
+   "kind": "row",
+   "prompt": "[calm] Dacă mesajul rămâne și după asta, nu mai e vorba de nivel. Este un defect și trebuie căutat."
+  },
+  {
+   "id": 86,
+   "show": "Un bidon de AdBlue ținut toată vara în portbagaj. Toamna îl torni în rezervor și apare eroarea de calitate.",
+   "v": "Un bidon de AdBlue ținut toată vara în portbagaj. Toamna îl torni în rezervor și apare eroarea de calitate.",
+   "kind": "hook",
+   "prompt": "[serious] Un bidon de AdBlue ținut toată vara în portbagaj. Toamna îl torni în rezervor și apare eroarea de calitate."
+  },
+  {
+   "id": 87,
+   "show": "Episodul 3 din 17: AdBlue-ul vechi sau diluat.",
+   "v": "Episodul trei din șaptesprezece: AdBlue-ul vechi sau diluat.",
+   "kind": "ep",
+   "prompt": "[calm] Episodul trei din șaptesprezece: AdBlue-ul vechi sau diluat."
+  },
+  {
+   "id": 88,
+   "show": "AdBlue-ul corect are 32,5 la sută uree. Marja admisă este mică: între 31,8 și 33,2.",
+   "v": "AdBlue-ul corect are treizeci și doi virgulă cinci la sută uree. Marja admisă este mică: între treizeci și unu virgulă opt și treizeci și trei virgulă doi.",
+   "kind": "row",
+   "prompt": "[calm] AdBlue-ul corect are treizeci și doi virgulă cinci la sută uree. Marja admisă este mică: între treizeci și unu virgulă opt și treizeci și trei virgulă doi."
+  },
+  {
+   "id": 89,
+   "show": "Căldura îl strică. Ținut la cel mult 25 de grade, rezistă 18 luni. La 35 de grade, doar 6.",
+   "v": "Căldura îl strică. Ținut la cel mult douăzeci și cinci de grade, rezistă optsprezece luni. La treizeci și cinci de grade, doar șase.",
+   "kind": "row",
+   "prompt": "[calm] Căldura îl strică. Ținut la cel mult douăzeci și cinci de grade, rezistă optsprezece luni. La treizeci și cinci de grade, doar șase."
+  },
+  {
+   "id": 90,
+   "show": "Ureea se descompune și apare amoniacul. Semnul îl simți singur: lichidul vechi miroase înțepător.",
+   "v": "Ureea se descompune și apare amoniacul. Semnul îl simți singur: lichidul vechi miroase înțepător.",
+   "kind": "row",
+   "prompt": "[calm] Ureea se descompune și apare amoniacul. Semnul îl simți singur: lichidul vechi miroase înțepător."
+  },
+  {
+   "id": 91,
+   "show": "Se întâmplă și în mașină. La cele cu două rezervoare, lichidul din cel de rezervă îmbătrânește dacă tot completezi puțin câte puțin.",
+   "v": "Se întâmplă și în mașină. La cele cu două rezervoare, lichidul din cel de rezervă îmbătrânește dacă tot completezi puțin câte puțin.",
+   "kind": "row",
+   "prompt": "[calm] Se întâmplă și în mașină. La cele cu două rezervoare, lichidul din cel de rezervă îmbătrânește dacă tot completezi puțin câte puțin."
+  },
+  {
+   "id": 92,
+   "show": "A doua problemă este apa. Diluat, lichidul nu mai dă destul amoniac.",
+   "v": "A doua problemă este apa. Diluat, lichidul nu mai dă destul amoniac.",
+   "kind": "row",
+   "prompt": "[calm] A doua problemă este apa. Diluat, lichidul nu mai dă destul amoniac."
+  },
+  {
+   "id": 93,
+   "show": "Iar dacă apa se evaporă, concentrația crește. În ambele cazuri, lichidul îngheață mai devreme.",
+   "v": "Iar dacă apa se evaporă, concentrația crește. În ambele cazuri, lichidul îngheață mai devreme.",
+   "kind": "row",
+   "prompt": "[calm] Iar dacă apa se evaporă, concentrația crește. În ambele cazuri, lichidul îngheață mai devreme."
+  },
+  {
+   "id": 94,
+   "show": "Cum își dă seama mașina? Unele au senzor de calitate în rezervor. Celelalte judecă după rezultat: oxizii de azot nu mai scad cât trebuie.",
+   "v": "Cum își dă seama mașina? Unele au senzor de calitate în rezervor. Celelalte judecă după rezultat: oxizii de azot nu mai scad cât trebuie.",
+   "kind": "row",
+   "prompt": "[calm] Cum își dă seama mașina? Unele au senzor de calitate în rezervor. Celelalte judecă după rezultat: oxizii de azot nu mai scad cât trebuie."
+  },
+  {
+   "id": 95,
+   "show": "Urmează eroarea de calitate sau de eficiență și numărătoarea inversă.",
+   "v": "Urmează eroarea de calitate sau de eficiență și numărătoarea inversă.",
+   "kind": "row",
+   "prompt": "[calm] Urmează eroarea de calitate sau de eficiență și numărătoarea inversă."
+  },
+  {
+   "id": 96,
+   "show": "Soluția nu este un aditiv. Lichidul ieșit din parametri se scoate tot și se pune altul, proaspăt.",
+   "v": "Soluția nu este un aditiv. Lichidul ieșit din parametri se scoate tot și se pune altul, proaspăt.",
+   "kind": "row",
+   "prompt": "[calm] Soluția nu este un aditiv. Lichidul ieșit din parametri se scoate tot și se pune altul, proaspăt."
+  },
+  {
+   "id": 97,
+   "show": "La noi, primul lucru verificat la o asemenea eroare este lichidul: concentrația, măsurată cu refractometrul.",
+   "v": "La noi, primul lucru verificat la o asemenea eroare este lichidul: concentrația, măsurată cu refractometrul.",
+   "kind": "row",
+   "prompt": "[calm] La noi, primul lucru verificat la o asemenea eroare este lichidul: concentrația, măsurată cu refractometrul."
+  },
+  {
+   "id": 98,
+   "show": "Câteva picături de motorină în rezervorul de AdBlue pot costa tot sistemul: rezervor, pompă, conducte și injector.",
+   "v": "Câteva picături de motorină în rezervorul de AdBlue pot costa tot sistemul: rezervor, pompă, conducte și injector.",
+   "kind": "hook",
+   "prompt": "[serious] Câteva picături de motorină în rezervorul de AdBlue pot costa tot sistemul: rezervor, pompă, conducte și injector."
+  },
+  {
+   "id": 99,
+   "show": "Episodul 4 din 17: lichidul greșit.",
+   "v": "Episodul patru din șaptesprezece: lichidul greșit.",
+   "kind": "ep",
+   "prompt": "[calm] Episodul patru din șaptesprezece: lichidul greșit."
+  },
+  {
+   "id": 100,
+   "show": "Garniturile și piesele sistemului sunt făcute pentru apă cu uree. Nu pentru produse petroliere.",
+   "v": "Garniturile și piesele sistemului sunt făcute pentru apă cu uree. Nu pentru produse petroliere.",
+   "kind": "row",
+   "prompt": "[calm] Garniturile și piesele sistemului sunt făcute pentru apă cu uree. Nu pentru produse petroliere."
+  },
+  {
+   "id": 101,
+   "show": "Motorina distruge garniturile și deformează rezistența de încălzire. BMW scrie: dacă uleiul mineral a stricat piesele, se înlocuiește tot sistemul.",
+   "v": "Motorina distruge garniturile și deformează rezistența de încălzire. be-em-ve scrie: dacă uleiul mineral a stricat piesele, se înlocuiește tot sistemul.",
+   "kind": "row",
+   "prompt": "[calm] Motorina distruge garniturile și deformează rezistența de încălzire. be-em-ve scrie: dacă uleiul mineral a stricat piesele, se înlocuiește tot sistemul."
+  },
+  {
+   "id": 102,
+   "show": "Iar cantitatea care strică este foarte mică: un constructor vorbește de mai puțin de o sută de părți la milion.",
+   "v": "Iar cantitatea care strică este foarte mică: un constructor vorbește de mai puțin de o sută de părți la milion.",
+   "kind": "row",
+   "prompt": "[calm] Iar cantitatea care strică este foarte mică: un constructor vorbește de mai puțin de o sută de părți la milion."
+  },
+  {
+   "id": 103,
+   "show": "De aceea, pentru AdBlue nu se folosește o pâlnie sau un bidon în care a mai fost altceva.",
+   "v": "De aceea, pentru AdBlue nu se folosește o pâlnie sau un bidon în care a mai fost altceva.",
+   "kind": "row",
+   "prompt": "[calm] De aceea, pentru AdBlue nu se folosește o pâlnie sau un bidon în care a mai fost altceva."
+  },
+  {
+   "id": 104,
+   "show": "Nici apă de la robinet, nici uree agricolă, nici soluții făcute în casă: ce aduc ele ajunge în catalizator.",
+   "v": "Nici apă de la robinet, nici uree agricolă, nici soluții făcute în casă: ce aduc ele ajunge în catalizator.",
+   "kind": "row",
+   "prompt": "[calm] Nici apă de la robinet, nici uree agricolă, nici soluții făcute în casă: ce aduc ele ajunge în catalizator."
+  },
+  {
+   "id": 105,
+   "show": "Greșeala inversă este și mai scumpă: AdBlue turnat în rezervorul de motorină.",
+   "v": "Greșeala inversă este și mai scumpă: AdBlue turnat în rezervorul de motorină.",
+   "kind": "row",
+   "prompt": "[calm] Greșeala inversă este și mai scumpă: AdBlue turnat în rezervorul de motorină."
+  },
+  {
+   "id": 106,
+   "show": "AdBlue-ul atacă metalele din sistemul de injecție. Dacă ai pornit motorul, a ajuns deja la pompa de înaltă presiune.",
+   "v": "AdBlue-ul atacă metalele din sistemul de injecție. Dacă ai pornit motorul, a ajuns deja la pompa de înaltă presiune.",
+   "kind": "row",
+   "prompt": "[calm] AdBlue-ul atacă metalele din sistemul de injecție. Dacă ai pornit motorul, a ajuns deja la pompa de înaltă presiune."
+  },
+  {
+   "id": 107,
+   "show": "Regula e una singură: nu porni motorul. Mașina pleacă pe platformă.",
+   "v": "Regula e una singură: nu porni motorul. Mașina pleacă pe platformă.",
+   "kind": "row",
+   "prompt": "[calm] Regula e una singură: nu porni motorul. Mașina pleacă pe platformă."
+  },
+  {
+   "id": 108,
+   "show": "Rezervorul se golește, traseul se spală, iar ce a apucat să circule se verifică piesă cu piesă.",
+   "v": "Rezervorul se golește, traseul se spală, iar ce a apucat să circule se verifică piesă cu piesă.",
+   "kind": "row",
+   "prompt": "[calm] Rezervorul se golește, traseul se spală, iar ce a apucat să circule se verifică piesă cu piesă."
+  },
+  {
+   "id": 109,
+   "show": "Pompa de înaltă presiune și injectoarele le verificăm noi, pe stand.",
+   "v": "Pompa de înaltă presiune și injectoarele le verificăm noi, pe stand.",
+   "kind": "row",
+   "prompt": "[calm] Pompa de înaltă presiune și injectoarele le verificăm noi, pe stand."
+  },
+  {
+   "id": 110,
+   "show": "Mergi doar prin oraș, pe drumuri scurte? Pe evacuare, AdBlue-ul tău nu mai apucă să se transforme în gaz. Se face piatră.",
+   "v": "Mergi doar prin oraș, pe drumuri scurte? Pe evacuare, AdBlue-ul tău nu mai apucă să se transforme în gaz. Se face piatră.",
+   "kind": "hook",
+   "prompt": "[serious] Mergi doar prin oraș, pe drumuri scurte? Pe evacuare, AdBlue-ul tău nu mai apucă să se transforme în gaz. Se face piatră."
+  },
+  {
+   "id": 111,
+   "show": "Episodul 5 din 17: cristalele de pe evacuare.",
+   "v": "Episodul cinci din șaptesprezece: cristalele de pe evacuare.",
+   "kind": "ep",
+   "prompt": "[calm] Episodul cinci din șaptesprezece: cristalele de pe evacuare."
+  },
+  {
+   "id": 112,
+   "show": "Injectat în gazele fierbinți, AdBlue-ul ar trebui să se desfacă tot în amoniac.",
+   "v": "Injectat în gazele fierbinți, AdBlue-ul ar trebui să se desfacă tot în amoniac.",
+   "kind": "row",
+   "prompt": "[calm] Injectat în gazele fierbinți, AdBlue-ul ar trebui să se desfacă tot în amoniac."
+  },
+  {
+   "id": 113,
+   "show": "Întâi se evaporă apa. Rămâne ureea, care are nevoie de căldură ca să se descompună.",
+   "v": "Întâi se evaporă apa. Rămâne ureea, care are nevoie de căldură ca să se descompună.",
+   "kind": "row",
+   "prompt": "[calm] Întâi se evaporă apa. Rămâne ureea, care are nevoie de căldură ca să se descompună."
+  },
+  {
+   "id": 114,
+   "show": "Când gazele și pereții sunt prea reci, o parte din uree nu se mai desface. Se lipește și se întărește.",
+   "v": "Când gazele și pereții sunt prea reci, o parte din uree nu se mai desface. Se lipește și se întărește.",
+   "kind": "row",
+   "prompt": "[calm] Când gazele și pereții sunt prea reci, o parte din uree nu se mai desface. Se lipește și se întărește."
+  },
+  {
+   "id": 115,
+   "show": "Depunerile cresc tocmai la temperaturi mici pe evacuare, pe vreme rece și la doze mari.",
+   "v": "Depunerile cresc tocmai la temperaturi mici pe evacuare, pe vreme rece și la doze mari.",
+   "kind": "row",
+   "prompt": "[calm] Depunerile cresc tocmai la temperaturi mici pe evacuare, pe vreme rece și la doze mari."
+  },
+  {
+   "id": 116,
+   "show": "Calculatorul ține cont: sub 170, 180 de grade nu injectează deloc. Dar o mașină de oraș lucrează mult aproape de prag.",
+   "v": "Calculatorul ține cont: sub o sută șaptezeci, o sută optzeci de grade nu injectează deloc. Dar o mașină de oraș lucrează mult aproape de prag.",
+   "kind": "row",
+   "prompt": "[calm] Calculatorul ține cont: sub o sută șaptezeci, o sută optzeci de grade nu injectează deloc. Dar o mașină de oraș lucrează mult aproape de prag."
+  },
+  {
+   "id": 117,
+   "show": "Locurile clasice: vârful injectorului, paletele mixerului și peretele țevii de după el.",
+   "v": "Locurile clasice: vârful injectorului, paletele mixerului și peretele țevii de după el.",
+   "kind": "row",
+   "prompt": "[calm] Locurile clasice: vârful injectorului, paletele mixerului și peretele țevii de după el."
+  },
+  {
+   "id": 118,
+   "show": "Depunerea din țeavă strică de două ori: abate jetul și absoarbe lichidul. La catalizator ajunge mai puțin amoniac.",
+   "v": "Depunerea din țeavă strică de două ori: abate jetul și absoarbe lichidul. La catalizator ajunge mai puțin amoniac.",
+   "kind": "row",
+   "prompt": "[calm] Depunerea din țeavă strică de două ori: abate jetul și absoarbe lichidul. La catalizator ajunge mai puțin amoniac."
+  },
+  {
+   "id": 119,
+   "show": "Calculatorul vede prea mulți oxizi de azot la ieșire și dă eroare de eficiență. Uneori și de dozare.",
+   "v": "Calculatorul vede prea mulți oxizi de azot la ieșire și dă eroare de eficiență. Uneori și de dozare.",
+   "kind": "row",
+   "prompt": "[calm] Calculatorul vede prea mulți oxizi de azot la ieșire și dă eroare de eficiență. Uneori și de dozare."
+  },
+  {
+   "id": 120,
+   "show": "Depunerile se curăță cu apă, cum cere BMW. Dar trebuie aflat de ce s-au făcut.",
+   "v": "Depunerile se curăță cu apă, cum cere be-em-ve. Dar trebuie aflat de ce s-au făcut.",
+   "kind": "row",
+   "prompt": "[calm] Depunerile se curăță cu apă, cum cere be-em-ve. Dar trebuie aflat de ce s-au făcut."
+  },
+  {
+   "id": 121,
+   "show": "De aceea scoatem injectorul și ne uităm în țeavă înainte să vorbim despre piese.",
+   "v": "De aceea scoatem injectorul și ne uităm în țeavă înainte să vorbim despre piese.",
+   "kind": "row",
+   "prompt": "[calm] De aceea scoatem injectorul și ne uităm în țeavă înainte să vorbim despre piese."
+  },
+  {
+   "id": 122,
+   "show": "Un injector de AdBlue bun face ceață. Unul care picură îți umple țeava de cristale.",
+   "v": "Un injector de AdBlue bun face ceață. Unul care picură îți umple țeava de cristale.",
+   "kind": "hook",
+   "prompt": "[serious] Un injector de AdBlue bun face ceață. Unul care picură îți umple țeava de cristale."
+  },
+  {
+   "id": 123,
+   "show": "Episodul 6 din 17: injectorul și mixerul.",
+   "v": "Episodul șase din șaptesprezece: injectorul și mixerul.",
+   "kind": "ep",
+   "prompt": "[calm] Episodul șase din șaptesprezece: injectorul și mixerul."
+  },
+  {
+   "id": 124,
+   "show": "Injectorul de AdBlue este o electrovalvă, ca un injector de benzină. Lucrează la 5 până la 6,5 bari.",
+   "v": "Injectorul de AdBlue este o electrovalvă, ca un injector de benzină. Lucrează la cinci până la șase virgulă cinci bari.",
+   "kind": "row",
+   "prompt": "[calm] Injectorul de AdBlue este o electrovalvă, ca un injector de benzină. Lucrează la cinci până la șase virgulă cinci bari."
+  },
+  {
+   "id": 125,
+   "show": "Calculatorul îl deschide în impulsuri scurte. Așa hotărăște doza.",
+   "v": "Calculatorul îl deschide în impulsuri scurte. Așa hotărăște doza.",
+   "kind": "row",
+   "prompt": "[calm] Calculatorul îl deschide în impulsuri scurte. Așa hotărăște doza."
+  },
+  {
+   "id": 126,
+   "show": "Stă în țeava fierbinte, deci este răcit: la multe mașini, cu lichidul de răcire al motorului.",
+   "v": "Stă în țeava fierbinte, deci este răcit: la multe mașini, cu lichidul de răcire al motorului.",
+   "kind": "row",
+   "prompt": "[calm] Stă în țeava fierbinte, deci este răcit: la multe mașini, cu lichidul de răcire al motorului."
+  },
+  {
+   "id": 127,
+   "show": "Primul defect: nu mai închide etanș. Picură și după ce comanda s-a terminat.",
+   "v": "Primul defect: nu mai închide etanș. Picură și după ce comanda s-a terminat.",
+   "kind": "row",
+   "prompt": "[calm] Primul defect: nu mai închide etanș. Picură și după ce comanda s-a terminat."
+  },
+  {
+   "id": 128,
+   "show": "Lichidul în plus se depune, iar amoniacul scăpat este citit de senzorul din spate drept oxizi de azot.",
+   "v": "Lichidul în plus se depune, iar amoniacul scăpat este citit de senzorul din spate drept oxizi de azot.",
+   "kind": "row",
+   "prompt": "[calm] Lichidul în plus se depune, iar amoniacul scăpat este citit de senzorul din spate drept oxizi de azot."
+  },
+  {
+   "id": 129,
+   "show": "Al doilea: orificiile înfundate. Jetul iese strâmb sau deloc, iar doza reală scade.",
+   "v": "Al doilea: orificiile înfundate. Jetul iese strâmb sau deloc, iar doza reală scade.",
+   "kind": "row",
+   "prompt": "[calm] Al doilea: orificiile înfundate. Jetul iese strâmb sau deloc, iar doza reală scade."
+  },
+  {
+   "id": 130,
+   "show": "Al treilea ține de montaj: garnitura refolosită sau racordul neetanș. Cristalele albe de lângă injector sunt semnul.",
+   "v": "Al treilea ține de montaj: garnitura refolosită sau racordul neetanș. Cristalele albe de lângă injector sunt semnul.",
+   "kind": "row",
+   "prompt": "[calm] Al treilea ține de montaj: garnitura refolosită sau racordul neetanș. Cristalele albe de lângă injector sunt semnul."
+  },
+  {
+   "id": 131,
+   "show": "Și mixerul de după el contează. BMW cere verificat dacă e cel potrivit, dacă e montat în sensul corect și dacă are paletele întregi.",
+   "v": "Și mixerul de după el contează. be-em-ve cere verificat dacă e cel potrivit, dacă e montat în sensul corect și dacă are paletele întregi.",
+   "kind": "row",
+   "prompt": "[calm] Și mixerul de după el contează. be-em-ve cere verificat dacă e cel potrivit, dacă e montat în sensul corect și dacă are paletele întregi."
+  },
+  {
+   "id": 132,
+   "show": "Proba e simplă: injectorul scos, pus într-un vas gradat și comandat din tester. Trebuie să dea ceață și cantitatea din fișă.",
+   "v": "Proba e simplă: injectorul scos, pus într-un vas gradat și comandat din tester. Trebuie să dea ceață și cantitatea din fișă.",
+   "kind": "row",
+   "prompt": "[calm] Proba e simplă: injectorul scos, pus într-un vas gradat și comandat din tester. Trebuie să dea ceață și cantitatea din fișă."
+  },
+  {
+   "id": 133,
+   "show": "Ureea uscată de pe vârf nu înseamnă injector stricat: se spală. De aceea îl probăm înainte să-l schimbăm.",
+   "v": "Ureea uscată de pe vârf nu înseamnă injector stricat: se spală. De aceea îl probăm înainte să-l schimbăm.",
+   "kind": "row",
+   "prompt": "[calm] Ureea uscată de pe vârf nu înseamnă injector stricat: se spală. De aceea îl probăm înainte să-l schimbăm."
+  },
+  {
+   "id": 134,
+   "show": "Eroare de presiune la AdBlue. Pompa e prima bănuită, dar pe același traseu mai sunt un filtru, o conductă și un injector.",
+   "v": "Eroare de presiune la AdBlue. Pompa e prima bănuită, dar pe același traseu mai sunt un filtru, o conductă și un injector.",
+   "kind": "hook",
+   "prompt": "[serious] Eroare de presiune la AdBlue. Pompa e prima bănuită, dar pe același traseu mai sunt un filtru, o conductă și un injector."
+  },
+  {
+   "id": 135,
+   "show": "Episodul 7 din 17: pompa și presiunea.",
+   "v": "Episodul șapte din șaptesprezece: pompa și presiunea.",
+   "kind": "ep",
+   "prompt": "[calm] Episodul șapte din șaptesprezece: pompa și presiunea."
+  },
+  {
+   "id": 136,
+   "show": "Pompa stă în rezervor sau pe el. Trage lichidul printr-un sorb cu filtru și îl împinge spre injector.",
+   "v": "Pompa stă în rezervor sau pe el. Trage lichidul printr-un sorb cu filtru și îl împinge spre injector.",
+   "kind": "row",
+   "prompt": "[calm] Pompa stă în rezervor sau pe el. Trage lichidul printr-un sorb cu filtru și îl împinge spre injector."
+  },
+  {
+   "id": 137,
+   "show": "Ține pe conductă între 5 și 6,5 bari. Fără presiune, injectorul nu are ce pulveriza.",
+   "v": "Ține pe conductă între cinci și șase virgulă cinci bari. Fără presiune, injectorul nu are ce pulveriza.",
+   "kind": "row",
+   "prompt": "[calm] Ține pe conductă între cinci și șase virgulă cinci bari. Fără presiune, injectorul nu are ce pulveriza."
+  },
+  {
+   "id": 138,
+   "show": "La unele sisteme, presiunea o măsoară un senzor. La altele, calculatorul o deduce din curentul pompei.",
+   "v": "La unele sisteme, presiunea o măsoară un senzor. La altele, calculatorul o deduce din curentul pompei.",
+   "kind": "row",
+   "prompt": "[calm] La unele sisteme, presiunea o măsoară un senzor. La altele, calculatorul o deduce din curentul pompei."
+  },
+  {
+   "id": 139,
+   "show": "Pompa are membrană, supape și un motor mic. Toate se uzează din cicluri, vibrații și schimbări de temperatură.",
+   "v": "Pompa are membrană, supape și un motor mic. Toate se uzează din cicluri, vibrații și schimbări de temperatură.",
+   "kind": "row",
+   "prompt": "[calm] Pompa are membrană, supape și un motor mic. Toate se uzează din cicluri, vibrații și schimbări de temperatură."
+  },
+  {
+   "id": 140,
+   "show": "Dar un producător de pompe pune pe primul loc alte două cauze: montajul greșit și AdBlue-ul contaminat.",
+   "v": "Dar un producător de pompe pune pe primul loc alte două cauze: montajul greșit și AdBlue-ul contaminat.",
+   "kind": "row",
+   "prompt": "[calm] Dar un producător de pompe pune pe primul loc alte două cauze: montajul greșit și AdBlue-ul contaminat."
+  },
+  {
+   "id": 141,
+   "show": "Audi a avut exact acest caz: o garnitură de filtru strivită a lăsat lichid nefiltrat în pompă. A stricat și pompa, și senzorul de presiune.",
+   "v": "Audi a avut exact acest caz: o garnitură de filtru strivită a lăsat lichid nefiltrat în pompă. A stricat și pompa, și senzorul de presiune.",
+   "kind": "row",
+   "prompt": "[calm] Audi a avut exact acest caz: o garnitură de filtru strivită a lăsat lichid nefiltrat în pompă. A stricat și pompa, și senzorul de presiune."
+  },
+  {
+   "id": 142,
+   "show": "Presiunea prea mică poate veni și din afara pompei: o conductă care pierde sau un sorb astupat.",
+   "v": "Presiunea prea mică poate veni și din afara pompei: o conductă care pierde sau un sorb astupat.",
+   "kind": "row",
+   "prompt": "[calm] Presiunea prea mică poate veni și din afara pompei: o conductă care pierde sau un sorb astupat."
+  },
+  {
+   "id": 143,
+   "show": "Iar presiunea prea mare, dintr-un injector înfundat sau dintr-un senzor de presiune care arată greșit.",
+   "v": "Iar presiunea prea mare, dintr-un injector înfundat sau dintr-un senzor de presiune care arată greșit.",
+   "kind": "row",
+   "prompt": "[calm] Iar presiunea prea mare, dintr-un injector înfundat sau dintr-un senzor de presiune care arată greșit."
+  },
+  {
+   "id": 144,
+   "show": "Dacă presiunea nu se face din câteva încercări, calculatorul oprește dozarea și pornește numărătoarea.",
+   "v": "Dacă presiunea nu se face din câteva încercări, calculatorul oprește dozarea și pornește numărătoarea.",
+   "kind": "row",
+   "prompt": "[calm] Dacă presiunea nu se face din câteva încercări, calculatorul oprește dozarea și pornește numărătoarea."
+  },
+  {
+   "id": 145,
+   "show": "Noi măsurăm întâi presiunea și debitul și verificăm traseul. Abia apoi vorbim despre pompă.",
+   "v": "Noi măsurăm întâi presiunea și debitul și verificăm traseul. Abia apoi vorbim despre pompă.",
+   "kind": "row",
+   "prompt": "[calm] Noi măsurăm întâi presiunea și debitul și verificăm traseul. Abia apoi vorbim despre pompă."
+  },
+  {
+   "id": 146,
+   "show": "Cristale albe pe o conductă, sub mașină. Nu sunt sare de pe drum. Pe acolo pierde sistemul AdBlue.",
+   "v": "Cristale albe pe o conductă, sub mașină. Nu sunt sare de pe drum. Pe acolo pierde sistemul AdBlue.",
+   "kind": "hook",
+   "prompt": "[serious] Cristale albe pe o conductă, sub mașină. Nu sunt sare de pe drum. Pe acolo pierde sistemul AdBlue."
+  },
+  {
+   "id": 147,
+   "show": "Episodul 8 din 17: scurgerile și cristalele din rezervor.",
+   "v": "Episodul opt din șaptesprezece: scurgerile și cristalele din rezervor.",
+   "kind": "ep",
+   "prompt": "[calm] Episodul opt din șaptesprezece: scurgerile și cristalele din rezervor."
+  },
+  {
+   "id": 148,
+   "show": "AdBlue-ul scurs se usucă și lasă uree: o crustă albă, chiar la locul scurgerii.",
+   "v": "AdBlue-ul scurs se usucă și lasă uree: o crustă albă, chiar la locul scurgerii.",
+   "kind": "row",
+   "prompt": "[calm] AdBlue-ul scurs se usucă și lasă uree: o crustă albă, chiar la locul scurgerii."
+  },
+  {
+   "id": 149,
+   "show": "E cel mai cinstit martor din tot sistemul: îți arată exact racordul care nu ține.",
+   "v": "E cel mai cinstit martor din tot sistemul: îți arată exact racordul care nu ține.",
+   "kind": "row",
+   "prompt": "[calm] E cel mai cinstit martor din tot sistemul: îți arată exact racordul care nu ține."
+  },
+  {
+   "id": 150,
+   "show": "Volkswagen a avut conducte la care racordul dinspre injector pierdea. Eroarea era „presiune prea mică”.",
+   "v": "Volkswagen a avut conducte la care racordul dinspre injector pierdea. Eroarea era presiune prea mică.",
+   "kind": "row",
+   "prompt": "[calm] Volkswagen a avut conducte la care racordul dinspre injector pierdea. Eroarea era presiune prea mică."
+  },
+  {
+   "id": 151,
+   "show": "O conductă poate pierde și dacă e strivită, roasă sau crăpată de gheață.",
+   "v": "O conductă poate pierde și dacă e strivită, roasă sau crăpată de gheață.",
+   "kind": "row",
+   "prompt": "[calm] O conductă poate pierde și dacă e strivită, roasă sau crăpată de gheață."
+  },
+  {
+   "id": 152,
+   "show": "Cristalele apar și înăuntru. Într-un rezervor care stă mult, mai ales pe ger, ureea se depune pe fund.",
+   "v": "Cristalele apar și înăuntru. Într-un rezervor care stă mult, mai ales pe ger, ureea se depune pe fund.",
+   "kind": "row",
+   "prompt": "[calm] Cristalele apar și înăuntru. Într-un rezervor care stă mult, mai ales pe ger, ureea se depune pe fund."
+  },
+  {
+   "id": 153,
+   "show": "De acolo ajunge pe senzorul de nivel, pe sorb și în pompă.",
+   "v": "De acolo ajunge pe senzorul de nivel, pe sorb și în pompă.",
+   "kind": "row",
+   "prompt": "[calm] De acolo ajunge pe senzorul de nivel, pe sorb și în pompă."
+  },
+  {
+   "id": 154,
+   "show": "La unele rezervoare, modulul electronic e prins chiar pe rezervor. Orice scurgere ajunge direct pe el, iar lichidul este coroziv.",
+   "v": "La unele rezervoare, modulul electronic e prins chiar pe rezervor. Orice scurgere ajunge direct pe el, iar lichidul este coroziv.",
+   "kind": "row",
+   "prompt": "[calm] La unele rezervoare, modulul electronic e prins chiar pe rezervor. Orice scurgere ajunge direct pe el, iar lichidul este coroziv."
+  },
+  {
+   "id": 155,
+   "show": "Stellantis are un program special pentru rezervoarele de uree ale unor modele Peugeot, Citroën, DS și Opel fabricate între 2014 și 2020.",
+   "v": "Stellantis are un program special pentru rezervoarele de uree ale unor modele Peugeot, Citroën, de-es și Opel fabricate între două mii paisprezece și două mii douăzeci.",
+   "kind": "row",
+   "prompt": "[calm] Stellantis are un program special pentru rezervoarele de uree ale unor modele Peugeot, Citroën, de-es și Opel fabricate între două mii paisprezece și două mii douăzeci."
+  },
+  {
+   "id": 156,
+   "show": "Cristalele se dizolvă în apă distilată caldă. Un rezervor cu depuneri, dar cu lichid curat, se poate spăla, nu doar înlocui.",
+   "v": "Cristalele se dizolvă în apă distilată caldă. Un rezervor cu depuneri, dar cu lichid curat, se poate spăla, nu doar înlocui.",
+   "kind": "row",
+   "prompt": "[calm] Cristalele se dizolvă în apă distilată caldă. Un rezervor cu depuneri, dar cu lichid curat, se poate spăla, nu doar înlocui."
+  },
+  {
+   "id": 157,
+   "show": "Noi căutăm întâi urmele albe, pe tot traseul, și verificăm rezervorul pe dinăuntru.",
+   "v": "Noi căutăm întâi urmele albe, pe tot traseul, și verificăm rezervorul pe dinăuntru.",
+   "kind": "row",
+   "prompt": "[calm] Noi căutăm întâi urmele albe, pe tot traseul, și verificăm rezervorul pe dinăuntru."
+  },
+  {
+   "id": 158,
+   "show": "La minus 11 grade, AdBlue-ul îngheață bocnă. Are voie mașina să meargă așa? Are. Dar numai dacă îi merge încălzirea.",
+   "v": "La minus unsprezece grade, AdBlue-ul îngheață bocnă. Are voie mașina să meargă așa? Are. Dar numai dacă îi merge încălzirea.",
+   "kind": "hook",
+   "prompt": "[serious] La minus unsprezece grade, AdBlue-ul îngheață bocnă. Are voie mașina să meargă așa? Are. Dar numai dacă îi merge încălzirea."
+  },
+  {
+   "id": 159,
+   "show": "Episodul 9 din 17: gerul și încălzirea.",
+   "v": "Episodul nouă din șaptesprezece: gerul și încălzirea.",
+   "kind": "ep",
+   "prompt": "[calm] Episodul nouă din șaptesprezece: gerul și încălzirea."
+  },
+  {
+   "id": 160,
+   "show": "Înghețul nu strică lichidul. După dezgheț este la fel de bun.",
+   "v": "Înghețul nu strică lichidul. După dezgheț este la fel de bun.",
+   "kind": "row",
+   "prompt": "[calm] Înghețul nu strică lichidul. După dezgheț este la fel de bun."
+  },
+  {
+   "id": 161,
+   "show": "Sistemul are trei încălziri: una în rezervor, una pe pompă și una de-a lungul conductei.",
+   "v": "Sistemul are trei încălziri: una în rezervor, una pe pompă și una de-a lungul conductei.",
+   "kind": "row",
+   "prompt": "[calm] Sistemul are trei încălziri: una în rezervor, una pe pompă și una de-a lungul conductei."
+  },
+  {
+   "id": 162,
+   "show": "Pornesc singure când afară sunt mai puțin de minus 5, minus 7 grade.",
+   "v": "Pornesc singure când afară sunt mai puțin de minus cinci, minus șapte grade.",
+   "kind": "row",
+   "prompt": "[calm] Pornesc singure când afară sunt mai puțin de minus cinci, minus șapte grade."
+  },
+  {
+   "id": 163,
+   "show": "Norma cere lichid gata de injectat în 20 de minute de la pornire, la minus 15 grade.",
+   "v": "Norma cere lichid gata de injectat în douăzeci de minute de la pornire, la minus cincisprezece grade.",
+   "kind": "row",
+   "prompt": "[calm] Norma cere lichid gata de injectat în douăzeci de minute de la pornire, la minus cincisprezece grade."
+  },
+  {
+   "id": 164,
+   "show": "Calculatorul măsoară curentul fiecărei încălziri. Dacă una nu trage cât trebuie, eroarea apare și vara.",
+   "v": "Calculatorul măsoară curentul fiecărei încălziri. Dacă una nu trage cât trebuie, eroarea apare și vara.",
+   "kind": "row",
+   "prompt": "[calm] Calculatorul măsoară curentul fiecărei încălziri. Dacă una nu trage cât trebuie, eroarea apare și vara."
+  },
+  {
+   "id": 165,
+   "show": "Ce cedează? Rezistența din rezervor. La temperaturi mari, lichidul îi atacă lamelele și îi schimbă rezistența electrică.",
+   "v": "Ce cedează? Rezistența din rezervor. La temperaturi mari, lichidul îi atacă lamelele și îi schimbă rezistența electrică.",
+   "kind": "row",
+   "prompt": "[calm] Ce cedează? Rezistența din rezervor. La temperaturi mari, lichidul îi atacă lamelele și îi schimbă rezistența electrică."
+  },
+  {
+   "id": 166,
+   "show": "Sau modulul care o comandă. Volkswagen a avut module la care AdBlue-ul a ajuns pe electronică.",
+   "v": "Sau modulul care o comandă. Volkswagen a avut module la care AdBlue-ul a ajuns pe electronică.",
+   "kind": "row",
+   "prompt": "[calm] Sau modulul care o comandă. Volkswagen a avut module la care AdBlue-ul a ajuns pe electronică."
+  },
+  {
+   "id": 167,
+   "show": "Sau senzorul de temperatură din rezervor, care se degradează și arată greșit.",
+   "v": "Sau senzorul de temperatură din rezervor, care se degradează și arată greșit.",
+   "kind": "row",
+   "prompt": "[calm] Sau senzorul de temperatură din rezervor, care se degradează și arată greșit."
+  },
+  {
+   "id": 168,
+   "show": "Fără încălzire, pe ger, sistemul nu mai poate doza. Urmează numărătoarea inversă.",
+   "v": "Fără încălzire, pe ger, sistemul nu mai poate doza. Urmează numărătoarea inversă.",
+   "kind": "row",
+   "prompt": "[calm] Fără încălzire, pe ger, sistemul nu mai poate doza. Urmează numărătoarea inversă."
+  },
+  {
+   "id": 169,
+   "show": "La noi se măsoară fiecare circuit: rezistența, senzorul, modulul și cablajul dintre ele.",
+   "v": "La noi se măsoară fiecare circuit: rezistența, senzorul, modulul și cablajul dintre ele.",
+   "kind": "row",
+   "prompt": "[calm] La noi se măsoară fiecare circuit: rezistența, senzorul, modulul și cablajul dintre ele."
+  },
+  {
+   "id": 170,
+   "show": "Ai oprit motorul și sub mașină se mai aude ceva câteva secunde. Nu e un defect. E pompa de AdBlue, care își golește conducta.",
+   "v": "Ai oprit motorul și sub mașină se mai aude ceva câteva secunde. Nu e un defect. E pompa de AdBlue, care își golește conducta.",
+   "kind": "hook",
+   "prompt": "[serious] Ai oprit motorul și sub mașină se mai aude ceva câteva secunde. Nu e un defect. E pompa de AdBlue, care își golește conducta."
+  },
+  {
+   "id": 171,
+   "show": "Episodul 10 din 17: golirea conductei și gheața.",
+   "v": "Episodul zece din șaptesprezece: golirea conductei și gheața.",
+   "kind": "ep",
+   "prompt": "[calm] Episodul zece din șaptesprezece: golirea conductei și gheața."
+  },
+  {
+   "id": 172,
+   "show": "Lichidul rămas în conductă și în injector ar îngheța peste noapte. Iar gheața se dilată.",
+   "v": "Lichidul rămas în conductă și în injector ar îngheța peste noapte. Iar gheața se dilată.",
+   "kind": "row",
+   "prompt": "[calm] Lichidul rămas în conductă și în injector ar îngheța peste noapte. Iar gheața se dilată."
+  },
+  {
+   "id": 173,
+   "show": "De aceea, la oprire, pompa îl trage înapoi în rezervor.",
+   "v": "De aceea, la oprire, pompa îl trage înapoi în rezervor.",
+   "kind": "row",
+   "prompt": "[calm] De aceea, la oprire, pompa îl trage înapoi în rezervor."
+  },
+  {
+   "id": 174,
+   "show": "La Passatul din 2015 durează cam 5 secunde. La sistemele mai vechi, cam un minut.",
+   "v": "La Passatul din două mii cincisprezece durează cam cinci secunde. La sistemele mai vechi, cam un minut.",
+   "kind": "row",
+   "prompt": "[calm] La Passatul din două mii cincisprezece durează cam cinci secunde. La sistemele mai vechi, cam un minut."
+  },
+  {
+   "id": 175,
+   "show": "Volkswagen scrie limpede: în acest timp, bateria nu se deconectează.",
+   "v": "Volkswagen scrie limpede: în acest timp, bateria nu se deconectează.",
+   "kind": "row",
+   "prompt": "[calm] Volkswagen scrie limpede: în acest timp, bateria nu se deconectează."
+  },
+  {
+   "id": 176,
+   "show": "Dacă golirea nu se face, lichidul poate îngheța în conductă și în injector.",
+   "v": "Dacă golirea nu se face, lichidul poate îngheța în conductă și în injector.",
+   "kind": "row",
+   "prompt": "[calm] Dacă golirea nu se face, lichidul poate îngheța în conductă și în injector."
+  },
+  {
+   "id": 177,
+   "show": "Tot gheața păcălește și senzorii. După un ger lung, lichidul se dezgheață doar în jurul rezistenței. Restul rămâne bloc.",
+   "v": "Tot gheața păcălește și senzorii. După un ger lung, lichidul se dezgheață doar în jurul rezistenței. Restul rămâne bloc.",
+   "kind": "row",
+   "prompt": "[calm] Tot gheața păcălește și senzorii. După un ger lung, lichidul se dezgheață doar în jurul rezistenței. Restul rămâne bloc."
+  },
+  {
+   "id": 178,
+   "show": "Senzorul de nivel nu mai primește ecou și anunță eroare, deși lichid este destul.",
+   "v": "Senzorul de nivel nu mai primește ecou și anunță eroare, deși lichid este destul.",
+   "kind": "row",
+   "prompt": "[calm] Senzorul de nivel nu mai primește ecou și anunță eroare, deși lichid este destul."
+  },
+  {
+   "id": 179,
+   "show": "De aceea, pe ger, rezervorul nu se ține plin ochi. Sub zero grade, Mercedes recomandă la Sprinter între 50 și 85 la sută.",
+   "v": "De aceea, pe ger, rezervorul nu se ține plin ochi. Sub zero grade, Mercedes recomandă la Sprinter între cincizeci și optzeci și cinci la sută.",
+   "kind": "row",
+   "prompt": "[calm] De aceea, pe ger, rezervorul nu se ține plin ochi. Sub zero grade, Mercedes recomandă la Sprinter între cincizeci și optzeci și cinci la sută."
+  },
+  {
+   "id": 180,
+   "show": "Iar o mașină cu asemenea eroare se lasă întâi la căldură, peste noapte. Abia apoi se judecă.",
+   "v": "Iar o mașină cu asemenea eroare se lasă întâi la căldură, peste noapte. Abia apoi se judecă.",
+   "kind": "row",
+   "prompt": "[calm] Iar o mașină cu asemenea eroare se lasă întâi la căldură, peste noapte. Abia apoi se judecă."
+  },
+  {
+   "id": 181,
+   "show": "Noi nu schimbăm un senzor înghețat. Întâi dezghețăm, apoi măsurăm.",
+   "v": "Noi nu schimbăm un senzor înghețat. Întâi dezghețăm, apoi măsurăm.",
+   "kind": "row",
+   "prompt": "[calm] Noi nu schimbăm un senzor înghețat. Întâi dezghețăm, apoi măsurăm."
+  },
+  {
+   "id": 182,
+   "show": "Rezervorul de AdBlue e plin, iar bordul numără kilometrii ca și cum ar fi gol.",
+   "v": "Rezervorul de AdBlue e plin, iar bordul numără kilometrii ca și cum ar fi gol.",
+   "kind": "hook",
+   "prompt": "[serious] Rezervorul de AdBlue e plin, iar bordul numără kilometrii ca și cum ar fi gol."
+  },
+  {
+   "id": 183,
+   "show": "Episodul 11 din 17: senzorii din rezervor.",
+   "v": "Episodul unsprezece din șaptesprezece: senzorii din rezervor.",
+   "kind": "ep",
+   "prompt": "[calm] Episodul unsprezece din șaptesprezece: senzorii din rezervor."
+  },
+  {
+   "id": 184,
+   "show": "Nivelul îl măsoară un senzor din modulul rezervorului. Cele vechi au electrozi de inox, cele noi lucrează cu ultrasunete.",
+   "v": "Nivelul îl măsoară un senzor din modulul rezervorului. Cele vechi au electrozi de inox, cele noi lucrează cu ultrasunete.",
+   "kind": "row",
+   "prompt": "[calm] Nivelul îl măsoară un senzor din modulul rezervorului. Cele vechi au electrozi de inox, cele noi lucrează cu ultrasunete."
+  },
+  {
+   "id": 185,
+   "show": "Senzorul cu ultrasunete trimite un impuls în sus și cronometrează ecoul de la suprafața lichidului.",
+   "v": "Senzorul cu ultrasunete trimite un impuls în sus și cronometrează ecoul de la suprafața lichidului.",
+   "kind": "row",
+   "prompt": "[calm] Senzorul cu ultrasunete trimite un impuls în sus și cronometrează ecoul de la suprafața lichidului."
+  },
+  {
+   "id": 186,
+   "show": "Orice stă în calea impulsului îl derutează: cristale, gheață, bule sau un rezervor prea plin.",
+   "v": "Orice stă în calea impulsului îl derutează: cristale, gheață, bule sau un rezervor prea plin.",
+   "kind": "row",
+   "prompt": "[calm] Orice stă în calea impulsului îl derutează: cristale, gheață, bule sau un rezervor prea plin."
+  },
+  {
+   "id": 187,
+   "show": "Lângă el stă senzorul de temperatură. Cu o temperatură greșită, și nivelul iese greșit.",
+   "v": "Lângă el stă senzorul de temperatură. Cu o temperatură greșită, și nivelul iese greșit.",
+   "kind": "row",
+   "prompt": "[calm] Lângă el stă senzorul de temperatură. Cu o temperatură greșită, și nivelul iese greșit."
+  },
+  {
+   "id": 188,
+   "show": "Multe mașini au și senzor de calitate. Măsoară cât de repede trece sunetul prin lichid.",
+   "v": "Multe mașini au și senzor de calitate. Măsoară cât de repede trece sunetul prin lichid.",
+   "kind": "row",
+   "prompt": "[calm] Multe mașini au și senzor de calitate. Măsoară cât de repede trece sunetul prin lichid."
+  },
+  {
+   "id": 189,
+   "show": "Viteza sunetului depinde de temperatură și de concentrație. Lichid vechi, diluat sau cu bule înseamnă eroare de calitate.",
+   "v": "Viteza sunetului depinde de temperatură și de concentrație. Lichid vechi, diluat sau cu bule înseamnă eroare de calitate.",
+   "kind": "row",
+   "prompt": "[calm] Viteza sunetului depinde de temperatură și de concentrație. Lichid vechi, diluat sau cu bule înseamnă eroare de calitate."
+  },
+  {
+   "id": 190,
+   "show": "La multe mașini, senzorii nu se schimbă separat: vin cu modulul sau cu tot rezervorul.",
+   "v": "La multe mașini, senzorii nu se schimbă separat: vin cu modulul sau cu tot rezervorul.",
+   "kind": "row",
+   "prompt": "[calm] La multe mașini, senzorii nu se schimbă separat: vin cu modulul sau cu tot rezervorul."
+  },
+  {
+   "id": 191,
+   "show": "De aceea merită excluse întâi cauzele ieftine: lichidul, cristalele, gheața, supraumplerea și softul.",
+   "v": "De aceea merită excluse întâi cauzele ieftine: lichidul, cristalele, gheața, supraumplerea și softul.",
+   "kind": "row",
+   "prompt": "[calm] De aceea merită excluse întâi cauzele ieftine: lichidul, cristalele, gheața, supraumplerea și softul."
+  },
+  {
+   "id": 192,
+   "show": "Și bușonul contează: are o aerisire calibrată. Cu un capac nepotrivit, pot apărea defecte.",
+   "v": "Și bușonul contează: are o aerisire calibrată. Cu un capac nepotrivit, pot apărea defecte.",
+   "kind": "row",
+   "prompt": "[calm] Și bușonul contează: are o aerisire calibrată. Cu un capac nepotrivit, pot apărea defecte."
+  },
+  {
+   "id": 193,
+   "show": "Noi citim nivelul, temperatura și calitatea în timp real și le comparăm cu ce este, de fapt, în rezervor.",
+   "v": "Noi citim nivelul, temperatura și calitatea în timp real și le comparăm cu ce este, de fapt, în rezervor.",
+   "kind": "row",
+   "prompt": "[calm] Noi citim nivelul, temperatura și calitatea în timp real și le comparăm cu ce este, de fapt, în rezervor."
+  },
+  {
+   "id": 194,
+   "show": "O băltoacă adâncă, luată în viteză, poate crăpa un senzor de pe evacuare, încins la câteva sute de grade.",
+   "v": "O băltoacă adâncă, luată în viteză, poate crăpa un senzor de pe evacuare, încins la câteva sute de grade.",
+   "kind": "hook",
+   "prompt": "[serious] O băltoacă adâncă, luată în viteză, poate crăpa un senzor de pe evacuare, încins la câteva sute de grade."
+  },
+  {
+   "id": 195,
+   "show": "Episodul 12 din 17: senzorii NOx.",
+   "v": "Episodul doisprezece din șaptesprezece: senzorii nox.",
+   "kind": "ep",
+   "prompt": "[calm] Episodul doisprezece din șaptesprezece: senzorii nox."
+  },
+  {
+   "id": 196,
+   "show": "Senzorii NOx măsoară oxizii de azot din gaze. De obicei sunt doi: unul înainte de catalizator, unul după.",
+   "v": "Senzorii nox măsoară oxizii de azot din gaze. De obicei sunt doi: unul înainte de catalizator, unul după.",
+   "kind": "row",
+   "prompt": "[calm] Senzorii nox măsoară oxizii de azot din gaze. De obicei sunt doi: unul înainte de catalizator, unul după."
+  },
+  {
+   "id": 197,
+   "show": "După primul se socotește doza de AdBlue. După al doilea se vede dacă sistemul chiar curăță.",
+   "v": "După primul se socotește doza de AdBlue. După al doilea se vede dacă sistemul chiar curăță.",
+   "kind": "row",
+   "prompt": "[calm] După primul se socotește doza de AdBlue. După al doilea se vede dacă sistemul chiar curăță."
+  },
+  {
+   "id": 198,
+   "show": "Înăuntru este o ceramică încălzită la peste 300 de grade, cu două camere mici.",
+   "v": "Înăuntru este o ceramică încălzită la peste trei sute de grade, cu două camere mici.",
+   "kind": "row",
+   "prompt": "[calm] Înăuntru este o ceramică încălzită la peste trei sute de grade, cu două camere mici."
+  },
+  {
+   "id": 199,
+   "show": "Ceramica fierbinte nu suportă apa. O picătură de condens o poate fisura.",
+   "v": "Ceramica fierbinte nu suportă apa. O picătură de condens o poate fisura.",
+   "kind": "row",
+   "prompt": "[calm] Ceramica fierbinte nu suportă apa. O picătură de condens o poate fisura."
+  },
+  {
+   "id": 200,
+   "show": "De aceea senzorul pornește abia după ce s-a uscat țeava. Pe drumuri scurte, uneori nu apucă.",
+   "v": "De aceea senzorul pornește abia după ce s-a uscat țeava. Pe drumuri scurte, uneori nu apucă.",
+   "kind": "row",
+   "prompt": "[calm] De aceea senzorul pornește abia după ce s-a uscat țeava. Pe drumuri scurte, uneori nu apucă."
+  },
+  {
+   "id": 201,
+   "show": "A doua cauză: murdăria. Funingine de la mersul scurt, ulei de la un motor care consumă, cristale de la o dozare greșită.",
+   "v": "A doua cauză: murdăria. Funingine de la mersul scurt, ulei de la un motor care consumă, cristale de la o dozare greșită.",
+   "kind": "row",
+   "prompt": "[calm] A doua cauză: murdăria. Funingine de la mersul scurt, ulei de la un motor care consumă, cristale de la o dozare greșită."
+  },
+  {
+   "id": 202,
+   "show": "A treia: cablajul și mufa modulului. Apă, sare, o lovitură sau un jder.",
+   "v": "A treia: cablajul și mufa modulului. Apă, sare, o lovitură sau un jder.",
+   "kind": "row",
+   "prompt": "[calm] A treia: cablajul și mufa modulului. Apă, sare, o lovitură sau un jder."
+  },
+  {
+   "id": 203,
+   "show": "A patra: vârsta. Ca o sondă lambda, senzorul îmbătrânește, răspunde încet și arată decalat.",
+   "v": "A patra: vârsta. Ca o sondă lambda, senzorul îmbătrânește, răspunde încet și arată decalat.",
+   "kind": "row",
+   "prompt": "[calm] A patra: vârsta. Ca o sondă lambda, senzorul îmbătrânește, răspunde încet și arată decalat."
+  },
+  {
+   "id": 204,
+   "show": "Un senzor care arată greșit duce la o doză greșită de AdBlue. Și de acolo, la depuneri sau la eroarea de eficiență.",
+   "v": "Un senzor care arată greșit duce la o doză greșită de AdBlue. Și de acolo, la depuneri sau la eroarea de eficiență.",
+   "kind": "row",
+   "prompt": "[calm] Un senzor care arată greșit duce la o doză greșită de AdBlue. Și de acolo, la depuneri sau la eroarea de eficiență."
+  },
+  {
+   "id": 205,
+   "show": "De aceea urmărim senzorii în mers, unul față de celălalt. Iar dacă îi schimbăm, îi adaptăm din tester.",
+   "v": "De aceea urmărim senzorii în mers, unul față de celălalt. Iar dacă îi schimbăm, îi adaptăm din tester.",
+   "kind": "row",
+   "prompt": "[calm] De aceea urmărim senzorii în mers, unul față de celălalt. Iar dacă îi schimbăm, îi adaptăm din tester."
+  },
+  {
+   "id": 206,
+   "show": "Eroare de eficiență la AdBlue și ți s-a spus că trebuie catalizator nou? La constructori, catalizatorul e ultimul pe listă, nu primul.",
+   "v": "Eroare de eficiență la AdBlue și ți s-a spus că trebuie catalizator nou? La constructori, catalizatorul e ultimul pe listă, nu primul.",
+   "kind": "hook",
+   "prompt": "[serious] Eroare de eficiență la AdBlue și ți s-a spus că trebuie catalizator nou? La constructori, catalizatorul e ultimul pe listă, nu primul."
+  },
+  {
+   "id": 207,
+   "show": "Episodul 13 din 17: catalizatorul.",
+   "v": "Episodul treisprezece din șaptesprezece: catalizatorul.",
+   "kind": "ep",
+   "prompt": "[calm] Episodul treisprezece din șaptesprezece: catalizatorul."
+  },
+  {
+   "id": 208,
+   "show": "În catalizator, amoniacul se prinde de un strat activ, cu cupru, și acolo întâlnește oxizii de azot.",
+   "v": "În catalizator, amoniacul se prinde de un strat activ, cu cupru, și acolo întâlnește oxizii de azot.",
+   "kind": "row",
+   "prompt": "[calm] În catalizator, amoniacul se prinde de un strat activ, cu cupru, și acolo întâlnește oxizii de azot."
+  },
+  {
+   "id": 209,
+   "show": "Primul lucru care îl strică este căldura extremă, repetată. Stratul activ îmbătrânește și nu mai prinde amoniacul.",
+   "v": "Primul lucru care îl strică este căldura extremă, repetată. Stratul activ îmbătrânește și nu mai prinde amoniacul.",
+   "kind": "row",
+   "prompt": "[calm] Primul lucru care îl strică este căldura extremă, repetată. Stratul activ îmbătrânește și nu mai prinde amoniacul."
+  },
+  {
+   "id": 210,
+   "show": "Iar la mașinile la care stratul SCR e pus chiar pe filtrul de particule, el trece prin fiecare regenerare. Regenerările dese îl obosesc mai repede.",
+   "v": "Iar la mașinile la care stratul es-ce-re e pus chiar pe filtrul de particule, el trece prin fiecare regenerare. Regenerările dese îl obosesc mai repede.",
+   "kind": "row",
+   "prompt": "[calm] Iar la mașinile la care stratul es-ce-re e pus chiar pe filtrul de particule, el trece prin fiecare regenerare. Regenerările dese îl obosesc mai repede."
+  },
+  {
+   "id": 211,
+   "show": "Al doilea: otrăvirea. Uleiul ars, lichidul de răcire, sulful și un AdBlue de proastă calitate se așază pe stratul activ.",
+   "v": "Al doilea: otrăvirea. Uleiul ars, lichidul de răcire, sulful și un AdBlue de proastă calitate se așază pe stratul activ.",
+   "kind": "row",
+   "prompt": "[calm] Al doilea: otrăvirea. Uleiul ars, lichidul de răcire, sulful și un AdBlue de proastă calitate se așază pe stratul activ."
+  },
+  {
+   "id": 212,
+   "show": "Uleiul și lichidul de răcire vin din motor. Aceleași cauze care înfundă filtrul de particule otrăvesc și catalizatorul SCR.",
+   "v": "Uleiul și lichidul de răcire vin din motor. Aceleași cauze care înfundă filtrul de particule otrăvesc și catalizatorul es-ce-re.",
+   "kind": "row",
+   "prompt": "[calm] Uleiul și lichidul de răcire vin din motor. Aceleași cauze care înfundă filtrul de particule otrăvesc și catalizatorul es-ce-re."
+  },
+  {
+   "id": 213,
+   "show": "Al treilea: depunerile de uree pe fața catalizatorului, de la o dozare greșită sau de la gaze prea reci.",
+   "v": "Al treilea: depunerile de uree pe fața catalizatorului, de la o dozare greșită sau de la gaze prea reci.",
+   "kind": "row",
+   "prompt": "[calm] Al treilea: depunerile de uree pe fața catalizatorului, de la o dozare greșită sau de la gaze prea reci."
+  },
+  {
+   "id": 214,
+   "show": "Calculatorul vede doar rezultatul: oxizii de azot de după catalizator nu scad cât trebuie.",
+   "v": "Calculatorul vede doar rezultatul: oxizii de azot de după catalizator nu scad cât trebuie.",
+   "kind": "row",
+   "prompt": "[calm] Calculatorul vede doar rezultatul: oxizii de azot de după catalizator nu scad cât trebuie."
+  },
+  {
+   "id": 215,
+   "show": "Exact același rezultat îl dau un lichid diluat, un injector înfundat, un senzor NOx decalat sau o scăpare pe evacuare.",
+   "v": "Exact același rezultat îl dau un lichid diluat, un injector înfundat, un senzor nox decalat sau o scăpare pe evacuare.",
+   "kind": "row",
+   "prompt": "[calm] Exact același rezultat îl dau un lichid diluat, un injector înfundat, un senzor nox decalat sau o scăpare pe evacuare."
+  },
+  {
+   "id": 216,
+   "show": "De aceea constructorii cer ordinea: scurgerile, debitul injectorului, lichidul, senzorii. Abia apoi catalizatorul.",
+   "v": "De aceea constructorii cer ordinea: scurgerile, debitul injectorului, lichidul, senzorii. Abia apoi catalizatorul.",
+   "kind": "row",
+   "prompt": "[calm] De aceea constructorii cer ordinea: scurgerile, debitul injectorului, lichidul, senzorii. Abia apoi catalizatorul."
+  },
+  {
+   "id": 217,
+   "show": "Iar dacă motorul a otrăvit catalizatorul, întâi se repară motorul. Altfel, catalizatorul nou are aceeași soartă.",
+   "v": "Iar dacă motorul a otrăvit catalizatorul, întâi se repară motorul. Altfel, catalizatorul nou are aceeași soartă.",
+   "kind": "row",
+   "prompt": "[calm] Iar dacă motorul a otrăvit catalizatorul, întâi se repară motorul. Altfel, catalizatorul nou are aceeași soartă."
+  },
+  {
+   "id": 218,
+   "show": "Pompă nouă, injector nou, lichid proaspăt, și eroarea de eficiență nu pleacă. Uneori cauza nu e deloc în sistemul AdBlue.",
+   "v": "Pompă nouă, injector nou, lichid proaspăt, și eroarea de eficiență nu pleacă. Uneori cauza nu e deloc în sistemul AdBlue.",
+   "kind": "hook",
+   "prompt": "[serious] Pompă nouă, injector nou, lichid proaspăt, și eroarea de eficiență nu pleacă. Uneori cauza nu e deloc în sistemul AdBlue."
+  },
+  {
+   "id": 219,
+   "show": "Episodul 14 din 17: motorul și evacuarea.",
+   "v": "Episodul paisprezece din șaptesprezece: motorul și evacuarea.",
+   "kind": "ep",
+   "prompt": "[calm] Episodul paisprezece din șaptesprezece: motorul și evacuarea."
+  },
+  {
+   "id": 220,
+   "show": "Doza de AdBlue se socotește după oxizii de azot pe care îi face motorul. Calculatorul îi estimează din aer, din EGR și din motorină.",
+   "v": "Doza de AdBlue se socotește după oxizii de azot pe care îi face motorul. Calculatorul îi estimează din aer, din e-ge-re și din motorină.",
+   "kind": "row",
+   "prompt": "[calm] Doza de AdBlue se socotește după oxizii de azot pe care îi face motorul. Calculatorul îi estimează din aer, din e-ge-re și din motorină."
+  },
+  {
+   "id": 221,
+   "show": "Oxizii de azot se formează în cilindru, la temperatură mare și cu oxigen în exces.",
+   "v": "Oxizii de azot se formează în cilindru, la temperatură mare și cu oxigen în exces.",
+   "kind": "row",
+   "prompt": "[calm] Oxizii de azot se formează în cilindru, la temperatură mare și cu oxigen în exces."
+  },
+  {
+   "id": 222,
+   "show": "Un EGR blocat sau un răcitor EGR înfundat întoarce mai puține gaze în cilindru. Arderea e mai fierbinte, iar oxizii de azot cresc peste calcul.",
+   "v": "Un e-ge-re blocat sau un răcitor e-ge-re înfundat întoarce mai puține gaze în cilindru. Arderea e mai fierbinte, iar oxizii de azot cresc peste calcul.",
+   "kind": "row",
+   "prompt": "[calm] Un e-ge-re blocat sau un răcitor e-ge-re înfundat întoarce mai puține gaze în cilindru. Arderea e mai fierbinte, iar oxizii de azot cresc peste calcul."
+  },
+  {
+   "id": 223,
+   "show": "BMW scrie în buletinul lui: la eroarea de eficiență, întâi se rezolvă celelalte erori de motor. EGR, aer, motorină, presiunea de supraalimentare.",
+   "v": "Be-em-ve scrie în buletinul lui: la eroarea de eficiență, întâi se rezolvă celelalte erori de motor. e-ge-re, aer, motorină, presiunea de supraalimentare.",
+   "kind": "row",
+   "prompt": "[calm] Be-em-ve scrie în buletinul lui: la eroarea de eficiență, întâi se rezolvă celelalte erori de motor. e-ge-re, aer, motorină, presiunea de supraalimentare."
+  },
+  {
+   "id": 224,
+   "show": "Și cere verificat termostatul. Unul blocat pe deschis ține motorul rece, schimbă EGR-ul și injecția, iar oxizii de azot nu mai sunt cei din calcul.",
+   "v": "Și cere verificat termostatul. Unul blocat pe deschis ține motorul rece, schimbă e-ge-re-ul și injecția, iar oxizii de azot nu mai sunt cei din calcul.",
+   "kind": "row",
+   "prompt": "[calm] Și cere verificat termostatul. Unul blocat pe deschis ține motorul rece, schimbă e-ge-re-ul și injecția, iar oxizii de azot nu mai sunt cei din calcul."
+  },
+  {
+   "id": 225,
+   "show": "Apoi evacuarea. O scăpare în fața senzorilor strică măsurătoarea: senzorii nu mai citesc gazele reale.",
+   "v": "Apoi evacuarea. O scăpare în fața senzorilor strică măsurătoarea: senzorii nu mai citesc gazele reale.",
+   "kind": "row",
+   "prompt": "[calm] Apoi evacuarea. O scăpare în fața senzorilor strică măsurătoarea: senzorii nu mai citesc gazele reale."
+  },
+  {
+   "id": 226,
+   "show": "Fără semnalul senzorului de temperatură din fața catalizatorului, injecția de AdBlue nu primește voie să pornească.",
+   "v": "Fără semnalul senzorului de temperatură din fața catalizatorului, injecția de AdBlue nu primește voie să pornească.",
+   "kind": "row",
+   "prompt": "[calm] Fără semnalul senzorului de temperatură din fața catalizatorului, injecția de AdBlue nu primește voie să pornească."
+  },
+  {
+   "id": 227,
+   "show": "Și catalizatorul de oxidare din față contează. El face dioxidul de azot de care reducerea are nevoie la rece.",
+   "v": "Și catalizatorul de oxidare din față contează. El face dioxidul de azot de care reducerea are nevoie la rece.",
+   "kind": "row",
+   "prompt": "[calm] Și catalizatorul de oxidare din față contează. El face dioxidul de azot de care reducerea are nevoie la rece."
+  },
+  {
+   "id": 228,
+   "show": "Mercedes cere, la aceeași eroare, probă cu fum pe admisie și pe evacuare și istoricul regenerărilor filtrului de particule.",
+   "v": "Mercedes cere, la aceeași eroare, probă cu fum pe admisie și pe evacuare și istoricul regenerărilor filtrului de particule.",
+   "kind": "row",
+   "prompt": "[calm] Mercedes cere, la aceeași eroare, probă cu fum pe admisie și pe evacuare și istoricul regenerărilor filtrului de particule."
+  },
+  {
+   "id": 229,
+   "show": "Noi citim toate erorile motorului, nu doar pe cea de AdBlue. Și verificăm EGR-ul, termostatul și etanșeitatea evacuării.",
+   "v": "Noi citim toate erorile motorului, nu doar pe cea de AdBlue. Și verificăm e-ge-re-ul, termostatul și etanșeitatea evacuării.",
+   "kind": "row",
+   "prompt": "[calm] Noi citim toate erorile motorului, nu doar pe cea de AdBlue. Și verificăm e-ge-re-ul, termostatul și etanșeitatea evacuării."
+  },
+  {
+   "id": 230,
+   "show": "O mufă plină de cristale albe poate bloca pornirea unui diesel. Nu din cauza motorului, ci a sistemului AdBlue.",
+   "v": "O mufă plină de cristale albe poate bloca pornirea unui diesel. Nu din cauza motorului, ci a sistemului AdBlue.",
+   "kind": "hook",
+   "prompt": "[serious] O mufă plină de cristale albe poate bloca pornirea unui diesel. Nu din cauza motorului, ci a sistemului AdBlue."
+  },
+  {
+   "id": 231,
+   "show": "Episodul 15 din 17: partea electrică și softul.",
+   "v": "Episodul cincisprezece din șaptesprezece: partea electrică și softul.",
+   "kind": "ep",
+   "prompt": "[calm] Episodul cincisprezece din șaptesprezece: partea electrică și softul."
+  },
+  {
+   "id": 232,
+   "show": "Sistemul AdBlue are multe fire: pompe, încălziri, senzori, injectorul și calculatorul care le comandă.",
+   "v": "Sistemul AdBlue are multe fire: pompe, încălziri, senzori, injectorul și calculatorul care le comandă.",
+   "kind": "row",
+   "prompt": "[calm] Sistemul AdBlue are multe fire: pompe, încălziri, senzori, injectorul și calculatorul care le comandă."
+  },
+  {
+   "id": 233,
+   "show": "Iar lichidul lui corodează metale ca cuprul, zincul și aluminiul.",
+   "v": "Iar lichidul lui corodează metale ca cuprul, zincul și aluminiul.",
+   "kind": "row",
+   "prompt": "[calm] Iar lichidul lui corodează metale ca cuprul, zincul și aluminiul."
+  },
+  {
+   "id": 234,
+   "show": "Mai mult, pătrunde ușor în spații înguste. De aceea Volkswagen cere ca piesele electrice să fie ferite de el.",
+   "v": "Mai mult, pătrunde ușor în spații înguste. De aceea Volkswagen cere ca piesele electrice să fie ferite de el.",
+   "kind": "row",
+   "prompt": "[calm] Mai mult, pătrunde ușor în spații înguste. De aceea Volkswagen cere ca piesele electrice să fie ferite de el."
+  },
+  {
+   "id": 235,
+   "show": "O picătură scursă pe o mufă se usucă, lasă cristale și roade contactele. Un constructor scrie că provoacă o coroziune rapidă.",
+   "v": "O picătură scursă pe o mufă se usucă, lasă cristale și roade contactele. Un constructor scrie că provoacă o coroziune rapidă.",
+   "kind": "row",
+   "prompt": "[calm] O picătură scursă pe o mufă se usucă, lasă cristale și roade contactele. Un constructor scrie că provoacă o coroziune rapidă."
+  },
+  {
+   "id": 236,
+   "show": "Volkswagen a avut chiar modulul încălzirii contaminat cu AdBlue. Dădea erori de încălzire, de nivel și de temperatură.",
+   "v": "Volkswagen a avut chiar modulul încălzirii contaminat cu AdBlue. Dădea erori de încălzire, de nivel și de temperatură.",
+   "kind": "row",
+   "prompt": "[calm] Volkswagen a avut chiar modulul încălzirii contaminat cu AdBlue. Dădea erori de încălzire, de nivel și de temperatură."
+  },
+  {
+   "id": 237,
+   "show": "Al doilea: legătura dintre calculatoare. La BMW, fără comunicația cu calculatorul de dozare apare direct defectul de sistem.",
+   "v": "Al doilea: legătura dintre calculatoare. La be-em-ve, fără comunicația cu calculatorul de dozare apare direct defectul de sistem.",
+   "kind": "row",
+   "prompt": "[calm] Al doilea: legătura dintre calculatoare. La be-em-ve, fără comunicația cu calculatorul de dozare apare direct defectul de sistem."
+  },
+  {
+   "id": 238,
+   "show": "Al treilea: softul. BMW și Mercedes au avut erori de dozare, de presiune sau de nivel rezolvate prin actualizare.",
+   "v": "Al treilea: softul. be-em-ve și Mercedes au avut erori de dozare, de presiune sau de nivel rezolvate prin actualizare.",
+   "kind": "row",
+   "prompt": "[calm] Al treilea: softul. be-em-ve și Mercedes au avut erori de dozare, de presiune sau de nivel rezolvate prin actualizare."
+  },
+  {
+   "id": 239,
+   "show": "Mercedes pune actualizarea softului pe primul loc, înaintea oricărei piese.",
+   "v": "Mercedes pune actualizarea softului pe primul loc, înaintea oricărei piese.",
+   "kind": "row",
+   "prompt": "[calm] Mercedes pune actualizarea softului pe primul loc, înaintea oricărei piese."
+  },
+  {
+   "id": 240,
+   "show": "O eroare de circuit nu înseamnă automat piesă stricată. Poate fi firul, mufa, siguranța sau masa.",
+   "v": "O eroare de circuit nu înseamnă automat piesă stricată. Poate fi firul, mufa, siguranța sau masa.",
+   "kind": "row",
+   "prompt": "[calm] O eroare de circuit nu înseamnă automat piesă stricată. Poate fi firul, mufa, siguranța sau masa."
+  },
+  {
+   "id": 241,
+   "show": "Noi măsurăm alimentarea, masa și comunicația și căutăm versiunea de soft înainte să comandăm piesa.",
+   "v": "Noi măsurăm alimentarea, masa și comunicația și căutăm versiunea de soft înainte să comandăm piesa.",
+   "kind": "row",
+   "prompt": "[calm] Noi măsurăm alimentarea, masa și comunicația și căutăm versiunea de soft înainte să comandăm piesa."
+  },
+  {
+   "id": 242,
+   "show": "Ți-au șters eroarea de AdBlue și mesajul a revenit după câteva zile? Era de așteptat.",
+   "v": "Ți-au șters eroarea de AdBlue și mesajul a revenit după câteva zile? Era de așteptat.",
+   "kind": "hook",
+   "prompt": "[serious] Ți-au șters eroarea de AdBlue și mesajul a revenit după câteva zile? Era de așteptat."
+  },
+  {
+   "id": 243,
+   "show": "Episodul 16 din 17: reparația făcută pe jumătate.",
+   "v": "Episodul șaisprezece din șaptesprezece: reparația făcută pe jumătate.",
+   "kind": "ep",
+   "prompt": "[calm] Episodul șaisprezece din șaptesprezece: reparația făcută pe jumătate."
+  },
+  {
+   "id": 244,
+   "show": "Legea nu lasă ștergerea să rezolve ceva. După o reparație, blocarea poate fi ridicată, dar mașina are cel mult 50 de kilometri ca să dovedească repararea.",
+   "v": "Legea nu lasă ștergerea să rezolve ceva. După o reparație, blocarea poate fi ridicată, dar mașina are cel mult cincizeci de kilometri ca să dovedească repararea.",
+   "kind": "row",
+   "prompt": "[calm] Legea nu lasă ștergerea să rezolve ceva. După o reparație, blocarea poate fi ridicată, dar mașina are cel mult cincizeci de kilometri ca să dovedească repararea."
+  },
+  {
+   "id": 245,
+   "show": "Dacă defectul e tot acolo, blocarea revine. Iar motivul rămâne într-o memorie care nu se poate șterge.",
+   "v": "Dacă defectul e tot acolo, blocarea revine. Iar motivul rămâne într-o memorie care nu se poate șterge.",
+   "kind": "row",
+   "prompt": "[calm] Dacă defectul e tot acolo, blocarea revine. Iar motivul rămâne într-o memorie care nu se poate șterge."
+  },
+  {
+   "id": 246,
+   "show": "Al doilea tipar: piese schimbate după cod. Pompă nouă pe o conductă care pierde, senzor nou într-un lichid vechi.",
+   "v": "Al doilea tipar: piese schimbate după cod. Pompă nouă pe o conductă care pierde, senzor nou într-un lichid vechi.",
+   "kind": "row",
+   "prompt": "[calm] Al doilea tipar: piese schimbate după cod. Pompă nouă pe o conductă care pierde, senzor nou într-un lichid vechi."
+  },
+  {
+   "id": 247,
+   "show": "BMW avertizează direct: nu se schimbă piese una după alta după raportul de diagnoză.",
+   "v": "Be-em-ve avertizează direct: nu se schimbă piese una după alta după raportul de diagnoză.",
+   "kind": "row",
+   "prompt": "[calm] Be-em-ve avertizează direct: nu se schimbă piese una după alta după raportul de diagnoză."
+  },
+  {
+   "id": 248,
+   "show": "Al treilea: montajul murdar. Audi cere conductele spălate cu apă înainte de a lega pompa nouă, ca să nu intre mizerie.",
+   "v": "Al treilea: montajul murdar. Audi cere conductele spălate cu apă înainte de a lega pompa nouă, ca să nu intre mizerie.",
+   "kind": "row",
+   "prompt": "[calm] Al treilea: montajul murdar. Audi cere conductele spălate cu apă înainte de a lega pompa nouă, ca să nu intre mizerie."
+  },
+  {
+   "id": 249,
+   "show": "Garniturile se schimbă, iar AdBlue-ul scurs pe mufe și pe caroserie se spală imediat, cu apă.",
+   "v": "Garniturile se schimbă, iar AdBlue-ul scurs pe mufe și pe caroserie se spală imediat, cu apă.",
+   "kind": "row",
+   "prompt": "[calm] Garniturile se schimbă, iar AdBlue-ul scurs pe mufe și pe caroserie se spală imediat, cu apă."
+  },
+  {
+   "id": 250,
+   "show": "Al patrulea: adaptările. Dozarea învățată, nivelul, senzorii NOx noi: calculatorul trebuie anunțat.",
+   "v": "Al patrulea: adaptările. Dozarea învățată, nivelul, senzorii nox noi: calculatorul trebuie anunțat.",
+   "kind": "row",
+   "prompt": "[calm] Al patrulea: adaptările. Dozarea învățată, nivelul, senzorii nox noi: calculatorul trebuie anunțat."
+  },
+  {
+   "id": 251,
+   "show": "Unele erori se sting abia după un drum de probă reușit. La BMW, între 20 de minute și o oră, la viteză constantă.",
+   "v": "Unele erori se sting abia după un drum de probă reușit. La be-em-ve, între douăzeci de minute și o oră, la viteză constantă.",
+   "kind": "row",
+   "prompt": "[calm] Unele erori se sting abia după un drum de probă reușit. La be-em-ve, între douăzeci de minute și o oră, la viteză constantă."
+  },
+  {
+   "id": 252,
+   "show": "Al cincilea, cel mai grav: emulatorul. Simulează semnalele senzorilor ca să ascundă că nu se mai injectează nimic.",
+   "v": "Al cincilea, cel mai grav: emulatorul. Simulează semnalele senzorilor ca să ascundă că nu se mai injectează nimic.",
+   "kind": "row",
+   "prompt": "[calm] Al cincilea, cel mai grav: emulatorul. Simulează semnalele senzorilor ca să ascundă că nu se mai injectează nimic."
+  },
+  {
+   "id": 253,
+   "show": "Mașina nu mai respectă norma cu care a fost omologată, iar circulația fără reactiv poate fi sancționată. Noi nu montăm emulatoare.",
+   "v": "Mașina nu mai respectă norma cu care a fost omologată, iar circulația fără reactiv poate fi sancționată. Noi nu montăm emulatoare.",
+   "kind": "row",
+   "prompt": "[calm] Mașina nu mai respectă norma cu care a fost omologată, iar circulația fără reactiv poate fi sancționată. Noi nu montăm emulatoare."
+  },
+  {
+   "id": 254,
+   "show": "51 de cauze pot aprinde martorul AdBlue. Una singură se rezolvă cu un bidon.",
+   "v": "Cincizeci și una de cauze pot aprinde martorul AdBlue. Una singură se rezolvă cu un bidon.",
+   "kind": "hook",
+   "prompt": "[serious] Cincizeci și una de cauze pot aprinde martorul AdBlue. Una singură se rezolvă cu un bidon."
+  },
+  {
+   "id": 255,
+   "show": "Episodul final: ce facem noi la Turbo Doctor.",
+   "v": "Episodul final: ce facem noi la Turbo Doctor.",
+   "kind": "ep",
+   "prompt": "[calm] Episodul final: ce facem noi la Turbo Doctor."
+  },
+  {
+   "id": 256,
+   "show": "De aceea nu începem cu piesa. Începem cu diagnoza, care la noi este gratuită.",
+   "v": "De aceea nu începem cu piesa. Începem cu diagnoza, care la noi este gratuită.",
+   "kind": "row",
+   "prompt": "[calm] De aceea nu începem cu piesa. Începem cu diagnoza, care la noi este gratuită."
+  },
+  {
+   "id": 257,
+   "show": "Citim toate erorile, ale motorului și ale sistemului AdBlue, și parametrii în timp real.",
+   "v": "Citim toate erorile, ale motorului și ale sistemului AdBlue, și parametrii în timp real.",
+   "kind": "row",
+   "prompt": "[calm] Citim toate erorile, ale motorului și ale sistemului AdBlue, și parametrii în timp real."
+  },
+  {
+   "id": 258,
+   "show": "Nivelul, temperatura și calitatea din rezervor, presiunea, doza, cei doi senzori NOx.",
+   "v": "Nivelul, temperatura și calitatea din rezervor, presiunea, doza, cei doi senzori nox.",
+   "kind": "row",
+   "prompt": "[calm] Nivelul, temperatura și calitatea din rezervor, presiunea, doza, cei doi senzori nox."
+  },
+  {
+   "id": 259,
+   "show": "Verificăm lichidul: concentrația, mirosul, urmele de motorină.",
+   "v": "Verificăm lichidul: concentrația, mirosul, urmele de motorină.",
+   "kind": "row",
+   "prompt": "[calm] Verificăm lichidul: concentrația, mirosul, urmele de motorină."
+  },
+  {
+   "id": 260,
+   "show": "Căutăm cristalele albe pe tot traseul și ne uităm în țeavă, la injector și la mixer.",
+   "v": "Căutăm cristalele albe pe tot traseul și ne uităm în țeavă, la injector și la mixer.",
+   "kind": "row",
+   "prompt": "[calm] Căutăm cristalele albe pe tot traseul și ne uităm în țeavă, la injector și la mixer."
+  },
+  {
+   "id": 261,
+   "show": "Probăm injectorul: ceață și cantitatea corectă. Măsurăm încălzirile și cablajul.",
+   "v": "Probăm injectorul: ceață și cantitatea corectă. Măsurăm încălzirile și cablajul.",
+   "kind": "row",
+   "prompt": "[calm] Probăm injectorul: ceață și cantitatea corectă. Măsurăm încălzirile și cablajul."
+  },
+  {
+   "id": 262,
+   "show": "Și verificăm motorul: EGR-ul, termostatul, injectoarele, turbina, etanșeitatea evacuării.",
+   "v": "Și verificăm motorul: e-ge-re-ul, termostatul, injectoarele, turbina, etanșeitatea evacuării.",
+   "kind": "row",
+   "prompt": "[calm] Și verificăm motorul: e-ge-re-ul, termostatul, injectoarele, turbina, etanșeitatea evacuării."
+  },
+  {
+   "id": 263,
+   "show": "Abia apoi îți spunem ce piesă trebuie reparată sau înlocuită. Și numai dacă starea ei o cere.",
+   "v": "Abia apoi îți spunem ce piesă trebuie reparată sau înlocuită. Și numai dacă starea ei o cere.",
+   "kind": "row",
+   "prompt": "[calm] Abia apoi îți spunem ce piesă trebuie reparată sau înlocuită. Și numai dacă starea ei o cere."
+  },
+  {
+   "id": 264,
+   "show": "După reparație facem adaptările și drumul de probă, ca eroarea să se stingă de-a binelea.",
+   "v": "După reparație facem adaptările și drumul de probă, ca eroarea să se stingă de-a binelea.",
+   "kind": "row",
+   "prompt": "[calm] După reparație facem adaptările și drumul de probă, ca eroarea să se stingă de-a binelea."
+  },
+  {
+   "id": 265,
+   "show": "Primești piesele vechi și explicația a ce am găsit.",
+   "v": "Primești piesele vechi și explicația a ce am găsit.",
+   "kind": "row",
+   "prompt": "[calm] Primești piesele vechi și explicația a ce am găsit."
+  }
+ ],
+ "films": {
+  "L": [
+   [
+    0
+   ],
+   [
+    1
+   ],
+   [
+    2
+   ],
+   [
+    3
+   ],
+   [
+    4
+   ],
+   [
+    5
+   ],
+   [
+    6
+   ],
+   [
+    7
+   ],
+   [
+    8
+   ],
+   [
+    9
+   ],
+   [
+    10
+   ],
+   [
+    11
+   ],
+   [
+    12
+   ],
+   [
+    13
+   ],
+   [
+    14
+   ],
+   [
+    15
+   ],
+   [
+    16
+   ],
+   [
+    17
+   ],
+   [
+    18
+   ],
+   [
+    19
+   ],
+   [
+    20
+   ],
+   [
+    21
+   ],
+   [
+    22
+   ],
+   [
+    23
+   ],
+   [
+    24
+   ],
+   [
+    25
+   ],
+   [
+    26
+   ],
+   [
+    27
+   ],
+   [
+    28
+   ],
+   [
+    29
+   ],
+   [
+    30
+   ],
+   [
+    31
+   ],
+   [
+    32
+   ],
+   [
+    33
+   ],
+   [
+    34
+   ],
+   [
+    35
+   ],
+   [
+    36
+   ],
+   [
+    37
+   ],
+   [
+    38
+   ],
+   [
+    39
+   ],
+   [
+    40
+   ],
+   [
+    41
+   ],
+   [
+    42
+   ],
+   [
+    43
+   ],
+   [
+    44
+   ],
+   [
+    45
+   ],
+   [
+    46
+   ],
+   [
+    47
+   ],
+   [
+    48
+   ],
+   [
+    49
+   ],
+   [
+    50
+   ],
+   [
+    51
+   ],
+   [
+    52
+   ],
+   [
+    53
+   ],
+   [
+    54
+   ],
+   [
+    55
+   ],
+   [
+    56
+   ],
+   [
+    57
+   ],
+   [
+    58
+   ],
+   [
+    59
+   ]
+  ],
+  "1": [
+   [
+    60
+   ],
+   [
+    61,
+    62
+   ],
+   [
+    63
+   ],
+   [
+    64
+   ],
+   [
+    65
+   ],
+   [
+    66
+   ],
+   [
+    67
+   ],
+   [
+    68
+   ],
+   [
+    69
+   ],
+   [
+    70
+   ],
+   [
+    71
+   ],
+   [
+    72
+   ],
+   [
+    73
+   ],
+   [
+    59
+   ]
+  ],
+  "2": [
+   [
+    74
+   ],
+   [
+    61,
+    75
+   ],
+   [
+    76
+   ],
+   [
+    77
+   ],
+   [
+    78
+   ],
+   [
+    79
+   ],
+   [
+    80
+   ],
+   [
+    81
+   ],
+   [
+    82
+   ],
+   [
+    83
+   ],
+   [
+    84
+   ],
+   [
+    85
+   ],
+   [
+    73
+   ],
+   [
+    59
+   ]
+  ],
+  "3": [
+   [
+    86
+   ],
+   [
+    61,
+    87
+   ],
+   [
+    88
+   ],
+   [
+    89
+   ],
+   [
+    90
+   ],
+   [
+    91
+   ],
+   [
+    92
+   ],
+   [
+    93
+   ],
+   [
+    94
+   ],
+   [
+    95
+   ],
+   [
+    96
+   ],
+   [
+    97
+   ],
+   [
+    73
+   ],
+   [
+    59
+   ]
+  ],
+  "4": [
+   [
+    98
+   ],
+   [
+    61,
+    99
+   ],
+   [
+    100
+   ],
+   [
+    101
+   ],
+   [
+    102
+   ],
+   [
+    103
+   ],
+   [
+    104
+   ],
+   [
+    105
+   ],
+   [
+    106
+   ],
+   [
+    107
+   ],
+   [
+    108
+   ],
+   [
+    109
+   ],
+   [
+    73
+   ],
+   [
+    59
+   ]
+  ],
+  "5": [
+   [
+    110
+   ],
+   [
+    61,
+    111
+   ],
+   [
+    112
+   ],
+   [
+    113
+   ],
+   [
+    114
+   ],
+   [
+    115
+   ],
+   [
+    116
+   ],
+   [
+    117
+   ],
+   [
+    118
+   ],
+   [
+    119
+   ],
+   [
+    120
+   ],
+   [
+    121
+   ],
+   [
+    73
+   ],
+   [
+    59
+   ]
+  ],
+  "6": [
+   [
+    122
+   ],
+   [
+    61,
+    123
+   ],
+   [
+    124
+   ],
+   [
+    125
+   ],
+   [
+    126
+   ],
+   [
+    127
+   ],
+   [
+    128
+   ],
+   [
+    129
+   ],
+   [
+    130
+   ],
+   [
+    131
+   ],
+   [
+    132
+   ],
+   [
+    133
+   ],
+   [
+    73
+   ],
+   [
+    59
+   ]
+  ],
+  "7": [
+   [
+    134
+   ],
+   [
+    61,
+    135
+   ],
+   [
+    136
+   ],
+   [
+    137
+   ],
+   [
+    138
+   ],
+   [
+    139
+   ],
+   [
+    140
+   ],
+   [
+    141
+   ],
+   [
+    142
+   ],
+   [
+    143
+   ],
+   [
+    144
+   ],
+   [
+    145
+   ],
+   [
+    73
+   ],
+   [
+    59
+   ]
+  ],
+  "8": [
+   [
+    146
+   ],
+   [
+    61,
+    147
+   ],
+   [
+    148
+   ],
+   [
+    149
+   ],
+   [
+    150
+   ],
+   [
+    151
+   ],
+   [
+    152
+   ],
+   [
+    153
+   ],
+   [
+    154
+   ],
+   [
+    155
+   ],
+   [
+    156
+   ],
+   [
+    157
+   ],
+   [
+    73
+   ],
+   [
+    59
+   ]
+  ],
+  "9": [
+   [
+    158
+   ],
+   [
+    61,
+    159
+   ],
+   [
+    160
+   ],
+   [
+    161
+   ],
+   [
+    162
+   ],
+   [
+    163
+   ],
+   [
+    164
+   ],
+   [
+    165
+   ],
+   [
+    166
+   ],
+   [
+    167
+   ],
+   [
+    168
+   ],
+   [
+    169
+   ],
+   [
+    73
+   ],
+   [
+    59
+   ]
+  ],
+  "10": [
+   [
+    170
+   ],
+   [
+    61,
+    171
+   ],
+   [
+    172
+   ],
+   [
+    173
+   ],
+   [
+    174
+   ],
+   [
+    175
+   ],
+   [
+    176
+   ],
+   [
+    177
+   ],
+   [
+    178
+   ],
+   [
+    179
+   ],
+   [
+    180
+   ],
+   [
+    181
+   ],
+   [
+    73
+   ],
+   [
+    59
+   ]
+  ],
+  "11": [
+   [
+    182
+   ],
+   [
+    61,
+    183
+   ],
+   [
+    184
+   ],
+   [
+    185
+   ],
+   [
+    186
+   ],
+   [
+    187
+   ],
+   [
+    188
+   ],
+   [
+    189
+   ],
+   [
+    190
+   ],
+   [
+    191
+   ],
+   [
+    192
+   ],
+   [
+    193
+   ],
+   [
+    73
+   ],
+   [
+    59
+   ]
+  ],
+  "12": [
+   [
+    194
+   ],
+   [
+    61,
+    195
+   ],
+   [
+    196
+   ],
+   [
+    197
+   ],
+   [
+    198
+   ],
+   [
+    199
+   ],
+   [
+    200
+   ],
+   [
+    201
+   ],
+   [
+    202
+   ],
+   [
+    203
+   ],
+   [
+    204
+   ],
+   [
+    205
+   ],
+   [
+    73
+   ],
+   [
+    59
+   ]
+  ],
+  "13": [
+   [
+    206
+   ],
+   [
+    61,
+    207
+   ],
+   [
+    208
+   ],
+   [
+    209
+   ],
+   [
+    210
+   ],
+   [
+    211
+   ],
+   [
+    212
+   ],
+   [
+    213
+   ],
+   [
+    214
+   ],
+   [
+    215
+   ],
+   [
+    216
+   ],
+   [
+    217
+   ],
+   [
+    73
+   ],
+   [
+    59
+   ]
+  ],
+  "14": [
+   [
+    218
+   ],
+   [
+    61,
+    219
+   ],
+   [
+    220
+   ],
+   [
+    221
+   ],
+   [
+    222
+   ],
+   [
+    223
+   ],
+   [
+    224
+   ],
+   [
+    225
+   ],
+   [
+    226
+   ],
+   [
+    227
+   ],
+   [
+    228
+   ],
+   [
+    229
+   ],
+   [
+    73
+   ],
+   [
+    59
+   ]
+  ],
+  "15": [
+   [
+    230
+   ],
+   [
+    61,
+    231
+   ],
+   [
+    232
+   ],
+   [
+    233
+   ],
+   [
+    234
+   ],
+   [
+    235
+   ],
+   [
+    236
+   ],
+   [
+    237
+   ],
+   [
+    238
+   ],
+   [
+    239
+   ],
+   [
+    240
+   ],
+   [
+    241
+   ],
+   [
+    73
+   ],
+   [
+    59
+   ]
+  ],
+  "16": [
+   [
+    242
+   ],
+   [
+    61,
+    243
+   ],
+   [
+    244
+   ],
+   [
+    245
+   ],
+   [
+    246
+   ],
+   [
+    247
+   ],
+   [
+    248
+   ],
+   [
+    249
+   ],
+   [
+    250
+   ],
+   [
+    251
+   ],
+   [
+    252
+   ],
+   [
+    253
+   ],
+   [
+    73
+   ],
+   [
+    59
+   ]
+  ],
+  "17": [
+   [
+    254
+   ],
+   [
+    61,
+    255
+   ],
+   [
+    256
+   ],
+   [
+    257
+   ],
+   [
+    258
+   ],
+   [
+    259
+   ],
+   [
+    260
+   ],
+   [
+    261
+   ],
+   [
+    262
+   ],
+   [
+    263
+   ],
+   [
+    264
+   ],
+   [
+    265
+   ],
+   [
+    73
+   ],
+   [
+    59
+   ]
+  ]
+ }
+}

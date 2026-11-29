@@ -223,7 +223,7 @@ def mats():
     return M
 
 
-PERIOD = {'inj': 0.9, 'nox': 0.7, 'tank': 4.0, 'cell': 3.0}
+PERIOD = {'inj': 0.9, 'nox': 0.7, 'tank': 4.0, 'cell': 3.0, 'ans': 3.0}
 
 
 def finish(ob, key, part, coll, front=None, cut=True, ang=34, period=None, hatch=45.0):
@@ -708,6 +708,181 @@ def build_cell(K, KG):
     for o in list(K.objects) + list(KG.objects): o.data.transform(R)
 
 
+# =========================================================================== 4. the whole system (A-ans): exhaust line + injector + mixer + SCR + NOx sensors + tank
+"""Assembly for the films: vertical exhaust line (gases flow down): inlet pipe from the turbocharger with the upstream NOx sensor, oxidation
+catalyst (DOC), mixing pipe with the AdBlue injector (appended from inj.blend, at 45 degrees) and the mixer vanes, SCR catalyst + ammonia slip
+catalyst, outlet pipe with the downstream NOx sensor; the tank (appended from tank.blend) at the lower left with the heated line up to the
+injector. Gas volume with the colour along the line (NOx orange -> with ammonia -> clean), spray, white deposits (collection ans_dep)."""
+INJ_P = Vector((44.0, 0.0, 300.0))                 # injector tip (on the mixing pipe wall)
+INJ_U = Vector((0.70711, 0.0, 0.70711))            # injector axis, tip -> top
+TANK_O = Vector((-450.0, 40.0, -360.0))           # tank origin in the assembly
+
+
+def mat_channels(name, col, pitch, wall_frac=0.16):
+    """cut face of a honeycomb brick: straight channels along Z (stripes in X)."""
+    m = bpy.data.materials.new(name); m.use_nodes = True; m.use_fake_user = True
+    nt = m.node_tree; b = nt.nodes['Principled BSDF']; b.inputs['Roughness'].default_value = 0.85
+    tc = _p(nt, 'ShaderNodeTexCoord'); sx = _p(nt, 'ShaderNodeSeparateXYZ'); nt.links.new(tc.outputs['Object'], sx.inputs[0])
+    m1 = _p(nt, 'ShaderNodeMath', operation='MULTIPLY'); m1.inputs[1].default_value = 1.0 / pitch; nt.links.new(sx.outputs['X'], m1.inputs[0])
+    fr = _p(nt, 'ShaderNodeMath', operation='FRACT'); nt.links.new(m1.outputs[0], fr.inputs[0])
+    lt = _p(nt, 'ShaderNodeMath', operation='LESS_THAN'); lt.inputs[1].default_value = 1.0 - wall_frac; nt.links.new(fr.outputs[0], lt.inputs[0])
+    mx = _p(nt, 'ShaderNodeMix', data_type='RGBA'); mx.inputs[6].default_value = (*[c * 1.0 for c in col], 1); mx.inputs[7].default_value = (*[c * 0.35 for c in col], 1)
+    nt.links.new(lt.outputs[0], mx.inputs[0]); nt.links.new(mx.outputs[2], b.inputs['Base Color'])
+    m['col'] = list(col)
+    return m
+
+
+def mat_gas_grad(name):
+    """graphic gas inside the exhaust line: colour along Z (orange NOx -> violet with ammonia after the injector -> pale green clean)."""
+    m = bpy.data.materials.new(name); m.use_nodes = True; m.use_fake_user = True
+    nt = m.node_tree; nt.nodes.clear()
+    tc = _p(nt, 'ShaderNodeTexCoord'); sx = _p(nt, 'ShaderNodeSeparateXYZ'); nt.links.new(tc.outputs['Object'], sx.inputs[0])
+    mr = _p(nt, 'ShaderNodeMapRange'); mr.inputs[1].default_value = -60.0; mr.inputs[2].default_value = 560.0; nt.links.new(sx.outputs['Z'], mr.inputs[0])
+    cr = _p(nt, 'ShaderNodeValToRGB'); el = cr.color_ramp.elements
+    el[0].position = 0.0; el[0].color = (0.55, 1.0, 0.70, 1); el[1].position = 1.0; el[1].color = (1.0, 0.50, 0.10, 1)
+    e2 = el.new(0.20); e2.color = (0.55, 1.0, 0.70, 1)
+    e3 = el.new(0.36); e3.color = (0.62, 0.55, 1.0, 1)
+    e4 = el.new(0.58); e4.color = (1.0, 0.50, 0.10, 1)
+    nt.links.new(mr.outputs[0], cr.inputs[0])
+    pb = _p(nt, 'ShaderNodeBsdfPrincipled'); pb.inputs['Base Color'].default_value = (0, 0, 0, 1)
+    nt.links.new(cr.outputs[0], pb.inputs['Emission Color']); pb.inputs['Emission Strength'].default_value = 0.9
+    tr = _p(nt, 'ShaderNodeBsdfTransparent'); mx = _p(nt, 'ShaderNodeMixShader'); mx.inputs[0].default_value = 0.55
+    nt.links.new(tr.outputs[0], mx.inputs[1]); nt.links.new(pb.outputs[0], mx.inputs[2])
+    out = _p(nt, 'ShaderNodeOutputMaterial'); nt.links.new(mx.outputs[0], out.inputs['Surface'])
+    m['col'] = [1.0, 0.5, 0.1]; m['liquid'] = 1
+    return m
+
+
+def append_part(part, colls, M_, prefix):
+    """append the objects of some collections of out/<part>.blend, transform them with M_, put them in new collections prefix+name."""
+    path = os.path.join(OUT, part + '.blend'); out = {}
+    with bpy.data.libraries.load(path, link=False) as (src, dst):
+        dst.collections = [c for c in src.collections if c in colls]
+    for c in dst.collections:
+        nc = new_coll(prefix + c.name); out[c.name] = nc
+        for ob in list(c.objects):
+            ob.data = ob.data.copy(); ob.data.transform(M_); ob.matrix_world = Matrix.Identity(4)
+            nc.objects.link(ob)
+        bpy.data.collections.remove(c)
+    return out
+
+
+def nox_probe_simple(name, tip, d, cab_end, coll, front):
+    """NOx probe as on the car (hex, thread, sleeve, boot, cable to a control unit box); tip at `tip`, axis d pointing out of the pipe."""
+    d = Vector(d).normalized(); Mx = Matrix.Translation(tip) @ rot_from_x(d)
+    def rx(nm, prof, segs=48):
+        o = revolve_x(nm, prof, segs); o.data.transform(Mx); return o
+    parts = [(rx(name + '_tube', [(0.0, 0.0), (0.0, 6.6), (26.0, 7.2), (26.0, 0.0)]), 'ss_hot'),
+             (rx(name + '_thread', [(24.0, 0.0), (24.0, 9.8), (36.0, 9.8), (36.0, 0.0)]), 'graphite'),
+             (rx(name + '_sleeve', [(46.0, 0.0), (46.0, 8.4), (80.0, 8.4), (80.0, 0.0)]), 'ss'),
+             (rx(name + '_boot', [(80.0, 0.0), (80.0, 7.6), (90.0, 5.8), (94.0, 3.6), (94.0, 0.0)]), 'rubber')]
+    hx = prism_x(name + '_hex', 6, 11.0, 37.8, 46.0, rot=0.3); hx.data.transform(Mx); parts.append((hx, 'zinc'))
+    for o, k in parts: finish(o, k, 'ans', coll, front, cut=False)
+    p0 = tip + d * 94.0
+    cab = bez(tuple(p0), tuple(p0 + d * 60.0), tuple(Vector(cab_end) + Vector((0, 0, -40))), tuple(cab_end), 24)
+    finish(sweep(name + '_cable', cab, [3.2] * len(cab), segs=16), 'braid', 'ans', coll, front, cut=False)
+    cu = rbox(name + '_cu', tuple(Vector(cab_end) + Vector((42.0, 0, 0))), (84, 22, 56), 5.0, 'y'); finish(cu, 'alu', 'ans', coll, front, cut=False)
+    lb = box(name + '_lbl', cab_end[0] + 14, cab_end[0] + 70, cab_end[1] - 11.6, cab_end[1] - 11.2, cab_end[2] - 18, cab_end[2] + 18)
+    finish(lb, 'label', 'ans', coll, front, cut=False)
+
+
+def build_ans():
+    C = {k: new_coll(k) for k in ('ans', 'ans_front', 'ans_gas', 'ans_spray', 'ans_dep')}
+    A, F = C['ans'], C['ans_front']; mm = mats()
+    M['brick_doc_cut'] = mat_channels('brick_doc_cut', (0.80, 0.76, 0.66), 2.2)
+    M['brick_scr_cut'] = mat_channels('brick_scr_cut', (0.70, 0.78, 0.72), 2.2)
+    M['brick_asc_cut'] = mat_channels('brick_asc_cut', (0.62, 0.66, 0.74), 2.2)
+    for k, col in (('brick_doc', (0.80, 0.76, 0.66)), ('brick_scr', (0.70, 0.78, 0.72)), ('brick_asc', (0.62, 0.66, 0.74))):
+        M[k] = mat_surf(k, col, 0.85)
+    M['gas_grad'] = mat_gas_grad('gas_grad')
+    T = 1.6    # wall
+    # outer profile of the exhaust line (r, z) from bottom to top, then the inner one
+    OUTP = [(30.0, -210.0), (30.0, -42.0), (80.0, -18.0), (80.0, 122.0), (45.0, 146.0), (45.0, 332.0), (80.0, 354.0), (80.0, 452.0), (30.0, 476.0), (30.0, 560.0)]
+    prof = OUTP + [(r - T, z) for (r, z) in reversed(OUTP)]
+    shell = rz('ans_shell', prof, 128)
+    boss = cyl('ans_boss', tuple(INJ_P + INJ_U * 2.0), tuple(INJ_P - INJ_U * 30.0), 24.0, segs=64)
+    bh = cyl('bh', tuple(INJ_P + INJ_U * 30.0), tuple(INJ_P - INJ_U * 40.0), 11.0, segs=48)
+    shell = union('ans_shell', [shell, boss]); apply_bool(shell, bh); bpy.data.objects.remove(bh, do_unlink=True)
+    ins = rz('ins', [(0.0, -220.0)] + [(r - T + 0.01, z) for (r, z) in OUTP] + [(0.0, 570.0)], 128)
+    sh2 = bpy.data.objects['ans_shell']
+    # trim the boss inside the pipe
+    tmp = dup(ins, 'tmp'); apply_bool(sh2, tmp); bpy.data.objects.remove(tmp, do_unlink=True)
+    finish(sh2, 'ss_hot', 'ans', A, F, ang=40)
+    for zf in (560.0, -210.0):
+        finish(rz('ans_fl', [(28.0, zf - 4), (52.0, zf - 4), (52.0, zf + 4), (28.0, zf + 4)], 96), 'steel', 'ans', A, F)
+    # bricks
+    finish(ringz('ans_doc', 0.0, 77.0, 358.0, 448.0, 128), 'brick_doc', 'ans', A)
+    finish(ringz('ans_scr', 0.0, 77.0, 32.0, 116.0, 128), 'brick_scr', 'ans', A)
+    finish(ringz('ans_asc', 0.0, 77.0, -12.0, 26.0, 128), 'brick_asc', 'ans', A)
+    for nm, z0, z1 in (('ans_matd', 358.0, 448.0), ('ans_mats', -12.0, 116.0)):
+        finish(ringz(nm, 77.0, 78.35, z0, z1, 128), 'graphite', 'ans', A)
+    # mixer: ring + 8 swirl vanes
+    finish(ringz('ans_mixring', 40.0, 43.3, 226.0, 254.0, 96), 'ss', 'ans', A)
+    for k in range(8):
+        a = 2 * PI * k / 8 + PI / 16
+        v = box('ans_vane', 6.0, 41.0, -0.8, 0.8, -13.0, 13.0)
+        v.data.transform(Matrix.Translation((0, 0, 240.0)) @ Matrix.Rotation(a, 4, 'Z') @ Matrix.Rotation(math.radians(35), 4, 'X'))
+        finish(v, 'ss', 'ans', A)
+    finish(ringz('ans_hub', 0.0, 7.0, 228.0, 252.0, 32), 'ss', 'ans', A)
+    # gas volume (minus bricks, mixer)
+    gas = rz('ans_gasv', [(0.0, -205.0)] + [(r - T - 0.4, max(-205.0, min(555.0, z))) for (r, z) in OUTP] + [(0.0, 555.0)], 128)
+    for nm in ('ans_doc', 'ans_scr', 'ans_asc', 'ans_mixring', 'ans_hub', 'ans_matd', 'ans_mats'):
+        tmp = dup(bpy.data.objects[nm], 'tmp'); apply_bool(gas, tmp); bpy.data.objects.remove(tmp, do_unlink=True)
+    for ob in [o for o in A.objects if o.name.startswith('ans_vane')]:
+        tmp = dup(ob, 'tmp'); apply_bool(gas, tmp); bpy.data.objects.remove(tmp, do_unlink=True)
+    finish(gas, 'gas_grad', 'ans', C['ans_gas'])
+    # injector from inj.blend: local Z axis -> INJ_U, tip at INJ_P
+    Mi = Matrix.Translation(INJ_P) @ Vector((0, 0, 1)).rotation_difference(INJ_U).to_matrix().to_4x4()
+    IJ = append_part('inj', ('inj', 'inj_front', 'inj_liq', 'inj_mount', 'inj_mount_front'), Mi, 'ans_')
+    # spray: two jets along the injector axis into the pipe, longer
+    rnd = random.Random(11); D = []
+    for s in (+1, -1):
+        a = math.radians(14.0) * s
+        ax = (Matrix.Rotation(a, 3, 'Y') @ Vector((0, 0, -1)))
+        ax = (Vector((0, 0, 1)).rotation_difference(INJ_U).to_matrix() @ ax).normalized()
+        u, v, _ = frame_of(ax)
+        for i in range(700):
+            t = rnd.random() ** 0.85; L = 4.0 + t * 110.0; spread = math.radians(3 + 9 * t)
+            ph = rnd.random() * 2 * PI; rr = math.tan(spread) * L * math.sqrt(rnd.random())
+            p = INJ_P + ax * L + (u * math.cos(ph) + v * math.sin(ph)) * rr
+            if p.z < 200 or (p.x ** 2 + p.y ** 2) ** 0.5 > 41: continue
+            D.append((tuple(p), 0.25 + 0.7 * (1 - t) * rnd.random()))
+    sp = droplets('ans_spray', D); sp.data.materials.append(mm['adblue_s']); move_to(sp, C['ans_spray'])
+    # deposits (simulated state): lumps on vanes, at the injector tip, on the wall below the mixer
+    rnd = random.Random(5); D = []
+    for i in range(160):
+        a = rnd.random() * 2 * PI; r = 41.5; z = 150 + rnd.random() * 70
+        D.append(((r * math.cos(a), r * math.sin(a), z), 1.2 + 2.6 * rnd.random()))
+    for i in range(120):
+        a = 2 * PI * rnd.randrange(8) / 8 + PI / 16 + rnd.uniform(-0.15, 0.15); r = rnd.uniform(10, 38); z = 240 + rnd.uniform(-8, 8)
+        D.append(((r * math.cos(a), r * math.sin(a), z), 0.9 + 1.8 * rnd.random()))
+    for i in range(40):
+        p = INJ_P + Vector((rnd.uniform(-6, 6), rnd.uniform(-6, 6), rnd.uniform(-6, 2)))
+        D.append((tuple(p), 1.0 + 2.0 * rnd.random()))
+    dp = droplets('ans_dep', D, sub=1); dp.data.materials.append(mm['filter']); smooth(dp); move_to(dp, C['ans_dep'])
+    # tank from tank.blend + heated line from the module outlet to the injector inlet
+    TK = append_part('tank', ('tank', 'tank_front', 'tank_liq', 'tank_cap'), Matrix.Translation(TANK_O), 'ans_')
+    inlet = INJ_P + INJ_U * 97.0
+    p0 = TANK_O + Vector((-60.0 + 250.0, 90.0, -38.0 - 18.0))
+    path = bez(tuple(p0), tuple(p0 + Vector((120.0, 0, 0))), tuple(inlet + INJ_U * 220.0 + Vector((0, 40.0, 0))), tuple(inlet + INJ_U * 8.0), 60)
+    finish(sweep('ans_line', path, [6.0] * len(path), segs=20), 'sleeve', 'ans', A, F, cut=False)
+    finish(rbox('ans_lqc', tuple(inlet + INJ_U * 14.0), (16, 16, 26), 4.0, 'z'), 'plastic', 'ans', A, F, cut=False) if False else None
+    # coolant hoses from the injector spigots, going up and out of frame
+    for k, side in enumerate((+1, -1)):
+        sp0 = Mi @ Vector((24.0, side * 8.2, 54.0))
+        hp = bez(tuple(sp0), tuple(sp0 + INJ_U * 40.0), tuple(sp0 + Vector((60.0, side * 20.0, 160.0))), tuple(sp0 + Vector((90.0, side * 30.0, 300.0))), 24)
+        finish(sweep(f'ans_chose{k}', hp, [5.2] * len(hp), segs=20), 'rubber', 'ans', A, F, cut=False)
+    # NOx sensors: upstream (inlet pipe) and downstream (outlet pipe), in the back half, with cables to their control units
+    for nm, z, cu in (('ans_nox1', 505.0, (120.0, 90.0, 610.0)), ('ans_nox2', -120.0, (120.0, 90.0, -40.0))):
+        a = math.radians(55.0); d = Vector((math.cos(a), math.sin(a), 0.25)).normalized()
+        nox_probe_simple(nm, Vector((math.cos(a) * 10.0, math.sin(a) * 10.0, z)), d, cu, A, F)
+    # temperature sensor before the injector (on the DOC outlet cone) - simple
+    for nm, z in (('ans_t1', 340.0),):
+        d = Vector((0.0, 1.0, 0.0)); Mt = Matrix.Translation((0, 46.0, z)) @ rot_from_x(d)
+        for k_, prof in enumerate(([(-20.0, 0.0), (-20.0, 1.6), (10.0, 1.6), (10.0, 0.0)], [(10.0, 0.0), (10.0, 7.0), (20.0, 7.0), (20.0, 0.0)], [(20.0, 0.0), (20.0, 3.0), (60.0, 3.0), (60.0, 0.0)])):
+            o = revolve_x(f'{nm}_{k_}', prof, 24); o.data.transform(Mt); finish(o, ('ss', 'zinc', 'ss')[k_], 'ans', A, F, cut=False)
+
+
 # =========================================================================== scene: lights, cameras, render
 def cam_dir(yaw, pitch):
     y, p = math.radians(yaw), math.radians(pitch)
@@ -767,7 +942,7 @@ def setup_render():
     r.image_settings.file_format = 'PNG'; r.image_settings.color_mode = 'RGBA'; r.image_settings.color_depth = '16'
 
 
-BUILDERS = {'inj': build_inj, 'tank': build_tank, 'nox': build_nox}
+BUILDERS = {'inj': build_inj, 'tank': build_tank, 'nox': build_nox, 'ans': build_ans}
 
 
 def build(part):
@@ -858,6 +1033,19 @@ SHOTS['tank'] = {
     'pump':   dict(vis=['tank', 'tank_liq'], yaw=-8, pitch=8, tgt=(-55, 0, -36), dist=3000, field=175),
     'filler': dict(vis=['tank', 'tank_liq', 'tank_cap'], yaw=-12, pitch=10, tgt=(55, 0, 300), dist=3000, field=230),
 }
+SHOTS['ans'] = {
+    'ext':     dict(vis=['ans', 'ans_front', 'ans_inj', 'ans_inj_front', 'ans_inj_mount', 'ans_inj_mount_front', 'ans_tank', 'ans_tank_front', 'ans_tank_cap'],
+                    yaw=-22, pitch=12, tgt=(-220, 0, 130), dist=9000, field=900),
+    'sec':     dict(vis=['ans', 'ans_gas', 'ans_spray', 'ans_inj', 'ans_inj_liq', 'ans_inj_mount', 'ans_tank', 'ans_tank_liq', 'ans_tank_cap'],
+                    yaw=-12, pitch=8, tgt=(-220, 0, 130), dist=9000, field=900),
+    'exh':     dict(vis=['ans', 'ans_gas', 'ans_spray', 'ans_inj', 'ans_inj_liq', 'ans_inj_mount'], yaw=-12, pitch=6, tgt=(20, 0, 190), dist=6000, field=470),
+    'exh_ext': dict(vis=['ans', 'ans_front', 'ans_inj', 'ans_inj_front', 'ans_inj_mount', 'ans_inj_mount_front'], yaw=-26, pitch=10, tgt=(20, 0, 190), dist=6000, field=470),
+    'mix':     dict(vis=['ans', 'ans_gas', 'ans_spray', 'ans_inj', 'ans_inj_liq', 'ans_inj_mount'], yaw=-10, pitch=5, tgt=(20, 0, 255), dist=4000, field=230),
+    'mix_dep': dict(vis=['ans', 'ans_gas', 'ans_dep', 'ans_inj', 'ans_inj_liq', 'ans_inj_mount'], yaw=-10, pitch=5, tgt=(20, 0, 255), dist=4000, field=230),
+    'scr':     dict(vis=['ans', 'ans_gas'], yaw=-10, pitch=8, tgt=(0, 0, 50), dist=4000, field=260),
+    'doc':     dict(vis=['ans', 'ans_gas'], yaw=-10, pitch=8, tgt=(0, 0, 420), dist=4000, field=260),
+}
+
 SHOTS['nox'] = {
     'ext':   dict(vis=['nox', 'nox_front'], yaw=-24, pitch=10, tgt=(35, 0, 140), dist=2600, field=225),
     'probe': dict(vis=['nox', 'nox_front'], yaw=-30, pitch=12, tgt=(0, 0, 45), dist=1500, field=72),
@@ -868,6 +1056,11 @@ SHOTS['nox'] = {
 }
 
 ANCHORS = {
+    'ans': {'tank': (TANK_O.x - 120, 0, TANK_O.z + 100), 'tcap': (TANK_O.x + 88, 0, TANK_O.z + 470), 'pump': (TANK_O.x - 60, 0, TANK_O.z - 38),
+            'unit': (TANK_O.x - 60, 0, TANK_O.z + 40), 'line': (-60.0, 60.0, 30.0), 'inj': (INJ_P.x + 35, 0, INJ_P.z + 35), 'tip': (INJ_P.x, 0, INJ_P.z),
+            'spray': (12.0, 0, 262.0), 'mix': (-20.0, 0, 240.0), 'doc': (-40.0, 0, 405.0), 'scr': (-40.0, 0, 80.0), 'asc': (-40.0, 0, 6.0),
+            'nox1': (17.0, 25.0, 508.0), 'nox2': (17.0, 25.0, -117.0), 'cu1': (150.0, 80.0, 610.0), 'cu2': (150.0, 80.0, -40.0), 'inlet': (0.0, 0, 545.0),
+            'outlet': (0.0, 0, -195.0), 't1': (0.0, 50.0, 340.0), 'gas_in': (0.0, 0, 500.0), 'gas_out': (0.0, 0, -150.0), 'cool': (INJ_P.x + 80, 0, INJ_P.z + 150)},
     'inj': {'tip': (0, 0, 0.5), 'holes': (0.5, 0, 0.9), 'needle': (0, 0, 20), 'ball': (0, 0, 2.4), 'arm': (-3.0, 0, 55), 'coil': (-9.2, 0, 60), 'core': (-3.5, 0, 68),
             'spring': (0.6, 0, 64), 'filter': (-3.0, 0, 84), 'inlet': (0, 0, 96), 'coolant': (-11, 0, 30), 'spig': (24, 8.2, 52), 'conn': (-30, 0, 70),
             'pins': (-28, 0, 60.2), 'flange': (-18, 0, 11), 'jacket': (-16, 0, 30), 'clamp': (-24.6, 0, 9), 'gasket': (-20, 0, 5.8), 'funnel': (-12.2, 0, -20),
