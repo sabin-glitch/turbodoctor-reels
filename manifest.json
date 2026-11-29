@@ -2985,6 +2985,11 @@
   "downloader": "curl"
  },
  {
+  "id": "adbsdb03",
+  "source_url": "https://elevenlabsusercontent.com/database/workspace/b31dce87b5ba4a21a4f89afb57404666/content_generation/content_asset/7TLFQrN4zcs4XuGtT9hS/asset_preview.mp3",
+  "downloader": "curl"
+ },
+ {
   "id": "sd1L11b",
   "source_url": "https://elevenlabsusercontent.com/database/workspace/b31dce87b5ba4a21a4f89afb57404666/content_generation/TnGyDcq5SmNNuJeuHDK0/bUU0i8XlYK5gWSzvSNBh/content.mp3",
   "downloader": "curl"
@@ -3305,6 +3310,11 @@
   "downloader": "curl"
  },
  {
+  "id": "adbsdb02",
+  "source_url": "https://elevenlabsusercontent.com/database/workspace/b31dce87b5ba4a21a4f89afb57404666/content_generation/content_asset/ExsXTHmcuLPjAc73xH7V/asset_preview.mp3",
+  "downloader": "curl"
+ },
+ {
   "id": "aerL23a",
   "source_url": "https://elevenlabsusercontent.com/database/workspace/b31dce87b5ba4a21a4f89afb57404666/content_generation/do7vZdi1VOmDmdcPZK61/Q7me82tQs5Z908c2UGMc/content.mp3",
   "downloader": "curl"
@@ -3392,6 +3402,11 @@
  {
   "id": "wmt2_bmI",
   "source_url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/BMW_320d_EDE_E90_%286928952968crop%29.jpg/960px-BMW_320d_EDE_E90_%286928952968crop%29.jpg",
+  "downloader": "curl"
+ },
+ {
+  "id": "adbsdb01",
+  "source_url": "https://elevenlabsusercontent.com/database/workspace/b31dce87b5ba4a21a4f89afb57404666/content_generation/content_asset/O3KUj8oAarsSf7Ogk5EY/asset_preview.mp3",
   "downloader": "curl"
  },
  {
