@@ -6390,6 +6390,11 @@
   "downloader": "curl"
  },
  {
+  "id": "sppklszNnTHpbrjRpK3YAuBk",
+  "source_url": "https://elevenlabsusercontent.com/database/workspace/b31dce87b5ba4a21a4f89afb57404666/content_generation/content_asset/lszNnTHpbrjRpK3YAuBk/asset_preview.mp3",
+  "downloader": "curl"
+ },
+ {
   "id": "su18L08a",
   "source_url": "https://elevenlabsusercontent.com/database/workspace/b31dce87b5ba4a21a4f89afb57404666/content_generation/RXTKOV4SJ3ga4Duwjhcp/QHGhGdPGAakgKkqYCfKb/content.mp3",
   "downloader": "curl"
@@ -6517,6 +6522,11 @@
  {
   "id": "vo261128_r2L02a",
   "source_url": "https://elevenlabsusercontent.com/database/workspace/b31dce87b5ba4a21a4f89afb57404666/content_generation/fWvksOr675BXxcUujJgp/TG1pqefRmGylsi9QO7vT/content.mp3",
+  "downloader": "curl"
+ },
+ {
+  "id": "sppkw0Pmt7A2vfM65PoxWjkk",
+  "source_url": "https://elevenlabsusercontent.com/database/workspace/b31dce87b5ba4a21a4f89afb57404666/content_generation/content_asset/w0Pmt7A2vfM65PoxWjkk/asset_preview.mp3",
   "downloader": "curl"
  },
  {
