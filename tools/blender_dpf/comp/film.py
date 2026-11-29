@@ -21,11 +21,11 @@ GRN, RED = '#57d08a', '#ff5a4a'
 
 # ------------------------------------------------------------------ layout
 if FMT == 'V':
-    R_FULL = (40, 236, 1040, 1540); R_HI = (40, 236, 1040, 1124); R_PAN = (40, 1150, 1040, 1572); R_BIG = (40, 1150, 1040, 1856)
+    R_FULL = (40, 236, 1040, 1540); R_HI = (40, 236, 1040, 1124); R_PAN = (40, 1150, 1040, 1572); R_BIG = (40, 1150, 1040, 1822)
     E.TAG_FADE = (218, 1500)
     CAPX, CAPY, CAPW, CAPT, CAPB, CAPLH = 60, 1652, 960, 50, 33, 44
 else:
-    R_FULL = R_HI = (30, 96, 1010, 1046); R_PAN = (1076, 474, 1880, 1040); R_BIG = (1076, 214, 1880, 1040)
+    R_FULL = R_HI = (30, 96, 1010, 1046); R_PAN = (1076, 474, 1880, 1006); R_BIG = (1076, 214, 1880, 1006)
     CAPX, CAPY, CAPW, CAPT, CAPB, CAPLH = 1076, 262, 800, 44, 30, 41
 
 
@@ -160,7 +160,7 @@ SH = [
          pan=('card', dict(title='3 · MĂSURĂTOAREA MINTE', items=[('dot', 'Furtunaș înfundat sau fisurat'), ('dot', 'Apă în țevi'), ('dot', 'Senzor decalibrat')], at=['furtunas', 'apa', 'senzor'])),
          cap=('A TREIA', '')),
     dict(v='macb', tint=1.0, arrows=0.5, soot=1.0, dp=1.0, ash=7.0, note='ilu',
-         pan=('card', dict(title='4 · FILTRUL E PLIN DE CENUȘĂ', items=[('dot', 'Presiunea e mare'), ('dot', 'Nu mai are ce să ardă'), ('dot', 'Regenerează des și degeaba')],
+         pan=('card', dict(title='4 · FILTRUL E PLIN DE CENUȘĂ', items=[('dot', 'Presiunea e mare'), ('dot', 'Nu mai are ce să ardă'), ('dot', 'Regenerări dese și degeaba')],
                            at=['presiunea', 'dar', 'regenera'])),
          cap=('A PATRA', '')),
     dict(v='dps', soot=1.0, dp=1.0, hl=[('Dps', 'senzorul', .98)], pan=('zero', {}), cap=('PRIMA VERIFICARE', 'Contact pus, motor oprit: senzorul de presiune trebuie să arate zero.')),
@@ -371,20 +371,11 @@ def background(c, t):
     cx, cy = (R_FULL[0] + R_FULL[2]) / 2, H * 0.45
     R = max(W, H) * 0.62
     c.drawCircle(cx, cy, R, P(shader=rad(cx, cy, R, [skia.Color4f(.13, .21, .34, .55).toColor(), skia.Color4f(0, 0, 0, 0).toColor()])))
-    c.save(); c.rotate(-20, W / 2, H / 2)
-    f = font('anton', 58); s = 'TURBO DOCTOR'; w = f.measureText(s) + 120; off = (t * 9) % w
-    for row in range(-16, 26):
-        yy = row * 110; sh = (row % 2) * w / 2
-        for k in range(-4, 9):
-            x = -600 + k * w + sh + off
-            col = (1, 1, 1, .04) if (row + k) % 3 else (1, .76, .1, .052)
-            c.drawString(s, x, yy, f, P(col[:3], col[3]))
-    c.restore()
 
 
 def watermark_over(c, t, a):
-    """in the close-ups the plates cover the whole frame, so the mark goes over them, very faint."""
-    if a <= 0.01: return
+    """(not used since 29.11.2026: Sabin wants a single TURBO DOCTOR mark, bottom right, see corner_mark)"""
+    return
     c.save()
     if FMT == 'H': c.clipRect(skia.Rect.MakeLTRB(0, 0, R_FULL[2] + 20, H))
     c.rotate(-20, W / 2, H / 2)
@@ -423,8 +414,7 @@ def header(c, t):
     a = a_in * a_out
     if FMT == 'V': x0, x1, yb, yc, cs, ybar = 60, 1020, 62, 138, 52, 172
     else: x0, x1, yb, yc, cs, ybar = 1076, 1880, 66, 136, 46, 166
-    w = txt(c, 'TURBO', x0, yb, 30, 'anton', WHT, 1.0); w += txt(c, 'DOCTOR', x0 + w + 6, yb, 30, 'anton', Y, 1.0)
-    txt(c, 'TRAINING INTERN', x0 + w + 26, yb - 2, 19, 'm8', WHT, 0.72)
+    txt(c, 'FILTRUL DE PARTICULE · DPF', x0, yb - 2, 21, 'm8', WHT, 0.78)
     if FMT == 'V': txt(c, 'MODEL 3D RECONSTRUIT', x1, yb - 2, 17, 'm8', WHT, 0.42, 'r')
     else: txt(c, 'MODEL 3D RECONSTRUIT', 40, H - 28, 17, 'm8', WHT, 0.42)
     s_ = f'{k + 1} · {SC.CH[k][1]}'
@@ -894,9 +884,20 @@ def endcard(c, t):
     cx = W / 2; cy = H / 2 - 30; big = 170 if FMT == 'V' else 150
     txt(c, 'TURBO', cx, cy - 60, big, 'anton', WHT, a, 'c'); txt(c, 'DOCTOR', cx, cy - 60 + big * 1.03, big, 'anton', Y, a, 'c')
     y2 = cy - 60 + big * 1.03 + 70
-    wd = tw('TRAINING INTERN', 36, 'm9') + 70
-    rrect(c, cx - wd / 2, y2, cx + wd / 2, y2 + 76, 22, P(Y, a)); txt(c, 'TRAINING INTERN', cx, y2 + 51, 36, 'm9', BG, a, 'c')
-    txt(c, 'Filtrul de particule (DPF)', cx, y2 + 150, 40, 'm8', WHT, a * 0.9, 'c')
+    wd = tw('DIAGNOZĂ GRATUITĂ', 36, 'm9') + 70
+    rrect(c, cx - wd / 2, y2, cx + wd / 2, y2 + 76, 22, P(Y, a)); txt(c, 'DIAGNOZĂ GRATUITĂ', cx, y2 + 51, 36, 'm9', BG, a, 'c')
+    txt(c, 'Galați · București · Iași · Piatra Neamț', cx, y2 + 150, 38 if FMT == 'V' else 36, 'm8', WHT, a * 0.9, 'c')
+
+
+def corner_mark(c, t):
+    """the only TURBO DOCTOR mark on the film (Sabin, 29.11.2026): bottom right; it steps aside for the end card."""
+    a = 0.9 * (1 - ramp(t, OUT0 - 0.1, 0.5))
+    if a <= 0.01: return
+    fs = 40 if FMT == 'V' else 34
+    xr, yb = (W - 40, H - 40) if FMT == 'V' else (W - 40, H - 22)
+    w2 = tw('DOCTOR', fs, 'anton'); w1 = tw('TURBO', fs, 'anton')
+    txt(c, 'DOCTOR', xr - w2, yb, fs, 'anton', Y, a, shadow=10)
+    txt(c, 'TURBO', xr - w2 - 8 - w1, yb, fs, 'anton', WHT, a, shadow=10)
 
 
 # ------------------------------------------------------------------ the frame
@@ -918,6 +919,7 @@ def frame(t):
     header(c, t)
     labels(c, t, V); temps(c, t, V)
     caption(c, t); legend(c, t); note_tag(c, t); panel(c, t, S)
+    corner_mark(c, t)
     endcard(c, t)
     return surf.makeImageSnapshot()
 

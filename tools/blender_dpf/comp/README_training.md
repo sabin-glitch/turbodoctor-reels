@@ -67,3 +67,18 @@ Credite: 8.233 pentru voce (59 de fraze, o variantă), 3.546 pentru transcriere.
 - Pragurile de 18 / 40 / 45 g sunt exemplul 2.0 TDI (regenerarea în mers pornește la 18,9 g: buletin VW pentru SUA; 40 g și 45 g: ca în filmul „De ce filtrul de particule nu se regenerează sau se topește”). Diferă de la motor la motor.
 - Dedus, nu din documentația de fabrică: mecanismul prin care răcitorul EGR de joasă presiune înfundat dă P2002 (prin filtru trece mai puțin gaz decât în calcul); vezi `memorie/p2002-ea288-continut-tehnic.md`.
 - Codurile de eroare sunt cele generice OBD (P2002, P2463, P242F, P2458, P2459, P244A, P244B, P2452–P2455); la VAG textele din tester diferă.
+
+## Varianta cu vocea lui Sabin (29.11.2026)
+
+Cerută de Sabin pe 29.11.2026: același film, cu vocea lui din ElevenLabs („Sabin”, `2RuO79IWvD8wFKGk2vJi`, `eleven_v4`, `[calm]`, `[serious]` la prima frază),
+fără marcajul „TURBO DOCTOR” de pe fundal, cu un singur marcaj în dreapta jos, pregătit pentru rețele. Durata: 8 min 7 s (486,9 s).
+
+- `film.py` e acum varianta asta: fundal fără marcaj, `corner_mark()` (TURBO alb + DOCTOR galben, dreapta jos, dispare la ecranul de final), antet „FILTRUL DE PARTICULE · DPF”
+  în loc de „TURBO DOCTOR · TRAINING INTERN”, ecranul de final ca la reel-urile publice (TURBO DOCTOR · DIAGNOZĂ GRATUITĂ · cele patru orașe), panourile mari ridicate puțin ca să nu atingă marcajul.
+  Varianta de training cu vocea veche e `film_training_claudiu.py` (cu `vo/claudiu/*.json` copiate în `vo/` și fraza 39 veche).
+- Fraza 39 s-a schimbat: „Regenerează des și degeaba” → „Face regenerări dese și degeaba”. Modelul de voce rostește „regenerează” la sfârșit de frază ca „regenerarează”
+  (și cu vocea veche, și cu a lui Sabin, în trei încercări; verificat cu Scribe). În prima frază („cum se regenerează”) cuvântul iese corect.
+- Vocea: `vo_sabin/plan.json` (prompturi, id-uri de generare, pachete), `vo_sabin/split.py` (taie pachetele aduse prin `fetch-sources`, măsoară, verifică cu Parakeet),
+  `vo_sabin/track.py` (scrie `vo/meas.json`, `vo/words.json` — cuvintele scenariului aliniate pe recunoaștere, ca indiciile de pe ecran să-și găsească momentul —, `vo/cues.json` și pista).
+  Pista finală: `track.py`, apoi `loudnorm` în două treceri la −16 LUFS (vârf −1,5 dBTP).
+- Textul de postare propus: `text_postare_DPF_vocea_Sabin.txt`.

@@ -69,7 +69,7 @@ L = [
     ('A doua: motorul scoate prea multă funingine. Injectoare care picură, e-ge-re blocat deschis, pierderi de aer pe admisie, turbină care nu mai dă presiune.',
      'A doua: motorul scoate prea multă funingine. Injectoare care picură, EGR blocat deschis, pierderi de aer pe admisie, turbină care nu mai dă presiune.'),
     ('A treia: măsurătoarea minte. Furtunaș înfundat sau fisurat, apă în țevi, senzor decalibrat.', None),
-    ('A patra: filtrul e plin de cenușă. Presiunea e mare, dar nu mai are ce să ardă. Regenerează des și degeaba.', None),
+    ('A patra: filtrul e plin de cenușă. Presiunea e mare, dar nu mai are ce să ardă. Face regenerări dese și degeaba.', None),
     ('Prima verificare: cu contactul pus și motorul oprit, senzorul de presiune trebuie să arate zero.', None),
     ('Apoi comparați valorile. Dacă funinginea măsurată e mult peste cea calculată, bănuiți măsurătoarea, cenușa sau un motor care scoate mai multă funingine decât crede calculatorul.', None),
     ('Dacă amândouă sunt mari și apropiate, filtrul chiar e plin. Regenerările n-au mers și trebuie aflat ce le-a oprit.', None),
