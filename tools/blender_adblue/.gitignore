@@ -1,0 +1,7 @@
+out/*.png
+out/*.blend1
+out/queue.log
+comp/proof/
+comp/stills/
+comp/boards/
+__pycache__/
