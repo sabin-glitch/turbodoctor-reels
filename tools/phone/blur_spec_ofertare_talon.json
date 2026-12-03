@@ -1,0 +1,63 @@
+{
+ "src": "/mnt/user-data/uploads/ScreenRecording_12-03-2026_09-02-52_1.mp4",
+ "fps": 60,
+ "picker": {
+  "k": [
+   188,
+   269
+  ],
+  "tpl": "ios_picker_header.png",
+  "search_x1": 930,
+  "thr": 0.9,
+  "open_y": 235,
+  "grid_dy": 665,
+  "f": 30
+ },
+ "plate": {
+  "k": [
+   250,
+   774
+  ],
+  "box": [
+   453,
+   921,
+   866,
+   1820
+  ],
+  "plate_k": 699,
+  "card_x": [
+   120,
+   420
+  ],
+  "line_bgr": [
+   224,
+   86,
+   42
+  ],
+  "sigma": 11,
+  "sheet_dy": -50
+ },
+ "track": [
+  {
+   "k": [
+    770,
+    1016
+   ],
+   "tpl": "vin_label.png",
+   "search_x": [
+    200,
+    780
+   ],
+   "thr": 0.8,
+   "box_x": [
+    236,
+    734
+   ],
+   "box_dy": [
+    56,
+    130
+   ],
+   "f": 9
+  }
+ ]
+}
