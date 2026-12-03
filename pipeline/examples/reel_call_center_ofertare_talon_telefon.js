@@ -1,4 +1,4 @@
-// v2 – „Ne-ați blocat call center-ul!” + ofertarea rapidă din poza talonului (03.12.2026)
+// v2 – „Ne-ați blocat call center-ul!” + ofertarea rapidă din poza talonului (03.12.2026, aprobat cu „postează-l pe toate rețelele acum” și publicat la 10:50 pe cele patru rețele ale brandului Turbo Doctor)
 // 4 clipuri lipite în ordinea filmării, fără tăieturi, ritm natural:
 //   0 IMG_2939 (selfie: 744 de contactări, mulțumim) · 9.433 IMG_2940 (monitorul cu contactările, vocea lui) ·
 //   19.067 IMG_2941 (selfie: scuzele, softul) · 60.40 IMG_2942 (selfie: „Lucrurile vor funcționa foarte simplu…”)
