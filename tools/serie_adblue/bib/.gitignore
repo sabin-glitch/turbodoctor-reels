@@ -1,0 +1,6 @@
+up/
+*.log
+!push.log
+!publish.log
+publish_seq.out
+*.txt
