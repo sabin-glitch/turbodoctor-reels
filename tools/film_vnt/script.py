@@ -3,7 +3,8 @@
 Cerut de Sabin pe 3.12.2026, acceptat pe 4.12.2026 („perfect”). Vocabular revizuit pe 5.12.2026, la cererea lui:
 fără „îndeasă” (turbina comprimă aerul și îl introduce cu forță în motor), fără „melc” pentru carcasă (voluta),
 termeni tehnici în locul celor de atelier. Versiunea dinainte: script_v1.py (în depozit).
-Documentul trimis lui Sabin pe 3.12: https://claude.ai/artifact/MdSbpnu3FvwqAMcBcLYNfv (are textul de dinainte de revizuire).
+Documentul trimis lui Sabin pe 3.12: https://claude.ai/artifact/MdSbpnu3FvwqAMcBcLYNfv (doc a70d5363-6213-4801-86fc-0db4f29400ad);
+tabelele din document au încă textul de dinainte de revizuire (cel din script_v1.py).
 
 Fiecare rând: (text rostit, imagine, pe ecran, sursa).
 Coduri de imagine: T-* = turbina aprobată pe 23.11.2026; M-A = motorul în secțiune; N-* = modelele făcute pentru acest film; S = desen schematic.
@@ -105,7 +106,7 @@ CAP.append(dict(id='c3', n=3, titlu="Prima turbină: geometrie fixă, fără was
   "VOLUTĂ ÎNGUSTĂ (A/R MIC) · RĂSPUNS LA TURAȚII JOASE",
   "G3 (A/R)"),
  ("Dar la turații înalte, aceeași volută strangulează curgerea. Contrapresiunea crește, cilindrii se golesc mai greu, iar turbina poate depăși turația maximă admisă.",
-  "N-fix, volută îngustă, debit mare: gazele se înghesuie la intrare; turometrul turbinei în roșu. STARE SIMULATĂ.",
+  "N-fix, volută îngustă, debit mare: curgerea este strangulată la intrare; turometrul turbinei în roșu. STARE SIMULATĂ.",
   "TURAȚII ÎNALTE · CONTRAPRESIUNE ȘI SUPRATURARE",
   "G3; D1"),
  ("Cu o volută largă este invers: la turații înalte gazele curg liber, dar la turații joase au viteză mică, iar presiunea apare târziu. Este întârzierea la răspuns, numită turbo lag.",
