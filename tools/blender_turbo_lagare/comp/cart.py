@@ -11,7 +11,7 @@ CS = K.INFO['cart']['size']
 
 def frame(t, k):
     surf = skia.Surface(W, H); c = surf.getCanvas(); K.background(c, t)
-    s = (1010 if K.FMT == 'V' else 1000) / CS; cx, cy = W / 2 - (20 if K.FMT == 'V' else 0), H / 2 - (60 if K.FMT == 'V' else 0)
+    s = (1240 if K.FMT == 'V' else 1700) / CS; cx, cy = W / 2 - (20 if K.FMT == 'V' else 0), H / 2 - (60 if K.FMT == 'V' else 0)
     K.draw_img(c, 'cartC_static', s, cx - CS * s / 2, cy - CS * s / 2); K.draw_img(c, f'cartC_b{k % 18:02d}', s, cx - CS * s / 2, cy - CS * s / 2)
     K.header(c, t)
     return surf.makeImageSnapshot()

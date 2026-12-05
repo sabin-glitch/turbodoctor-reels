@@ -955,7 +955,7 @@ if __name__ == '__main__':
         os.makedirs(os.path.join(HERE, 'stills'), exist_ok=True)
         name = {'A': 'Lagare_Flotante', 'B': 'Lagar_Fix', 'C': 'Rulmenti'}[VAR]
         shots = [('01_exterior', 1.6), ('02_sectiune', 9.5), ('03_ulei', 19.5), ('04_lagar', 27.0)]
-        shots += [('05_sectiune_transversala', 36.0)] if VAR == 'A' else [('05_sectiune_transversala', 34.5), ('06_stift', 39.5)]
+        shots += [('05_sectiune_transversala', 36.0)] if VAR != 'B' else [('05_sectiune_transversala', 34.5), ('06_stift', 39.5)]
         for nm, ts in shots:
             im = frame(ts); arr = im.toarray(colorType=skia.kRGBA_8888_ColorType)
             cv2.imwrite(os.path.join(HERE, 'stills', f'TurboDoctor_Turbina_{name}_{FMT}_{nm}.jpg'), cv2.cvtColor(arr, cv2.COLOR_RGBA2BGR), [cv2.IMWRITE_JPEG_QUALITY, 93])
