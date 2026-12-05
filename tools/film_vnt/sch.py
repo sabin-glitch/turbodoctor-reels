@@ -13,8 +13,8 @@ def blur_paint(color, a, sigma):
 # ---------------------------------------------------------------- graficul presiunii
 def _logi(x, c0, w): return 1.0 / (1.0 + math.exp(-(x - c0) / w))
 CURVES = {
-    'larg':   dict(f=lambda x: 0.80 * _logi(x, 0.63, 0.075), col=(120, 170, 235), name='MELC LARG'),
-    'stramt': dict(f=lambda x: 0.80 * _logi(x, 0.34, 0.06) + 0.50 * max(0.0, x - 0.50) ** 1.15, col=ORANGE, name='MELC STRÂMT'),
+    'larg':   dict(f=lambda x: 0.80 * _logi(x, 0.63, 0.075), col=(120, 170, 235), name='VOLUTĂ LARGĂ'),
+    'stramt': dict(f=lambda x: 0.80 * _logi(x, 0.34, 0.06) + 0.50 * max(0.0, x - 0.50) ** 1.15, col=ORANGE, name='VOLUTĂ ÎNGUSTĂ'),
     'wg':     dict(f=lambda x: 0.80 * _logi(x, 0.34, 0.06), col=YEL, name='CU WASTEGATE'),
     'vnt':    dict(f=lambda x: 0.80 * _logi(x, 0.215, 0.045), col=GREEN, name='GEOMETRIE VARIABILĂ'),
 }
@@ -36,7 +36,7 @@ def graph(c, r, curves, reveal=1.0, a=1.0, limit=False, mark_low=0.0, mini=False
     if mark_low > 0:
         x1 = gx + gw * 0.30
         c.drawRect(skia.Rect.MakeLTRB(gx, gy, x1, gy + gh), paint(RED, 0.16 * a * mark_low))
-        text(c, 'TURAȚIE MICĂ', (gx + x1) / 2, gy + 34, 'b', 22, RED, a * mark_low, 'c', shadow=False)
+        text(c, 'TURAȚII JOASE', (gx + x1) / 2, gy + gh * 0.45, 'b', 22, RED, a * mark_low, 'c', shadow=False)
     if limit:
         p0 = PT(0, 0.80); p1 = PT(1, 0.80); pp = paint(WHITE, 0.7 * a, 2.5)
         pp.setPathEffect(skia.DashPathEffect.Make([12, 9], 0)); c.drawLine(p0[0], p0[1], p1[0], p1[1], pp)
@@ -75,7 +75,9 @@ def gauge(c, cx, cy, r, v, label, sub='', red=False, a=1.0, redzone=0.82):
     ang = math.radians(135 + 270 * clamp(v))
     c.drawLine(cx, cy, cx + r * 0.66 * math.cos(ang), cy + r * 0.66 * math.sin(ang), paint(WHITE, a, r * 0.05))
     c.drawCircle(cx, cy, r * 0.09, paint(WHITE, a))
-    text(c, label, cx, cy + r * 0.52, 'b', r * 0.17, WHITE, a, 'c', shadow=False)
+    ls = r * 0.17; lw = font('b', ls).measureText(label)
+    if lw > 1.02 * r: ls *= 1.02 * r / lw
+    text(c, label, cx, cy + r * 0.52, 'b', ls, WHITE, a, 'c', shadow=False)
     if sub: text(c, sub, cx, cy + r * 0.72, 'anton', r * 0.135, RED if (red or v > redzone) else YEL, a, 'c', shadow=False)
 
 def engine_lamp(c, cx, cy, s, a=1.0, on=True):
@@ -168,11 +170,11 @@ def tester(c, r, t, v, a=1.0, lines=None):
     bx, by, bw = x + 40, y + h - 118, w - 80
     rrect(c, bx, by, bw, 16, 8, (30, 60, 46), a); rrect(c, bx, by, bw * clamp(v), 16, 8, (120, 255, 170), a)
     for i, l in enumerate(lines or ['CAPĂT 1: REGLAT', 'CAPĂT 2: REGLAT']):
-        text(c, l, x + 22 + i * (w / 2 - 10), y + h - 30, 'b', 19, WHITE, a, shadow=False)
+        sz = min(19.0, 19.0 * (w / 2 - 34) / max(1.0, font('b', 19).measureText(l))); text(c, l, x + 22 + i * (w / 2 - 8), y + h - 30, 'b', sz, WHITE, a, shadow=False)
 
 def timeline(c, r, u, a=1.0):
     x, y, w, h = r; panel(c, r, a)
-    items = [('1905', 'BREVETUL LUI\nALFRED BÜCHI'), ('', 'TURBINA SIMPLĂ\nGEOMETRIE FIXĂ'), ('', 'WASTEGATE\nSUPAPA DE OCOLIRE'), ("ANII '90", 'GEOMETRIA VARIABILĂ\nPE AUTOTURISME DIESEL')]
+    items = [('1905', 'BREVETUL LUI\nALFRED BÜCHI'), ('', 'TURBINA SIMPLĂ\nGEOMETRIE FIXĂ'), ('', 'SUPAPA WASTEGATE\nOCOLIREA ROȚII'), ("ANII '90", 'GEOMETRIA VARIABILĂ\nPE MOTOARELE DIESEL DE SERIE')]
     lx = x + 150; y0 = y + 110; y1 = y + h - 110
     c.drawLine(lx, y0, lx, y1, paint((60, 70, 84), a, 6)); c.drawLine(lx, y0, lx, lerp(y0, y1, ease(seg(u, 0.05, 0.85))), paint(YEL, a, 6))
     for i, (yr, s) in enumerate(items):
@@ -197,13 +199,13 @@ def hose_analogy(c, r, t, u, a=1.0):
             hl = hh if xx < xm - 60 else (hn if xx > xm else lerp(hh, hn, (xx - xm + 60) / 60))
             yy2 = yy + (rnd(i, 60 + k) - 0.5) * 2 * hl * 0.78; ln = 16 if xx < xm else 16 * sp
             c.drawLine(xx - ln, yy2, xx, yy2, paint(BLUE, a * 0.9, 5))
-        text(c, 'TRECERE LARGĂ · VITEZĂ MICĂ' if k == 0 else 'TRECERE ÎNGUSTĂ · VITEZĂ MARE', x + w / 2, yy + hh + 50, 'b', 26, WHITE if k == 0 else YEL, a, 'c', shadow=False)
+        text(c, 'SECȚIUNE LARGĂ · VITEZĂ MICĂ' if k == 0 else 'SECȚIUNE ÎNGUSTĂ · VITEZĂ MARE', x + w / 2, yy + hh + 50, 'b', 26, WHITE if k == 0 else YEL, a, 'c', shadow=False)
     text(c, 'ACELAȘI DEBIT', x + 40, y + 50, 'b', 24, GREY, a, shadow=False)
 
 def table4(c, r, u, a=1.0):
     x, y, w, h = r; panel(c, r, a)
     rows = [('1 · PE PRESIUNE', 'simplu, ieftin, rezistent', 'are nevoie de presiune, fără poziție'),
-            ('2 · PE VACUUM', 'comandă oricând, forță mare', 'furtunașe, pompă, nu știe poziția'),
+            ('2 · PE VACUUM', 'comandă oricând, forță mare', 'furtunuri, pompă, nu cunoaște poziția'),
             ('3 · VACUUM + SENZOR', 'reglaj exact, diagnoză', 'vacuumul rămâne, o piesă în plus'),
             ('4 · ELECTRONIC', 'rapid, exact, fără vacuum', 'scump; căldură, vibrații, apă')]
     rh = (h - 30) / 4.0
