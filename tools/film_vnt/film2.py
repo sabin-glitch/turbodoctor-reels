@@ -11,7 +11,7 @@ import script as SC
 ROWS = []
 for ci, ch in enumerate(SC.CAP):
     for r in ch['rows']: ROWS.append(dict(ch=ci, say=r[0], img=r[1], scr=r[2]))
-VO = os.environ.get('VO', 'rows2'); DURF = os.path.join(HERE, 'vo', 'durs2.json' if VO == 'rows2' else 'durs.json')
+VO = os.environ.get('VO', 'rows2'); DURF = os.path.join(HERE, 'vo', {'rows2': 'durs2.json', 'rows3': 'durs3.json'}.get(VO, 'durs.json'))
 DUR = json.load(open(DURF))
 GAP = 0.45; LEAD = 0.15; XF = 0.45
 START = []; _t = 0.0
