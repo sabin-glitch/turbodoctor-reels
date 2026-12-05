@@ -1,7 +1,8 @@
 """Compositor: Turbo Doctor turbo bearing animations (skia + numpy), from the Blender layers in ../out.
 
-  FMT=V|H VAR=A|B python3 comp.py --png 5,12,20        -> proof/<VAR><FMT>_<t>.png
-  FMT=V|H VAR=A|B python3 comp.py --out x.mp4 [--frames a b] [--clean]
+  FMT=V|H VAR=A|B|C python3 comp.py --png 5,12,20        -> proof/<VAR><FMT>_<t>.png
+  FMT=V|H VAR=A|B|C python3 comp.py --out x.mp4 [--frames a b] [--clean]
+VAR: A = full-floating bushings, B = one-piece semi-floating bearing, C = ball-bearing cartridge (added 5.12.2026).
 World space of the main scene = pixels of the T1 plate (2160 x 2160) of the main camera.
 """
 import sys, os, json, math, subprocess, functools
@@ -105,6 +106,7 @@ def bearing_excl(shape, name):
 # ------------------------------------------------------------------ oil masks with reveal maps
 TIERS = {'T1': (1, [0, 0]), 'T2': (2, CROPS['T2'][:2]), 'T3': (4, CROPS['T3'][:2])}
 GZ = 12.5; FX = 16.0
+FC = 12.5; XB = 17.2; RPB = 6.0; R_SQ = 8.8; CAGE_K = 2.5 / 6.0     # variant C: feed holes, ball row, pitch radius, squeeze film radius, cage / shaft speed
 # oil feed route on the section plane (x, z): feed pipe from the engine -> banjo eye -> cross hole -> hollow banjo bolt -> CHRA bore
 PIPE_X, PIPE_TOP, BJ_Z = -22.0, 74.0, 36.9
 FEED_ROUTE = [(PIPE_X, PIPE_TOP), (PIPE_X, BJ_Z + 6.0)] + \
@@ -143,9 +145,13 @@ def arrival(x, z, zone):
         gal = (np.abs(z - GZ) <= 2.6)
         a = np.where(gal, S_GAL + np.abs(x), a)
         rest = ~(up | gal)
-        drop = np.where(x < -22, 27.4, FX)
+        drop = np.where(x < -22, 27.4, FC if VAR == 'C' else FX)
         a = np.where(rest, S_GAL + drop + np.maximum(0, GZ - z), a)
         if zone == 'holes': a = a + 2.0
+    elif VAR == 'C' and zone == 'outer':      # squeeze film on the damper lands of the cartridge
+        a = S_GAL + FC + (GZ - R_SQ) + 4.0 + np.abs(np.abs(x) - FC) * 1.4 + np.where(z < 0, 14.0, 0.0)
+    elif VAR == 'C' and zone == 'inner':      # jets towards the balls
+        a = S_GAL + FC + (GZ - R_SQ) + 2.0 + np.abs(np.abs(x) - FC) * 2.0 + np.where(z < 0, 12.0, 0.0)
     elif zone == 'outer':
         a = S_GAL + FX + (GZ - 6.5) + np.abs(np.abs(x) - FX) * 1.4 + np.where(z < 0, 14.0, 0.0)
     elif zone == 'inner':
@@ -199,6 +205,7 @@ def oil(tier, zone):
 TL = {
     'A': dict(open0=3.2, open1=5.0, wide1=11.6, chra0=13.4, chra1=21.0, brg0=22.8, brg1=30.8, tr0=32.2, tr1=41.0, back1=42.6, end0=47.6),
     'B': dict(open0=3.2, open1=5.0, wide1=11.6, chra0=13.4, chra1=21.0, brg0=22.8, brg1=30.8, tr0=32.2, trp0=36.6, trp1=37.4, tr1=41.0, back1=42.6, end0=47.6),
+    'C': dict(open0=3.2, open1=5.0, wide1=11.6, chra0=13.4, chra1=21.0, brg0=22.8, brg1=30.8, tr0=32.2, tr1=41.0, back1=42.6, end0=47.6),
 }[VAR]
 OIL_T0 = TL['chra0'] + 0.3          # oil starts to arrive
 OIL_SPEED = 48.0                    # mm of path per second while filling
@@ -263,7 +270,7 @@ if FMT == 'V':
     V_WIDE = fit_px(BBX['sec'], (40, 500, 1040, 1420))
     V_EXT = fit_px(BBX['ext'], (60, 470, 1020, 1430))
     V_CHRA = fit_view(box3(-42, 40, -44, 46, 0, 12), (40, 330, 1040, 1470))
-    V_BRG = fit_view(box3(-3.5, 25.5, -10, 12) if VAR == 'A' else box3(-3.5, 24.5, -12, 11), (20, 420, 1060, 1440))
+    V_BRG = fit_view(box3(-3.5, 25.5, -10, 12) if VAR == 'A' else box3(-1.5, 26.5, -13, 13) if VAR == 'C' else box3(-3.5, 24.5, -12, 11), (20, 420, 1060, 1440))
 else:
     V_WIDE = fit_px(BBX['sec'], (120, 220, 1150, 990))
     V_EXT = fit_px(BBX['ext'], (150, 200, 1210, 1010))
@@ -419,6 +426,18 @@ def build_paths():
             P[f'gas{i}{"t" if sg > 0 else "b"}'] = pts
     # oil
     P['o_pipe'] = [(x, 0.0, z) for (x, z) in FEED_ROUTE]
+    if VAR == 'C':
+        P['o_gal_t'] = [(0.0, 0.0, GZ), (FC, 0.0, GZ), (FC, 0.0, 8.7)]
+        P['o_gal_c'] = [(0.0, 0.0, GZ), (-FC, 0.0, GZ), (-FC, 0.0, 8.7)]
+        for sx, nm in ((1, 't'), (-1, 'c')):
+            for zs in (1, -1):
+                P[f'o_out_{nm}{zs}a'] = [(sx * 13.6, 0.0, zs * R_SQ), (sx * 21.2, 0.0, zs * R_SQ)]
+                P[f'o_in_{nm}{zs}a'] = [(sx * 12.7, 0.0, zs * 8.3), (sx * 15.9, 0.0, zs * 5.4)]
+        P['o_drain0'] = [(6.0, 0.0, -7.0), (6.6, 0.0, -11.0), (7.0, 0.0, -27.0), (3.0, 0.0, -34.0), (1.0, 0.0, -66.0)]
+        P['o_drain3'] = [(-6.0, 0.0, -7.0), (-6.6, 0.0, -11.0), (-7.0, 0.0, -27.0), (-3.0, 0.0, -34.0), (-1.0, 0.0, -66.0)]
+        P['o_drain1'] = [(22.5, 0.0, -9.0), (21.0, 0.0, -26.0), (11.0, 0.0, -28.5), (5.0, 0.0, -34.0), (2.0, 0.0, -66.0)]
+        P['o_drain2'] = [(-24.0, 0.0, -9.0), (-22.0, 0.0, -26.0), (-11.0, 0.0, -28.5), (-5.0, 0.0, -34.0), (-2.0, 0.0, -66.0)]
+        return {k: Poly(projs(v)) for k, v in P.items()}
     P['o_gal_t'] = [(0.0, 0.0, GZ), (FX, 0.0, GZ), (FX, 0.0, 6.9 if VAR == 'A' else 6.4)]
     P['o_gal_c'] = [(0.0, 0.0, GZ), (-FX, 0.0, GZ), (-FX, 0.0, 6.9 if VAR == 'A' else 6.4)]
     P['o_gal_th'] = [(-FX, 0.0, GZ), (-27.4, 0.0, GZ), (-27.4, 0.0, 5.0)]
@@ -482,6 +501,7 @@ def flows(c, t, z):
         a_oil = ramp(t, OIL_T0 + 2.6, 0.8) * (1 - 0.45 * ramp(t, T['back1'] - 0.5, 0.5))
         rr = 1.7 if z > 1.5 else 2.0
         for k in ('o_pipe', 'o_gal_t', 'o_gal_c', 'o_gal_th'):
+            if k not in PATHS: continue
             flow_dots(c, k, t, 90, 30, '#fff0b0', a_oil, rr, z, glow=True)
         for k in PATHS:
             if k.startswith('o_out') or k.startswith('o_in'):
@@ -491,11 +511,11 @@ def flows(c, t, z):
 
 
 # ------------------------------------------------------------------ transverse scene
-TR = {'A': [('trA', 0.0, 99.0)], 'B': [('trB', 0.0, TL.get('trp0', 99) + 0.4), ('trP', TL.get('trp0', 99), 99.0)]}[VAR]
+TR = {'A': [('trA', 0.0, 99.0)], 'B': [('trB', 0.0, TL.get('trp0', 99) + 0.4), ('trP', TL.get('trp0', 99), 99.0)], 'C': [('trC', 0.0, 99.0)]}[VAR]
 
 
 def tr_info(nm):
-    return INFO['trA' if nm in ('trA', 'trB') else 'trP']
+    return INFO['trA' if nm in ('trA', 'trB') else nm]
 
 
 def draw_tr(c, t, alpha):
@@ -534,10 +554,15 @@ def draw_tr(c, t, alpha):
         elif nm == 'trB':
             draw_img(c, 'trB_oil_holes', 1.0, 0, 0, alpha=0.95, cf=tint(C_OIL))
         c.save(); c.translate(ccx, ccy); c.rotate(ang_s); c.translate(-ccx, -ccy)
-        disc = skia.Path(); disc.addCircle(ccx, ccy, 3.99 * pp)
+        disc = skia.Path(); disc.addCircle(ccx, ccy, (5.6 if nm == 'trC' else 3.99) * pp)      # C: the inner race turns with the shaft
         c.clipPath(disc, doAntiAlias=True)
         draw_img(c, f'{nm}_shaft', 1.0, 0, 0)
         c.restore()
+        if nm == 'trC':          # balls + cage orbit at the cage speed
+            ang_b = ang_s * CAGE_K
+            c.save(); c.translate(ccx, ccy); c.rotate(ang_b); c.translate(-ccx, -ccy)
+            draw_img(c, 'trC_balls', 1.0, 0, 0)
+            c.restore()
         # film particles (in plate px)
         film_particles(c, t, nm, ccx, ccy, abs(ppm), zoom, ang_s, ang_b)
         c.restore()
@@ -555,6 +580,8 @@ def tr_angle(t):
 def film_particles(c, t, nm, ccx, ccy, ppm, zoom, ang_s, ang_b):
     if nm == 'trP':
         rings = [(4.7, 0.5, 26), (6.38, 0.02, 30)]
+    elif nm == 'trC':
+        rings = [(R_SQ, 0.0, 40)]
     elif nm == 'trA':
         rings = [(4.2, 0.75, 22), (6.65, 0.25, 30)]
     else:
@@ -630,6 +657,9 @@ def tr_overlays(c, t, nm, CX, CY, R, a, inf, zoom):
         if nm == 'trA':
             rb = S(5.4); bb = tt * 0.5
             arc_arrow(c, CX, CY, rb, bb + 110, bb + 200, Y, a1 * 0.95, w=max(3.0, S(0.26)))
+        if nm == 'trC':
+            rb = S(10.3); bb = tt * CAGE_K
+            arc_arrow(c, CX, CY, rb, bb + 110, bb + 170, Y, a1 * 0.95, w=max(3.0, S(0.24)))
 
 
 # ------------------------------------------------------------------ UI
@@ -694,7 +724,8 @@ def background(c, t):
 
 
 TITLE = {'A': ('TURBINA CU LAGĂRE FLOTANTE', 'lagăr hidrodinamic · două bucșe care se rotesc'),
-         'B': ('TURBINA CU LAGĂR FIX', 'lagăr semi-flotant · o singură bucată, nu se rotește')}[VAR]
+         'B': ('TURBINA CU LAGĂR FIX', 'lagăr semi-flotant · o singură bucată, nu se rotește'),
+         'C': ('TURBINA CU RULMENȚI', 'ball bearing · cartuș cu două rânduri de bile')}[VAR]
 
 
 def header(c, t):
@@ -768,6 +799,21 @@ def LBL():
                     ('Lagăr axial', 'thrust_low', (330, 900), 'l'), ('Retur ulei, liber, spre baie', 'drain', (790, 1010), 'r')]
             brg = [('Bucșa (se rotește)', (FX, 0.0, 5.3), (1250, 250), 'r'), ('Film exterior: carcasă – bucșă', (FX + 2.5, 0.0, 6.65), (1250, 330), 'r'),
                    ('Film interior: bucșă – ax', (FX + 2.5, 0.0, -4.2), (1250, 560), 'r'), ('Axul', (-2.0, 0.0, -3.0), (330, 962), 'r')]
+    elif VAR == 'C':
+        if V:
+            chra = [('Ulei de la pompa motorului', (-13.0, 0.0, BJ_Z), (640, 250), 'r'), ('Restrictor de ulei', (0.0, 0.0, 16.5), (1010, 560), 'l'),
+                    ('Bile, contact unghiular', (-XB, 0.0, RPB), (70, 640), 'r'), ('Cartuș cu rulmenți', (3.0, 0.0, 7.6), (1010, 660), 'l'),
+                    ('Fără lagăr axial', (-27.4, 0.0, -9.5), (70, 1250), 'r'), ('Știft de poziționare', (0.0, 0.0, -12.0), (1010, 1300), 'l'),
+                    ('Retur ulei, liber, spre baie', 'drain', (1010, 1400), 'l')]
+            brg = [('Bile', (XB, 0.0, RPB), (70, 430), 'r'), ('Film de amortizare: carcasă – cartuș', (XB + 2.5, 0.0, R_SQ), (1010, 480), 'l'),
+                   ('Inel interior: se rotește cu axul', (10.0, 0.0, -4.5), (1010, 1430), 'l'), ('Inel exterior: stă pe loc', (5.0, 0.0, -7.6), (70, 1430), 'r')]
+        else:
+            chra = [('Ulei de la pompa motorului', (-13.0, 0.0, BJ_Z), (770, 170), 'r'), ('Restrictor de ulei', (0.0, 0.0, 16.5), (1250, 250), 'r'),
+                    ('Bile, contact unghiular', (-XB, 0.0, RPB), (330, 292), 'r'), ('Cartuș cu rulmenți', (8.0, 0.0, 7.6), (1250, 330), 'r'),
+                    ('Știft de poziționare', (0.0, 0.0, -12.0), (1250, 600), 'r'),
+                    ('Fără lagăr axial', (-27.4, 0.0, -9.5), (330, 900), 'l'), ('Retur ulei, liber, spre baie', 'drain', (790, 1010), 'r')]
+            brg = [('Bile', (XB, 0.0, RPB), (1250, 250), 'r'), ('Film de amortizare: carcasă – cartuș', (XB + 2.5, 0.0, R_SQ), (1250, 330), 'r'),
+                   ('Inel interior: se rotește cu axul', (10.0, 0.0, -4.5), (1250, 560), 'r'), ('Inel exterior: stă pe loc', (-8.0, 0.0, -7.6), (330, 962), 'r')]
     else:
         if V:
             chra = [('Ulei de la pompa motorului', (-13.0, 0.0, BJ_Z), (640, 250), 'r'),
@@ -811,6 +857,12 @@ CAPS = {
           (32.5, 36.5, 'LAGĂRUL STĂ PE LOC', 'Axul se rotește în filmul interior. Lagărul nu se rotește, deci filmul exterior nu e hidrodinamic: el amortizează mișcările axului.'),
           (36.8, 40.8, 'DE CE «FIX»', 'Un știft din carcasă intră în lagăr și nu-l lasă să se rotească. Așa sunt majoritatea turbinelor mici, de turație mare, de la autoturisme.'),
           (42.8, 47.5, 'PE SCURT', 'Lagărul fix nu se rotește, axul plutește pe filmul interior. Fără presiune sau cu ulei murdar, filmul se rupe și lagărul se uzează.')],
+    'C': [(0.3, 3.1, 'Cum arată pe dinăuntru', 'o turbină cu rulmenți (ball bearing)'),
+          (5.3, 11.4, 'GAZE ȘI AER', 'Gazele de evacuare rotesc roata turbinei. Pe același ax, roata compresorului comprimă aerul către motor.'),
+          (13.7, 20.8, 'ULEIUL', 'Vine sub presiune de la pompa motorului, trece printr-un restrictor și ajunge la cartuș: umple filmul de amortizare și unge bilele prin jeturi fine. Apoi se scurge liber, spre baie.'),
+          (23.1, 30.7, 'AXUL STĂ PE BILE', 'Două rânduri de bile, cu contact unghiular, între inelul interior, care se rotește cu axul, și inelul exterior, care stă pe loc. Bilele preiau și forțele axiale, în ambele sensuri.'),
+          (32.5, 40.8, 'BILELE SE ROSTOGOLESC', 'Bilele se rostogolesc între cele două inele, iar colivia le ține la distanțe egale. Cartușul stă într-un film de ulei care amortizează vibrațiile.'),
+          (42.8, 47.5, 'PE SCURT', 'Frecare prin rostogolire, fără lagăr axial separat și cu mai puțin ulei. Cartușul este o piesă de precizie: are nevoie de ulei curat.')],
 }[VAR]
 
 
@@ -819,7 +871,7 @@ TR_GEOM = {'V': (540.0, 930.0, 420.0), 'H': (720.0, 572.0, 418.0)}
 
 def tr_labels(c, t, CX, CY, R):
     if CLEAN: return
-    inf = tr_info('trA'); ppm = abs(inf['px_per_mm']) / 10.0; zoom = R / (12.0 * ppm)
+    inf = tr_info(TR[0][0]); ppm = abs(inf['px_per_mm']) / 10.0; zoom = R / (12.0 * ppm)
     def P2(ymm, zmm):       # transverse view: world y -> screen x (+y to the left), z up
         return CX - ymm * ppm * zoom, CY - zmm * ppm * zoom
     V = FMT == 'V'
@@ -828,6 +880,10 @@ def tr_labels(c, t, CX, CY, R):
     if VAR == 'A':
         items = [('Bucșa: cam ½ din turația axului', P2(3.9, 3.9), 1), ('Film exterior', P2(-4.75, 4.75), 2), ('Ulei din galerie', P2(0.0, 11.0), 3),
                  ('Axul (turația turbinei)', P2(0.0, -2.0), 4), ('Film interior', P2(-2.97, -2.97), 5)]
+        win_ = (TL['tr0'] + 0.6, TL['tr1'] - 0.2)
+    elif VAR == 'C':
+        items = [('Bilele se rostogolesc', P2(4.24, 4.24), 1), ('Film de amortizare', P2(-6.22, 6.22), 2), ('Inel exterior: stă pe loc', P2(5.6, 5.6), 3),
+                 ('Ax + inel interior', P2(0.0, -2.0), 4), ('Colivia', P2(-2.3, -5.5), 5)]
         win_ = (TL['tr0'] + 0.6, TL['tr1'] - 0.2)
     else:
         items = [('Lagărul: fix', P2(3.9, 3.9), 1), ('Film exterior: amortizare', P2(-4.6, 4.6), 2), ('Ulei din galerie', P2(0.0, 11.0), 3),
@@ -872,6 +928,8 @@ def frame(t):
             axis_ring(c, V, 23.0, 5.2, t, 220.0, '#ffffff', a_r)           # shaft
             if VAR == 'A':
                 axis_ring(c, V, FX, 7.8, t, 110.0, Y, a_r)               # bushing: about half the speed
+            if VAR == 'C':
+                axis_ring(c, V, XB, 10.0, t, 220.0 * CAGE_K, Y, a_r, n=8)     # balls + cage
     if a_tr > 0.5: tr_labels(c, t, *TR_GEOM[FMT])
     for (t0, t1, ti, body) in CAPS:
         caption(c, ti, body, win(t, t0, t1, 0.4, 0.4))
@@ -895,9 +953,9 @@ if __name__ == '__main__':
     a = sys.argv[1:]
     if '--stills' in a:
         os.makedirs(os.path.join(HERE, 'stills'), exist_ok=True)
-        name = {'A': 'Lagare_Flotante', 'B': 'Lagar_Fix'}[VAR]
+        name = {'A': 'Lagare_Flotante', 'B': 'Lagar_Fix', 'C': 'Rulmenti'}[VAR]
         shots = [('01_exterior', 1.6), ('02_sectiune', 9.5), ('03_ulei', 19.5), ('04_lagar', 27.0)]
-        shots += [('05_sectiune_transversala', 36.0)] if VAR == 'A' else [('05_sectiune_transversala', 34.5), ('06_stift', 39.5)]
+        shots += [('05_sectiune_transversala', 36.0)] if VAR != 'B' else [('05_sectiune_transversala', 34.5), ('06_stift', 39.5)]
         for nm, ts in shots:
             im = frame(ts); arr = im.toarray(colorType=skia.kRGBA_8888_ColorType)
             cv2.imwrite(os.path.join(HERE, 'stills', f'TurboDoctor_Turbina_{name}_{FMT}_{nm}.jpg'), cv2.cvtColor(arr, cv2.COLOR_RGBA2BGR), [cv2.IMWRITE_JPEG_QUALITY, 93])

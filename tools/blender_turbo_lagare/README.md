@@ -1,11 +1,13 @@
-# Turbina în secțiune 3D: lagăre flotante și lagăr fix (semi-flotant) · Blender (22.11.2026, exterior refăcut 23.11.2026)
+# Turbina în secțiune 3D: lagăre flotante, lagăr fix (semi-flotant) și rulmenți (ball bearing) · Blender (22.11.2026, exterior refăcut 23.11.2026, varianta cu rulmenți 5.12.2026)
 
-Două animații 3D făcute în Blender pentru explicațiile video Turbo Doctor, aceeași turbină de autoturism diesel (cu geometrie variabilă), în secțiune, cu cele două sisteme de lagăre:
+Animații 3D făcute în Blender pentru explicațiile video Turbo Doctor, aceeași turbină de autoturism diesel (cu geometrie variabilă), în secțiune, cu trei sisteme de lagăre:
 
 - **A · lagăre flotante (hidrodinamice):** două bucșe de bronz care se rotesc cam la jumătate din turația axului, fiecare între două filme de ulei (spre carcasă și spre ax), siguranțe (inele elastice) de o parte și de alta, lagăr axial separat.
 - **B · lagăr fix (semi-flotant):** un singur lagăr de bronz, dintr-o bucată, ținut pe loc de un știft din carcasă; filmul interior (ax – lagăr) e hidrodinamic, filmul exterior doar amortizează; același lagăr axial separat.
 
-Carcasele, roțile, axul, lagărul axial, etanșările, ecranul termic și paletele geometriei variabile sunt aceleași în A și B, ca diferența dintre lagăre să se vadă direct.
+- **C · rulmenți (ball bearing), adăugat pe 5.12.2026:** un cartuș cu două rânduri de bile cu contact unghiular (câte 8 bile, colivie) între un inel exterior dintr-o bucată, care stă pe loc, și două inele interioare care se rotesc cu axul; cartușul plutește într-un film de ulei de amortizare (squeeze film), este ținut de un știft de poziționare și primește ulei printr-un restrictor, apoi prin jeturi fine spre bile; **fără lagăr axial** (în locul lui: un capac și un distanțier pe ax). Vezi secțiunea „Varianta C”.
+
+Carcasele, roțile, axul, etanșările, ecranul termic și paletele geometriei variabile sunt aceleași în A, B și C, ca diferența dintre lagăre să se vadă direct (lagărul axial există doar în A și B).
 
 ## Exteriorul (v2, 23.11.2026): după un Garrett 753420 real
 
@@ -18,6 +20,23 @@ Exteriorul e refăcut după poze din toate unghiurile cu turbina **Garrett 75342
 - **Carcasa centrală** e neagră la exterior (ca la piesa reală); în interior culorile au rămas cele de dinainte.
 - **Actuatorul** (cutie cu membrană, scut termic, suport, tijă cu contrapiulițe și furcă pe manetă) apare doar în cadrul exterior; la deschiderea secțiunii pleacă odată cu jumătățile din față, ca să nu încurce secțiunea.
 - **Diferența rămasă față de piesa reală:** corpul lagărelor (partea neagră dintre carcase) e cam de două ori mai lung decât la 753420, pentru că interiorul are lagărele depărtate, ca filmele de ulei să se vadă bine. Scurtarea lui la cota reală ar schimba secțiunea și ar cere refacerea tuturor randărilor.
+
+## Varianta C (5.12.2026): turbina cu rulmenți (ball bearing)
+
+Aceeași turbină, cu carcasa centrală refăcută pentru un cartuș cu rulmenți. Exteriorul este cel de la A și B.
+
+- **Cartușul:** inel exterior dintr-o bucată (oțel), cu două zone de amortizare la capete, canale inelare de ulei, câte 4 găuri înclinate de jet pe fiecare parte, găuri de scurgere și locașul știftului; două inele interioare strânse pe ax între umărul axului și un distanțier; 2 × 8 bile (aspect de bile ceramice, închise la culoare) cu colivie; rândurile de bile la ±17,2 mm de mijloc.
+- **Convenția de secțiune:** inelele și colivia sunt tăiate, bilele sunt desenate întregi (ca în desenul tehnic).
+- **Uleiul:** conductă → banjo → **restrictor** (piesa arămie din gaura de intrare) → galerie → canalele inelare ale cartușului → filmul de amortizare dintre cartuș și carcasă (0,4 mm, mărit) și jeturile spre bile → scurgere liberă.
+- **Straturi noi (`layers_C.tar`):** `T2_C`, `T3_C` (secțiunea, la densitate dublă și cvadruplă; planșa largă se compune din `T1_A` + `T2_C`), `oilC_T2_rgb`, `oilC_T3_rgb` (R = alimentare, G = film de amortizare, B = jeturi), `trC_static`, `trC_shaft`, `trC_balls`, `trC_oil_outer` (secțiune transversală prin rândul de bile dinspre turbină; în montaj axul cu inelul interior se rotește, iar bilele cu colivia se rotesc la aproximativ 0,42 din turația axului), `cartC_static` + `cartC_b00…17` (cartușul scos din carcasă, cu un sfert din inelul exterior decupat; buclă de 18 cadre cu bilele pe orbită, cu motion blur).
+- **Camere noi în `turbo.blend`:** `cam_trC` (transversal prin bile), `cam_cart` (cartușul singur). Colecții noi: `chra_C`, `int_C`, `rotor_cutC`, `oilC_*`, `trC_*`, `cartC_*`.
+- **Filme și imagini:** `animatii/TurboDoctor_Turbina_Rulmenti_9x16.mp4` / `_16x9.mp4` (51 s, aceeași cronologie ca A și B), variantele `_curat_`, `animatii/TurboDoctor_Cartus_Rulmenti_bucla_9x16.mp4` / `_16x9.mp4` (bucla cartușului, fără texte) și cadrele din `animatii/stills/TurboDoctor_Turbina_Rulmenti_*.jpg`, `TurboDoctor_Cartus_Rulmenti_*.jpg`.
+- **Reconstruit, de confirmat:** proporțiile cartușului (nu sunt după un desen de producător), numărul de bile (8 pe rând), unghiul de contact, forma coliviei, știftul intrat de jos, poziția restrictorului, capacul din locul lagărului axial. Sursele pentru principiu: Garrett („Ball Bearing Turbochargers”, „Turbo Tech 101”), brevetele US 5145334, US 9068473, US 9068598.
+
+```
+venv/bin/python turbo.py queue T3_C oilC trC T2_C cartC     # doar straturile variantei C (aprox. 1 h pe 2 nuclee)
+cd comp && FMT=V VAR=C python3 comp.py --out C_9x16.mp4
+```
 
 ## Fișiere
 
