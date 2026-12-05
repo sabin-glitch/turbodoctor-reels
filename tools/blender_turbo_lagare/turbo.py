@@ -349,6 +349,18 @@ def build_rotor_cut():
 
 GAL_Z = 12.5          # oil gallery height
 FEED_X = 16.0         # journal centres at +-16
+# variant C: ball-bearing cartridge (two angular-contact rows in one outer race, squeeze-film damped, no thrust bearing)
+FEED_C = 12.5         # housing feed holes -> annular groove of the cartridge
+XB, RP, RB, RG, NB = 17.2, 6.0, 1.45, 1.52, 8      # ball row centre, pitch radius, ball radius, groove radius, balls per row
+BORE_C, OD_C = 9.0, 8.6                            # housing bore / cartridge OD (squeeze film exaggerated to 0.4 mm)
+
+
+def arc_pts(cx, cr, rad, a0, a1, n=14):
+    return [(cx + rad * math.cos(math.radians(a0 + (a1 - a0) * k / n)), cr + rad * math.sin(math.radians(a0 + (a1 - a0) * k / n))) for k in range(n + 1)]
+
+
+def ball_angles():
+    return [PI / 2 + 2 * PI * k / NB for k in range(NB)]
 
 
 def build_chra(var):
@@ -371,9 +383,13 @@ def build_chra(var):
            revolve_x('t_wall', [(25.9, 0.0), (25.9, 8.2), (31.1, 8.2), (31.1, 0.0)]),
            revolve_x('c_cb', [(-26.1, 0.0), (-26.1, 9.5), (-22.2, 9.5), (-22.2, 0.0)]),
            box('c_cb_dn', -26.1, -22.4, -7.0, 7.0, -14.0, 0.5)]
+    fx, fz = (FEED_C, 8.0) if var == 'C' else (FEED_X, 5.0)
     for sx in (-1, 1):
-        cut.append(cyl(f'feed{sx}', (sx * FEED_X, 0, GAL_Z + 0.5), (sx * FEED_X, 0, 5.0), 1.2, segs=32))
-    if var == 'A':
+        cut.append(cyl(f'feed{sx}', (sx * fx, 0, GAL_Z + 0.5), (sx * fx, 0, fz), 1.2, segs=32))
+    if var == 'C':
+        cut += [revolve_x('boreC', [(-22.25, 0.0), (-22.25, BORE_C), (22.25, BORE_C), (22.25, 0.0)]),
+                box('slotC1', 4.5, 9.5, -3.0, 3.0, -12.0, -5.0), box('slotC2', -9.5, -4.5, -3.0, 3.0, -12.0, -5.0)]
+    elif var == 'A':
         cut += [revolve_x('boreA', [(-22.25, 0.0), (-22.25, 7.05), (22.25, 7.05), (22.25, 0.0)]),
                 revolve_x('midA', [(-9.8, 0.0), (-9.8, 9.0), (9.8, 9.0), (9.8, 0.0)]),
                 box('winA', -7.5, 7.5, -6.0, 6.0, -12.0, -5.0)]
@@ -385,11 +401,68 @@ def build_chra(var):
         cut += [revolve_x('boreB', [(-22.25, 0.0), (-22.25, 6.75), (22.25, 6.75), (22.25, 0.0)]),
                 box('slotB1', 4.5, 9.5, -3.0, 3.0, -12.0, -5.0), box('slotB2', -9.5, -4.5, -3.0, 3.0, -12.0, -5.0)]
     bool_many(body, cut)
-    if var == 'B':
+    if var in 'BC':
         col = extrude('pin_col', rrect(0, 0, 3.6, 3.6, 1.2), 'z', -19.0, -9.5)
         apply_bool(body, col, 'UNION'); bpy.data.objects.remove(col, do_unlink=True)
         bool_many(body, [cyl('pin_hole', (0, 0, -19.5), (0, 0, -5.0), 1.25, segs=32)])
     return body
+
+
+def build_cartridge():
+    """variant C internals: static parts (I), rotating axisymmetric parts shown in section (RC), balls / cages (whole)."""
+    I, RC = {}, {}
+    a0 = math.degrees(math.asin(1.25 / RG)); a1 = 180.0 - math.degrees(math.asin(0.5 / RG))
+    pr = [(-21.6, 8.3), (-21.3, OD_C), (-13.5, OD_C), (-13.5, 8.15), (-11.5, 8.15), (-11.5, OD_C), (-10.0, OD_C), (-10.0, 8.2),
+          (10.0, 8.2), (10.0, OD_C), (11.5, OD_C), (11.5, 8.15), (13.5, 8.15), (13.5, OD_C), (21.3, OD_C), (21.6, 8.3), (21.6, 7.25)]
+    pr += arc_pts(XB, RP, RG, a0, a1) + [(14.3, 6.5), (14.3, 6.9), (-14.3, 6.9), (-14.3, 6.5)]
+    pr += arc_pts(-XB, RP, RG, 180.0 - a1, 180.0 - a0) + [(-21.6, 7.25)]
+    ro = revolve_x('race_o', pr, segs=160)
+    cut = []
+    for sx in (-1, 1):
+        for k in range(4):
+            an = PI / 2 + k * PI / 2; c, sn = math.cos(an), math.sin(an)
+            cut.append(cyl(f'jet{sx}{k}', (sx * 12.5, 8.5 * c, 8.5 * sn), (sx * 14.95, 6.25 * c, 6.25 * sn), 0.45, segs=20))
+        cut.append(cyl(f'ro_d{sx}', (sx * 6.0, 0, -6.5), (sx * 6.0, 0, -8.6), 1.0, segs=24))
+    cut.append(cyl('ro_pin', (0, 0, -6.5), (0, 0, -8.6), 1.3, segs=32))
+    bool_many(ro, cut)
+    I['race_o'] = ro
+    I['pinC'] = cyl('pinC', (0, 0, -18.5), (0, 0, -7.1), 1.22, segs=40)
+    rs = cyl('restrictorC', (0, 0, 14.6), (0, 0, 18.4), 2.98, segs=48)
+    bool_many(rs, [cyl('rs_h', (0, 0, 14.0), (0, 0, 19.0), 0.7, segs=24), cyl('rs_cb', (0, 0, 17.6), (0, 0, 19.0), 1.6, r1=2.2, segs=24)])
+    I['restrictorC'] = rs
+    # retaining plate + oil deflector where the thrust bearing sits in A / B (no thrust bearing here), piston rings
+    tp = revolve_x('retainerC', [(-28.8, 5.7), (-28.8, 13.5), (-26.0, 13.5), (-26.0, 5.7)])
+    lobe = extrude('rt_lobe', rrect(0, 12.0, 7.0, 4.6, 2.0), 'x', -28.8, -26.0)
+    apply_bool(tp, lobe, 'UNION'); bpy.data.objects.remove(lobe, do_unlink=True)
+    I['retainerC'] = tp
+    I['deflectorC'] = revolve_x('deflectorC', [(-29.6, 9.2), (-29.6, 17.5), (-28.8, 17.5), (-28.8, 9.2)])
+    I['ring_tC'] = revolve_x('ring_tC', [(28.15, 7.15), (29.05, 7.15), (29.05, 8.15), (28.15, 8.15)])
+    I['ring_cC'] = revolve_x('ring_cC', [(-36.9, 4.35), (-36.1, 4.35), (-36.1, 5.55), (-36.9, 5.55)])
+    # inner races (two halves, clamped between the shaft shoulder and the spacer) - rotate with the shaft
+    b0 = 180.0 + a0; b1 = 360.0 - (180.0 - a1)
+    pi_ = [(0.05, 3.82), (0.05, 4.95), (15.6, 4.95), (15.6, 4.75)] + arc_pts(XB, RP, RG, b0, b1) + [(21.0, 5.5), (21.0, 5.0), (23.9, 5.0), (23.9, 4.01), (9.25, 4.01), (8.65, 3.82)]
+    RC['race_i_t'] = revolve_x('race_i_t', pi_, segs=160)
+    RC['race_i_c'] = revolve_x('race_i_c', [(-x, r) for x, r in pi_], segs=160)
+    RC['spacerC'] = revolve_x('spacerC', [(-31.2, 3.0), (-31.2, 5.3), (-23.92, 5.3), (-23.92, 4.02), (-24.32, 4.02), (-24.32, 3.0)])
+    RC['flingerC'] = revolve_x('flingerC', [(-39.5, 3.0), (-39.5, 5.0), (-37.0, 5.0), (-37.0, 4.2), (-36.0, 4.2), (-36.0, 5.0), (-33.0, 5.0),
+                                           (-33.0, 7.6), (-32.6, 8.0), (-31.6, 8.0), (-31.2, 7.6), (-31.2, 3.0)])
+    return I, RC
+
+
+def build_ball(name, sx, an):
+    bpy.ops.mesh.primitive_uv_sphere_add(segments=48, ring_count=24, radius=RB, location=(0, 0, 0))
+    ob = bpy.context.view_layer.objects.active; ob.name = name
+    ob.data.transform(Matrix.Translation((sx * XB, RP * math.cos(an), RP * math.sin(an))))
+    for p in ob.data.polygons: p.use_smooth = True
+    return ob
+
+
+def build_cage(name, sx):
+    a, b = sorted((sx * (XB - 1.95), sx * (XB + 1.95)))
+    cg = revolve_x(name, [(a, 5.72), (b, 5.72), (b, 6.28), (a, 6.28)], segs=160)
+    cut = [cyl(f'{name}_p{k}', (sx * XB, 4.9 * math.cos(an), 4.9 * math.sin(an)), (sx * XB, 7.1 * math.cos(an), 7.1 * math.sin(an)), 1.62, segs=32)
+           for k, an in enumerate(ball_angles())]
+    return bool_many(cg, cut)
 
 
 def build_internals(var):
@@ -861,8 +934,24 @@ def build_oil(var):
     O['feed'] += [sweep('o_pipe', pp, [2.44] * len(pp), segs=32),
                   revolve_z('o_groove', [(5.03, 33.63), (7.27, 33.63), (7.27, 40.17), (5.03, 40.17)], segs=64),
                   cyl('o_xh', (-5.03, 0, BJ_Z), (5.03, 0, BJ_Z), 1.42, segs=24), cyl('o_yh', (0, -5.03, BJ_Z), (0, 5.03, BJ_Z), 1.42, segs=24),
-                  cyl('o_bolt', (0, 0, BJ_Z + 1.42), (0, 0, 19.55), 2.15, segs=32), cyl('o_tip', (0, 0, 19.48), (0, 0, 19.05), 5.12, segs=48),
-                  cyl('o_in', (0, 0, 19.1), (0, 0, GAL_Z), 2.94, segs=40)]
+                  cyl('o_bolt', (0, 0, BJ_Z + 1.42), (0, 0, 19.55), 2.15, segs=32), cyl('o_tip', (0, 0, 19.48), (0, 0, 19.05), 5.12, segs=48)]
+    if var == 'C':
+        # restrictor in the inlet, gallery, feeds -> annular grooves; squeeze film on the damper lands; jets towards the balls
+        O['feed'] += [cyl('o_in1', (0, 0, 19.1), (0, 0, 18.42), 2.94, segs=40), cyl('o_or', (0, 0, 18.5), (0, 0, 14.55), 0.66, segs=24),
+                      cyl('o_in2', (0, 0, 14.58), (0, 0, GAL_Z), 2.94, segs=40),
+                      cyl('o_gal', (-26.0, 0, GAL_Z), (FEED_C + 1.5, 0, GAL_Z), 1.94, segs=40)]
+        for sx in (-1, 1):
+            O['feed'].append(cyl(f'o_feed{sx}', (sx * FEED_C, 0, GAL_Z), (sx * FEED_C, 0, BORE_C - 0.05), 1.14, segs=32))
+            g0, g1 = sorted((sx * 11.5, sx * 13.5))
+            O['feed'].append(revolve_x(f'o_ann{sx}', [(g0 + 0.02, 8.17), (g1 - 0.02, 8.17), (g1 - 0.02, BORE_C - 0.02), (g0 + 0.02, BORE_C - 0.02)]))
+            for x0, x1 in ((13.5, 21.3), (10.0, 11.5)):
+                a, b = sorted((sx * x0, sx * x1))
+                O['outer'].append(revolve_x(f'o_sq{sx}{x0}', [(a + 0.02, OD_C + 0.02), (b - 0.02, OD_C + 0.02), (b - 0.02, BORE_C - 0.02), (a + 0.02, BORE_C - 0.02)]))
+            for k in range(4):
+                an = PI / 2 + k * PI / 2; c, sn = math.cos(an), math.sin(an)
+                O['inner'].append(cyl(f'o_jet{sx}{k}', (sx * 12.7, 8.3 * c, 8.3 * sn), (sx * 15.75, 5.55 * c, 5.55 * sn), 0.4, segs=16))
+        return O
+    O['feed'].append(cyl('o_in', (0, 0, 19.1), (0, 0, GAL_Z), 2.94, segs=40))
     O['feed'] += [cyl('o_gal', (-26.0, 0, GAL_Z), (FEED_X + 1.5, 0, GAL_Z), 1.94, segs=40),
                   cyl('o_tp1', (-26.0, 0, GAL_Z), (-27.4, 0, GAL_Z), 1.34, segs=24), cyl('o_tp2', (-27.4, 0, GAL_Z), (-27.4, 0, 4.7), 0.8, segs=24)]
     zb = 6.4 if var == 'A' else 6.1
@@ -980,6 +1069,8 @@ SURF = {   # key: (surface colour, rough, kwargs) ; section: (colour, line, angl
     'black':    ((0.035, 0.036, 0.04), 0.42, dict(noise=0.05), ((0.07, 0.07, 0.08), (0.03, 0.03, 0.03), 45, 2.0)),
     'zinc':     ((0.70, 0.70, 0.66), 0.30, dict(), None),
     'zinc_cut': ((0.72, 0.71, 0.66), 0.30, dict(), ((0.32, 0.32, 0.30), (0.14, 0.14, 0.13), -45, 1.0)),
+    'race':     ((0.60, 0.63, 0.70), 0.18, dict(), ((0.34, 0.37, 0.45), (0.13, 0.15, 0.20), -45, 0.8)),
+    'cage':     ((0.50, 0.40, 0.24), 0.38, dict(noise=0.04), ((0.36, 0.28, 0.16), (0.15, 0.11, 0.06), 45, 0.45)),
 }
 
 
@@ -993,6 +1084,8 @@ def mats():
     MATS['shaft'] = (mat_metal('m_shaft', (0.92, 0.93, 0.95), 0.10, bevel=0.1, grad=(22.0, 37.0, (0.55, 0.42, 0.30))),
                      mat_section('s_shaft', (0.38, 0.39, 0.42), (0.15, 0.16, 0.18), 45, 0.9),
                      mat_section('t_shaft', (0.58, 0.60, 0.64), (0.22, 0.23, 0.26), -20, 0.75, width=0.22, axes='YZ'))
+    MATS['ceramic'] = (mat_metal('m_ceramic', (0.075, 0.08, 0.095), 0.10, metal=0.0, bevel=0), None, None)
+    MATS['race_q'] = (mat_section('q_race', *SURF['race'][3], axes='XY'), None, None)
     MATS['oil'] = (mat_emit_white(), None, None)
     for zk, col in (('feed', (1, 0, 0)), ('outer', (0, 1, 0)), ('inner', (0, 0, 1)), ('thrust', (1, 0, 0)), ('holes', (0, 1, 0))):
         MATS['oil_' + zk] = (mat_emit_white('oil_' + zk, col), None, None)
@@ -1065,6 +1158,8 @@ MAT_OF = {
     'comp_housing': 'alu_cast', 'backplate': 'alu_mach', 'chra_A': 'iron', 'chra_B': 'iron', 'turbine_housing': 'th_steel',
     'nozzle_ring': 'vnt', 'unison': 'vnt', 'vanes': 'vnt', 'heat_shield': 'sheet', 'bush_t': 'bronze', 'bush_c': 'bronze',
     'bearing_sf': 'bronze', 'pin': 'steel', 'thrust_plate': 'bronze', 'deflector': 'sheet', 'ring_t': 'steel_dk', 'ring_c': 'steel_dk',
+    'chra_C': 'iron', 'race_o': 'race', 'race_i_t': 'steel', 'race_i_c': 'steel', 'spacerC': 'steel_dk', 'flingerC': 'steel', 'pinC': 'steel',
+    'restrictorC': 'copper', 'retainerC': 'steel_dk', 'deflectorC': 'sheet', 'ring_tC': 'steel_dk', 'ring_cC': 'steel_dk',
     'collar': 'steel', 'flinger': 'steel', 'shaft': 'shaft', 'compressor_wheel': 'wheel_c', 'turbine_wheel': 'wheel_t', 'nut': 'zinc',
 }
 
@@ -1093,15 +1188,18 @@ def build():
     print('rotor...', flush=True)
     R = build_rotor(); RC = build_rotor_cut()
     print('chra...', time.time() - t0, flush=True)
-    CH = {v: build_chra(v) for v in 'AB'}
+    CH = {v: build_chra(v) for v in 'ABC'}
     IN = {v: build_internals(v) for v in 'AB'}
+    IN['C'], RCC = build_cartridge()
     print('housings...', time.time() - t0, flush=True)
     comp, cinfo = build_comp_housing(); turb, tinfo = build_turbine_housing()
     bp = build_backplate(); V = build_vnt()
     print('hardware...', time.time() - t0, flush=True)
     HW = build_hardware(); ACT = build_actuator()
-    OIL = {v: build_oil(v) for v in 'AB'}
+    OIL = {v: build_oil(v) for v in 'ABC'}
     cols = {k: new_coll(k) for k in ('shared', 'front', 'chra_A', 'chra_B', 'int_A', 'int_B', 'rotor', 'rotor_c', 'rotor_t', 'rotor_cut',
+                                      'chra_C', 'int_C', 'rotor_cutC', 'oilC_feed', 'oilC_outer', 'oilC_inner',
+                                      'trC_static', 'trC_shaft', 'trC_balls', 'trC_oil_outer', 'cartC_static', 'cartC_balls',
                                       'oilA_feed', 'oilA_outer', 'oilA_inner', 'oilA_thrust', 'oilB_feed', 'oilB_outer', 'oilB_inner', 'oilB_thrust', 'oilB_holes',
                                       'trA_static', 'trA_bush', 'trA_shaft', 'trA_oil_feed', 'trA_oil_outer', 'trA_oil_inner', 'trA_oil_holes',
                                       'trB_static', 'trB_shaft', 'trB_oil_feed', 'trB_oil_outer', 'trB_oil_inner', 'trB_oil_holes',
@@ -1126,6 +1224,32 @@ def build():
     tr_copy(IN['B']['pin'], 'steel', 'trP_static', XP, 'pinP')
     tr_copy(R['shaft'], 'shaft', 'trP_shaft', XP, 'shaftP')
     oilm = mats()['oil'][0]
+    # ---- variant C: transverse section through the turbine-side ball row, and the bare cartridge (3/4 cut-away)
+    tr_copy(CH['C'], 'iron', 'trC_static', XB, 'chraC'); tr_copy(IN['C']['race_o'], 'race', 'trC_static', XB, 'raceoC')
+    tr_copy(R['shaft'], 'shaft', 'trC_shaft', XB, 'shaftC'); tr_copy(RCC['race_i_t'], 'steel', 'trC_shaft', XB, 'raceiC')
+    cg = build_cage('cage_trC', 1); cut_plane(cg, 'x+', XB); set_mats(cg, 'cage', cut='x', side=-1, at=XB); move_to(cg, cols['trC_balls'])
+    for k, an in enumerate(ball_angles()):
+        b = build_ball(f'ball_trC{k}', 1, an); set_mats(b, 'ceramic', cut=None); move_to(b, cols['trC_balls'])
+    for ob in OIL['C']['outer']:
+        o = dup(ob, ob.name + '_trC')
+        if cut_plane(o, 'x+', XB + 0.02):
+            o.data.materials.clear(); o.data.materials.append(oilm); move_to(o, cols['trC_oil_outer'])
+        else: bpy.data.objects.remove(o, do_unlink=True)
+    q = dup(IN['C']['race_o'], 'race_o_cart')
+    qc = box('qcut', -400.0, 400.0, -400.0, 0.0, 0.0, 400.0); apply_bool(q, qc); bpy.data.objects.remove(qc, do_unlink=True)
+    q.data.materials.clear()
+    for m_ in (mats()['race'][0], mats()['race'][1], mats()['race_q'][0]): q.data.materials.append(m_)
+    for p in q.data.polygons:
+        p.material_index = 0
+        if abs(p.center.y) < 2e-3 and p.normal.y < -0.98: p.material_index = 1
+        if abs(p.center.z) < 2e-3 and p.normal.z > 0.98: p.material_index = 2
+    smooth(q); move_to(q, cols['cartC_static'])
+    for nm in ('race_i_t', 'race_i_c'):
+        o = dup(RCC[nm], nm + '_cart'); set_mats(o, 'steel', cut=None); move_to(o, cols['cartC_static'])
+    for sx in (-1, 1):
+        cg = build_cage(f'cage_cart{sx}', sx); set_mats(cg, 'cage', cut=None); move_to(cg, cols['cartC_balls'])
+        for k, an in enumerate(ball_angles()):
+            b = build_ball(f'ball_cart{sx}{k}', sx, an); set_mats(b, 'ceramic', cut=None); move_to(b, cols['cartC_balls'])
     for var, coll_pref, at in (('A', 'trA_oil_', XT), ('B', 'trB_oil_', XT)):
         for zone in ('feed', 'outer', 'inner', 'holes'):
             for ob in OIL[var][zone]:
@@ -1174,10 +1298,20 @@ def build():
             split(ob, mat_key(nm), 'int_' + v, front=False)
     for nm, ob in RC.items():
         split(ob, 'steel', 'rotor_cut', front=False)
+    split(CH['C'], 'iron', 'chra_C', front=False, extra=('iron_ext', pred_chra))
+    for nm, ob in IN['C'].items():
+        split(ob, mat_key(nm), 'int_C', front=False)
+    for nm, ob in RCC.items():
+        split(ob, mat_key(nm), 'rotor_cutC', front=False)
+    for sx in (-1, 1):      # section convention: cage cut, balls whole (only the ones in / behind the section plane)
+        cg = build_cage(f'cage{sx}', sx); cut_plane(cg, 'y+'); set_mats(cg, 'cage', cut='y', side=-1); move_to(cg, cols['int_C'])
+        for k, an in enumerate(ball_angles()):
+            if math.cos(an) > -1e-6:
+                b = build_ball(f'ball{sx}{k}', sx, an); set_mats(b, 'ceramic', cut=None); move_to(b, cols['int_C'])
     for nm, ob in R.items():
         set_mats(ob, mat_key(nm), cut=None)
         move_to(ob, cols['rotor_c' if nm in ('compressor_wheel', 'nut') else 'rotor_t' if nm == 'turbine_wheel' else 'rotor'])
-    for v in 'AB':
+    for v in 'ABC':
         for zone, obs in OIL[v].items():
             for ob in obs:
                 if cut_plane(ob, 'y+', 0.0, eps=0.03):
@@ -1211,6 +1345,8 @@ CAM = {   # yaw (deg, +: camera on the compressor side), pitch, distance, target
     'hero': dict(yaw=40.0, pitch=17.0, dist=760.0, tgt=(-6.0, 0.0, -2.0), field=250.0),
     'trA': dict(trans=FEED_X, dist=180.0, field=58.0),
     'trP': dict(trans=0.0, dist=180.0, field=58.0),
+    'trC': dict(trans=XB, dist=180.0, field=50.0),
+    'cart': dict(yaw=40.0, pitch=22.0, dist=420.0, tgt=(0.0, 0.0, 0.0), field=66.0),
 }
 
 
@@ -1309,9 +1445,11 @@ def set_crop(tier, crop):
         r.use_border = False
 
 
+CAGE_STEP, NCG = 2.5, 18        # cage / ball loop: 18 frames x 2.5 deg = 45 deg (8 balls); ~0.42 x the 6 deg shaft step
+
+
 def var_layers(v):
-    other = 'B' if v == 'A' else 'A'
-    return ['shared', 'chra_' + v, 'int_' + v, 'rotor', 'rotor_c', 'rotor_t', 'rotor_cut']
+    return ['shared', 'chra_' + v, 'int_' + v, 'rotor', 'rotor_c', 'rotor_t', 'rotor_cutC' if v == 'C' else 'rotor_cut']
 
 
 def crops():
@@ -1335,6 +1473,23 @@ def job_list():
                                                hold=var_layers(v), vt='Standard', samples=12, denoise=False, oilrgb=True)))
             J.append((f'oil{v}_{tn}_th', dict(cam='main', tier=tier, crop=C.get(key) if key else None, vis=[f'oil{v}_thrust'] + ([f'oil{v}_holes'] if v == 'B' else []),
                                               hold=var_layers(v), vt='Standard', samples=12, denoise=False, oilrgb=True)))
+    # ---- variant C (ball-bearing cartridge)
+    J.append(('T1_C', dict(cam='main', tier=1, vis=var_layers('C'))))
+    if 'T2' in C: J.append(('T2_C', dict(cam='main', tier=2, crop=C['T2'], vis=var_layers('C'))))
+    if 'T3' in C: J.append(('T3_C', dict(cam='main', tier=4, crop=C['T3'], vis=var_layers('C'))))
+    for tier, key in ((1, None), (2, 'T2'), (4, 'T3')):
+        if key and key not in C: continue
+        tn = {1: 'T1', 2: 'T2', 4: 'T3'}[tier]
+        J.append((f'oilC_{tn}_rgb', dict(cam='main', tier=tier, crop=C.get(key) if key else None, vis=['oilC_feed', 'oilC_outer', 'oilC_inner'],
+                                         hold=var_layers('C'), vt='Standard', samples=12, denoise=False, oilrgb=True)))
+    J.append(('trC_static', dict(cam='trC', tier=1.2, vis=['trC_static'], samples=20, pct=70, upscale=True)))
+    J.append(('trC_shaft', dict(cam='trC', tier=1.2, vis=['trC_shaft'], samples=32)))
+    J.append(('trC_balls', dict(cam='trC', tier=1.2, vis=['trC_balls'], samples=48)))
+    J.append(('trC_oil_outer', dict(cam='trC', tier=1.2, vis=['trC_oil_outer'], hold=['trC_static'], vt='Standard', samples=12, denoise=False)))
+    J.append(('cartC_static', dict(cam='cart', tier=0.75, vis=['cartC_static', 'rotor'], samples=64)))
+    for k in range(NCG):
+        J.append((f'cartC_b{k:02d}', dict(cam='cart', tier=0.75, vis=['cartC_balls'], hold=['cartC_static', 'rotor'], samples=24, mblur=True,
+                                          rot_coll=('cartC_balls', k * CAGE_STEP, CAGE_STEP))))
     if 'LC' in C:
         for k in range(NC): J.append((f'LC_{k:02d}', dict(cam='main', tier=2, crop=C['LC'], vis=var_layers('A'), rot_c=k * ROT_STEP, samples=16, mblur=True)))
     if 'LT' in C:
@@ -1387,6 +1542,15 @@ def render_job(name, spec, samples=None, pct=100, out=None):
                 bpy.context.preferences.edit.keyframe_new_interpolation_type = 'LINEAR'
                 for f, a in ((9, ang - ROT_STEP), (10, ang), (11, ang + ROT_STEP)):
                     ob.rotation_euler = (math.radians(a), 0, 0); ob.keyframe_insert('rotation_euler', index=0, frame=f)
+        sc.frame_set(10)
+    if spec.get('rot_coll'):
+        cn, ang, step = spec['rot_coll']
+        for ob in bpy.data.collections[cn].objects:
+            ob.animation_data_clear()
+            for f, a in ((9, ang - step), (10, ang), (11, ang + step)):
+                ob.rotation_euler = (math.radians(a), 0, 0); ob.keyframe_insert('rotation_euler', index=0, frame=f)
+            for fc in (ob.animation_data.action.fcurves if hasattr(ob.animation_data.action, 'fcurves') else []):
+                for kp in fc.keyframe_points: kp.interpolation = 'LINEAR'
         sc.frame_set(10)
     sc.render.filepath = out or os.path.join(OUT, name + '.png')
     t = time.time()
@@ -1473,7 +1637,14 @@ def info():
     res['M'] = [list(r) for r in (bpy.data.objects['cam_main'].matrix_world.inverted())]
     cd = bpy.data.objects['cam_main'].data
     res['lens'] = cd.lens; res['sensor'] = cd.sensor_width
-    for tn in ('trA', 'trP'):
+    A.update({'ball_t': (XB, 0.0, RP), 'ball_c': (-XB, 0.0, RP), 'ball_t_bot': (XB, 0.0, -RP), 'race_o': (5.0, 0.0, 7.6), 'race_o_t': (19.8, 0.0, 7.9),
+              'race_i_t': (10.0, 0.0, 4.5), 'cage_t': (XB + 1.6, 0.0, RP), 'squeeze_t': (17.5, 0.0, 8.8), 'squeeze_c': (-17.5, 0.0, 8.8),
+              'jet_t': (13.7, 0.0, 7.4), 'ann_t': (12.5, 0.0, 8.6), 'restrictor': (0.0, 0.0, 16.5), 'retainer': (-27.4, 0.0, 10.0),
+              'spacerC': (-27.5, 0.0, 4.6), 'pinC': (0.0, 0.0, -12.0), 'feedC_t': (FEED_C, 0.0, 10.5), 'feedC_c': (-FEED_C, 0.0, 10.5)})
+    res['anch'] = {k: project('main', [p], S1)[0] for k, p in A.items()}
+    res['pathsC3d'] = {'gal_t': [(0.0, 0.0, GAL_Z), (FEED_C, 0.0, GAL_Z), (FEED_C, 0.0, 8.6)], 'gal_c': [(0.0, 0.0, GAL_Z), (-FEED_C, 0.0, GAL_Z), (-FEED_C, 0.0, 8.6)]}
+    co = bpy.data.objects['cam_cart']; res['cart'] = {'size': int(BASE * 0.75), 'M': [list(r) for r in co.matrix_world.inverted()], 'lens': co.data.lens, 'sensor': co.data.sensor_width}
+    for tn in ('trA', 'trP', 'trC'):
         co = bpy.data.objects['cam_' + tn]; St = int(BASE * 1.2)
         res[tn] = {'size': St, 'lens': co.data.lens, 'center': project(tn, [(CAM[tn]['trans'], 0, 0)], St)[0],
                    'px_per_mm': project(tn, [(CAM[tn]['trans'], 10.0, 0)], St)[0][0] - project(tn, [(CAM[tn]['trans'], 0, 0)], St)[0][0],
