@@ -7,7 +7,8 @@ import skia
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SCALE = float(os.environ.get('SCALE', '1'))
-W, H = int(1080 * SCALE), int(1920 * SCALE)
+LAND = os.environ.get('ORIENT', 'P') == 'L'
+W, H = (int(1920 * SCALE), int(1080 * SCALE)) if LAND else (int(1080 * SCALE), int(1920 * SCALE))
 FPS = 30
 PL = os.environ.get('PLATES', os.path.join(HERE, 'plates'))
 TL = os.environ.get('TLAYERS', '/home/claude/L/out')
@@ -228,3 +229,35 @@ def chrome(c, chap_label, prog, chaps, flags=(), wm=True):
 
 def new_surface():
     s = skia.Surface(W, H); c = s.getCanvas(); c.scale(SCALE, SCALE); return s, c
+
+def background_l(c):
+    sh = skia.GradientShader.MakeLinear([(0, 0), (0, 1080)], [col((16, 21, 29)), col((9, 12, 17))])
+    p = skia.Paint(); p.setShader(sh); c.drawRect(skia.Rect.MakeWH(1920, 1080), p)
+    sh = skia.GradientShader.MakeRadial((540, 540), 900, [col((30, 40, 56), 0.55), col((9, 12, 17), 0.0)])
+    p = skia.Paint(); p.setShader(sh); c.drawRect(skia.Rect.MakeWH(1920, 1080), p)
+def subtitle_l(c, s, u, cx=1470.0, cy=680.0, maxw=800.0, size=42):
+    ch = chunks(s); tot = sum(len(x) for x in ch); acc = 0.0; cur = ch[-1]
+    for x in ch:
+        f = len(x) / tot
+        if u < acc + f: cur = x; break
+        acc += f
+    lines = wrap(cur, 'sb', size, maxw); lh = size * 1.32; y = cy - (len(lines) - 1) * lh / 2
+    wmax = max(font('sb', size).measureText(l) for l in lines)
+    rrect(c, cx - wmax / 2 - 26, y - size - 6, wmax + 52, lh * len(lines) + 26, 16, (6, 8, 12), 0.62)
+    for i, l in enumerate(lines): text(c, l, cx, y + i * lh, 'sb', size, WHITE, 1.0, 'c')
+def chrome_l(c, chap_label, prog, chaps, flags=(), wm=True):
+    x0, x1, y = 40.0, 1880.0, 40.0
+    c.drawLine(x0, y, x1, y, paint((60, 70, 84), 1.0, 5)); c.drawLine(x0, y, x0 + (x1 - x0) * clamp(prog), y, paint(YEL, 1.0, 5))
+    for f in chaps[1:]:
+        xx = x0 + (x1 - x0) * f; c.drawLine(xx, y - 7, xx, y + 7, paint((16, 21, 29), 1.0, 4, cap=False))
+    cs = min(24.0, 24.0 * 820.0 / max(1.0, font('xb', 24).measureText(chap_label)))
+    text(c, chap_label, 1060, 96, 'xb', cs, GREY, 1.0)
+    fx = 1060
+    for f in flags:
+        w = font('b', 21).measureText(f) + 22
+        rrect(c, fx, 930, w, 34, 6, (20, 24, 31), 0.85); rrect(c, fx, 930, w, 34, 6, GREY, 0.7, 1.5)
+        text(c, f, fx + 11, 955, 'b', 21, (200, 206, 214), 1.0, shadow=False); fx += w + 12
+    if wm:
+        w2 = font('anton', 44).measureText('DOCTOR'); w1 = font('anton', 44).measureText('TURBO ')
+        text(c, 'TURBO ', 1880 - w1 - w2, 1040, 'anton', 44, WHITE, 0.92); text(c, 'DOCTOR', 1880 - w2, 1040, 'anton', 44, YEL, 0.92)
+        text(c, 'MODEL 3D RECONSTRUIT', 1060, 1036, 'b', 20, (120, 128, 140), 0.9, shadow=False)

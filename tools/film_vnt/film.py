@@ -716,6 +716,36 @@ def frame(c, T):
         us = (t - LEAD) / DUR[i]
         if -0.02 <= us <= 1.03: subtitle(c, r['say'], clamp(us, 0, 0.999))
 
+SL = 1012.0 / 1190.0
+def frame_l(c, T):
+    i = max(k for k in range(len(ROWS)) if START[k] <= T + 1e-6); t = T - START[i]; r = ROWS[i]; last = i == len(ROWS) - 1
+    def st_(j, tt):
+        x0 = (1920 - 1080 * SL) / 2 if j == len(ROWS) - 1 else 40.0
+        c.save(); c.translate(x0, 62 - 318 * SL); c.scale(SL, SL); stage(c, j, tt); c.restore()
+    def ti_(j, a):
+        s_ = title_of(j)
+        if s_ and j != 1: c.save(); c.translate(1470 - 540 * 0.8, 60); c.scale(0.8, 0.8); title_text(c, s_, a); c.restore()
+    background_l(c)
+    k = clamp(t / XF) if i > 0 else 1.0
+    if k < 1.0:
+        st_(i - 1, ROWS[i - 1]['d'] + t); ti_(i - 1, 1 - k)
+        c.saveLayerAlpha(skia.Rect.MakeXYWH(0, 0, 1040 if not last else 1920, 1080), int(255 * ease(k))); background_l(c); st_(i, t); c.restore()
+    else: st_(i, t)
+    ti_(i, ease(k))
+    ch = SC.CAP[r['ch']]; chrome_l(c, '%d / 8 · %s' % (r['ch'], ch['titlu'].upper()) if r['ch'] else 'TURBO DOCTOR EXPLICĂ', T / TOTAL, CHST, flags=SH[i + 1]['flags'], wm=not last)
+    first = (i == 0) or ROWS[i - 1]['ch'] != r['ch']
+    if first and r['ch'] > 0 and t < 2.6:
+        a = fa(t, 0.0, 0.3) * (1 - fa(t, 2.1, 2.6)); rrect(c, 1040, 330, 880, 250, 0, (8, 10, 14), 0.92 * a); c.drawRect(skia.Rect.MakeXYWH(1040, 330, 12, 250), paint(YEL, a))
+        text(c, 'CAPITOLUL %d' % r['ch'], 1080, 405, 'anton', 56, YEL, a)
+        for j, l in enumerate(wrap(ch['titlu'].upper(), 'anton', 42, 780)[:3]): text(c, l, 1080, 462 + j * 50, 'anton', 42, WHITE, a)
+    if not (last and t > DUR[i] + 0.3):
+        us = (t - LEAD) / DUR[i]
+        if -0.02 <= us <= 1.03:
+            if last: subtitle_l(c, r['say'], clamp(us, 0, 0.999), cx=960.0, cy=1000.0, maxw=1400.0)
+            elif i == 1: subtitle_l(c, r['say'], clamp(us, 0, 0.999), cy=560.0)
+            else: subtitle_l(c, r['say'], clamp(us, 0, 0.999))
+if LAND: frame = frame_l
+
 def render_still(i, u, out):
     arr = np.zeros((H, W, 4), np.uint8); s = skia.Surface(arr); c = s.getCanvas(); c.scale(SCALE, SCALE)
     frame(c, START[i] + u * ROWS[i]['d']); s.flushAndSubmit()
