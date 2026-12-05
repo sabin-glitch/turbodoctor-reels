@@ -248,12 +248,43 @@ def _chunks(i):
 CH = [_chunks(i) for i in range(N)]
 
 
+_WJ = os.path.join(HERE, 'vo', 'words.json')
+WORDS = json.load(open(_WJ)) if os.path.exists(_WJ) else None      # timpii pe cuvinte ai vocii finale: [text, start, sfârșit] în rând
+if WORDS is not None and len(WORDS) != N: WORDS = None
+
+
+def _wchunks(i):
+    ch, cur, n = [], [], 0
+    for w in WORDS[i]:
+        if cur and (n + len(w[0]) > 25 or (cur[-1][0][-1:] in '.?!:;' and n >= 6) or (cur[-1][0][-1:] == ',' and n >= 14)):
+            ch.append(cur); cur, n = [], 0
+        cur.append(w); n += len(w[0]) + 1
+    if cur: ch.append(cur)
+    return ch
+
+
+WCH = [_wchunks(i) for i in range(N)] if WORDS else None
+
+
 def subtitles(c, tf, i):
-    for s, a, b in CH[i]:
-        if a - 0.05 <= tf < b + (0.25 if (s, a, b) == CH[i][-1] else -0.05):
-            size = 54; f = font('m9', size); wd = f.measureText(s)
-            if wd > 1000: size = 54 * 1000 / wd; f = font('m9', size); wd = f.measureText(s)
-            c.drawString(s, W / 2 - wd / 2, 1525, f, P('#05080e', .95, stroke=12)); c.drawString(s, W / 2 - wd / 2, 1525, f, P(WHT, 1.0))
+    if WCH is None:
+        for s, a, b in CH[i]:
+            if a - 0.05 <= tf < b + (0.25 if (s, a, b) == CH[i][-1] else -0.05):
+                size = 54; f = font('m9', size); wd = f.measureText(s)
+                if wd > 1000: size = 54 * 1000 / wd; f = font('m9', size); wd = f.measureText(s)
+                c.drawString(s, W / 2 - wd / 2, 1525, f, P('#05080e', .95, stroke=12)); c.drawString(s, W / 2 - wd / 2, 1525, f, P(WHT, 1.0))
+        return
+    t = tf - VS[i]; chs = WCH[i]
+    for k, ch in enumerate(chs):
+        t_a = ch[0][1] - 0.06; t_b = chs[k + 1][0][1] - 0.06 if k + 1 < len(chs) else ch[-1][2] + 0.3
+        if not (t_a <= t < t_b): continue
+        size = 54; f = font('m9', size); sp = f.measureText(' ')
+        ww = [f.measureText(w[0]) for w in ch]; tot = sum(ww) + sp * (len(ch) - 1)
+        if tot > 1000: size = 54 * 1000 / tot; f = font('m9', size); sp = f.measureText(' '); ww = [f.measureText(w[0]) for w in ch]; tot = sum(ww) + sp * (len(ch) - 1)
+        x = W / 2 - tot / 2
+        for w, wd in zip(ch, ww):
+            on = w[1] - 0.03 <= t < w[2] + 0.02
+            c.drawString(w[0], x, 1525, f, P('#05080e', .95, stroke=12)); c.drawString(w[0], x, 1525, f, P(Y if on else WHT, 1.0)); x += wd + sp
 
 
 def endcard(c, a, tf):
