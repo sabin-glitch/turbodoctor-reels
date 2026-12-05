@@ -2417,5 +2417,291 @@ window.SCHEM = (() => {
     return s;
   }
 
-  return { shelfFill, dpfRecon, coreMaterial, dpfCoating, vagEgrDpf, waterCooler, photoId, popsBangs, madeInRo, commonRail, injectorParts, combustionTest, timingKit, intakeFlow, vacuumCapsule, causeEffect, _gauge, dpfBackpressure, euro7Kit, euro7Line, valueVsLabor, injectorSet, turboBlowby, turboPlay, turboOil, injectorSpray, chainSkip, wastegate, pistonSeize, systemMap, oilPaths, railPressure, engineSwap, camTiming, coolingHybrid, oilFilter, camWear, route, sensorFeedback, fuelFilterFlow, pressureLag, tankCondens, liveData, injectorReturn, supplyChain, controlLoop, scopeTrace, wearCurve, dpfFlow, regenModes, postInject, egrLoop, filingsSpread, pumpLube, decanterFilter };
+
+  // ---------- timing chain with increased play (stretched, slapping on the guides, metallic noise) -> complete timing-chain kit, original parts (Nissan X-Trail 1.7, 05.12.2026) ----------
+  // phases (or P.modes): 'ok' chain tight, tensioner holds it · 'slack' increased play: the slack run flaps, the tensioner is at the end of its travel, metallic noise · 'kit' complete kit replaced (chain, tensioner, guides, sprockets: green)
+  function chainKit(tl, ph, pt, P) {
+    const mode = typeof ph === 'string' ? ph : (P.modes || ['ok', 'slack', 'kit'])[ph] || 'ok';
+    const slack = mode === 'slack', kit = mode === 'kit';
+    let s = ''; const A = [250, 112], B = [504, 112], Cc = [377, 350], RA = 56, RC = 40;
+    const run = tl, base = kit ? C.grn : C.cy;
+    const sprocket = (c, R, ang, col) => { let g = `<circle cx="${c[0]}" cy="${c[1]}" r="${R}" fill="${C.body}" stroke="${col}" stroke-width="4"/>`;
+      for (let i = 0; i < 16; i++) { const a = rad(ang + i * 22.5); const [x0, y0] = P2(c[0], c[1], R - 2, a), [x1, y1] = P2(c[0], c[1], R + 7, a); g += `<line x1="${f(x0)}" y1="${f(y0)}" x2="${f(x1)}" y2="${f(y1)}" stroke="${col}" stroke-width="5"/>`; }
+      return g + `<circle cx="${c[0]}" cy="${c[1]}" r="${R * .3}" fill="${C.body2}" stroke="${col}" stroke-width="3"/>`; };
+    const camAng = run * 60, crankAng = run * 120;
+    // slack run between the left cam sprocket and the crank, pushed by the tensioner shoe
+    const P1 = [A[0] - RA - 6, A[1]], P2r = [Cc[0] - RC - 6, Cc[1]];
+    const dx = P2r[0] - P1[0], dy = P2r[1] - P1[1], L = Math.hypot(dx, dy); const d = [dx / L, dy / L], n = [-d[1], d[0]];
+    const M = [(P1[0] + P2r[0]) / 2, (P1[1] + P2r[1]) / 2];
+    const sl = slack ? eo(pt / .5) : 0;
+    let off = lerp(-12, 40, sl); if (slack) off += 9 * Math.sin(pt * 19) * (.55 + .45 * Math.sin(pt * 3.1));
+    const Cq = [M[0] + n[0] * off * 2, M[1] + n[1] * off * 2];
+    const chainCol = slack ? C.yel : kit ? C.grn : C.steel;
+    const path = `M ${A[0]} ${A[1] - RA - 6} L ${B[0]} ${B[1] - RA - 6} A ${RA + 6} ${RA + 6} 0 0 1 ${B[0] + RA + 6} ${B[1]} L ${Cc[0] + RC + 6} ${Cc[1]} A ${RC + 6} ${RC + 6} 0 0 1 ${f(P2r[0])} ${f(P2r[1])} Q ${f(Cq[0])} ${f(Cq[1])} ${f(P1[0])} ${f(P1[1])} A ${RA + 6} ${RA + 6} 0 0 1 ${A[0]} ${A[1] - RA - 6} Z`;
+    s += `<path d="${path}" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="15"/><path d="${path}" fill="none" stroke="${chainCol}" stroke-width="9" stroke-dasharray="12 6" stroke-dashoffset="${f(-run * 90)}"/>`;
+    s += sprocket(A, RA, camAng, base) + sprocket(B, RA, camAng, base) + sprocket(Cc, RC, crankAng, base);
+    // fixed guide on the tight (right) run
+    const G1 = [B[0] + RA + 16, B[1] + 40], G2 = [Cc[0] + RC + 16, Cc[1] - 40];
+    s += `<line x1="${G1[0]}" y1="${G1[1]}" x2="${G2[0]}" y2="${G2[1]}" stroke="${kit ? C.grn : C.steelD}" stroke-width="12" stroke-linecap="round"/>`;
+    // tensioner: shoe follows the slack run; at the end of its travel when the chain has play
+    const shoeOff = slack ? off + 22 : 2;
+    const S1 = [P1[0] + d[0] * 46 + n[0] * shoeOff, P1[1] + d[1] * 46 + n[1] * shoeOff], S2 = [P2r[0] - d[0] * 46 + n[0] * shoeOff, P2r[1] - d[1] * 46 + n[1] * shoeOff];
+    const SM = [M[0] + n[0] * (shoeOff - 24), M[1] + n[1] * (shoeOff - 24)];
+    const tc = slack ? C.red : C.grn;
+    s += `<path d="M ${f(S1[0])} ${f(S1[1])} Q ${f(SM[0])} ${f(SM[1])} ${f(S2[0])} ${f(S2[1])}" fill="none" stroke="${tc}" stroke-width="13" stroke-linecap="round"/>`;
+    const SB = [M[0] + n[0] * (shoeOff + 6), M[1] + n[1] * (shoeOff + 6)], body = [M[0] + n[0] * 150, M[1] + n[1] * 150];
+    s += `<line x1="${f(SB[0])}" y1="${f(SB[1])}" x2="${f(body[0])}" y2="${f(body[1])}" stroke="${C.steel}" stroke-width="10"/>`;
+    s += `<g transform="translate(${f(body[0])} ${f(body[1])}) rotate(${f(Math.atan2(n[1], n[0]) * 180 / Math.PI)})"><rect x="-6" y="-26" width="82" height="52" rx="8" fill="${C.body2}" stroke="${slack ? C.red : kit ? C.grn : C.cy}" stroke-width="4"/></g>`;
+    s += T(body[0] + 62, body[1] + 72, 'ÎNTINZĂTOR', { s: 16, c: slack ? C.red : kit ? C.grn : C.dim, a: 'middle' });
+        // labels
+    s += T(A[0], 26, 'AX CU CAME', { s: 15, c: C.dim, a: 'middle' }) + T(B[0], 26, 'AX CU CAME', { s: 15, c: C.dim, a: 'middle' }) + T(Cc[0], 424, 'ARBORE COTIT', { s: 15, c: C.dim, a: 'middle' });
+    s += T(G1[0] + 26, (G1[1] + G2[1]) / 2, 'GHIDAJ', { s: 15, c: kit ? C.grn : C.dim });
+    // metallic noise when the chain slaps the guides
+    if (slack && pt > .3) { const g = Math.abs(Math.sin(pt * 19)); [[M[0] + n[0] * 92, M[1] + n[1] * 92], [(G1[0] + G2[0]) / 2 + 6, (G1[1] + G2[1]) / 2 + 30]].forEach(([x, y], j) => {
+      for (let i = 0; i < 3; i++) s += `<path d="M ${f(x - 30 - i * 14)} ${f(y - 16 + i * 16)} l -12 -7 l 12 -7 l -12 -7" fill="none" stroke="${C.yel}" stroke-width="3.5" opacity="${f(.35 + .65 * g)}" transform="rotate(${j ? 180 : 0} ${f(x)} ${f(y)})"/>`; });
+      s += tag(740, 150, 'SUNET METALIC', C.yel, 'middle', 19, cl((pt - .3) / .25)); }
+    if (kit) { [[A, RA], [B, RA], [Cc, RC]].forEach(([c, R]) => { s += `<circle cx="${f(c[0] + R * .72)}" cy="${f(c[1] - R * .72)}" r="14" fill="${C.grn}"/>` + check(c[0] + R * .72, c[1] - R * .72, 7, '#fff', 4); }); }
+    const Lb = Object.assign({ ok: ['LANȚ ÎNTINS CORECT', C.grn], slack: ['JOC MĂRIT AL LANȚULUI', C.red], kit: ['KIT COMPLET ÎNLOCUIT', C.grn] }, P.labels || {})[mode];
+    s += tag(740, 96, Lb[0], Lb[1], 'middle', 19, cl(pt / .25));
+    if (kit) s += tag(740, 150, P.kitSub || 'PIESE ORIGINALE', C.grn, 'middle', 19, cl((pt - .3) / .25));
+    return s;
+  }
+
+
+  // ---------- endoscope check of a cylinder: worn piston rings (segmenți) and cylinder -> oil gets into the chamber, compression escapes; compression per cylinder with one low (Audi A5 2.0 TDI, 05.12.2026) ----------
+  // phases (or P.modes): 'scope' the endoscope camera goes into the cylinder, the monitor shows the wall · 'rings' rings + cylinder marked: oil goes up, gas goes down · 'comp' compression per cylinder, P.low (default 1) is low
+  function cylScope(tl, ph, pt, P) {
+    const mode = typeof ph === 'string' ? ph : (P.modes || ['scope', 'rings', 'comp'])[ph] || 'scope';
+    const H = P.h || 420, X0 = 110, X1 = 370, CX = (X0 + X1) / 2, bad = mode !== 'scope';
+    let s = '';
+    // cylinder head + bore + crankcase
+    s += `<rect x="70" y="28" width="340" height="62" rx="10" fill="${C.body2}" stroke="${C.cy}" stroke-width="4"/>` + T(240, 22, 'CHIULASĂ', { s: 13, c: C.dim, a: 'middle' });
+    s += `<line x1="${X0}" y1="90" x2="${X0}" y2="${H - 50}" stroke="${bad ? C.red : C.cy}" stroke-width="7"/><line x1="${X1}" y1="90" x2="${X1}" y2="${H - 50}" stroke="${bad ? C.red : C.cy}" stroke-width="7"/>`;
+    s += `<rect x="60" y="${H - 50}" width="360" height="40" rx="10" fill="${C.body}" stroke="${C.cyD}" stroke-width="3"/><rect x="66" y="${H - 30}" width="348" height="16" rx="6" fill="${C.oil}" opacity=".85"/>`;
+    s += T(240, H - 2, 'ULEI ÎN CARTER', { s: 13, c: C.oil, a: 'middle' });
+    // piston with three rings, slow stroke
+    const py = 220 + 20 * Math.sin(tl * 2.2);
+    s += `<rect x="${X0 + 6}" y="${f(py)}" width="${X1 - X0 - 12}" height="104" rx="7" fill="${C.steelD}" stroke="${C.steel}" stroke-width="3"/>`;
+    for (let i = 0; i < 3; i++) s += `<rect x="${X0 + 6}" y="${f(py + 12 + i * 13)}" width="${X1 - X0 - 12}" height="6" fill="${bad ? C.red : C.steel}"/>`;
+    s += `<rect x="${CX - 18}" y="${f(py + 104)}" width="36" height="${f(H - 60 - py - 104)}" fill="${C.steelD}" opacity=".8"/>`;
+    s += tag(X1 + 2, py + 25, 'SEGMENȚI', bad ? C.red : C.cy, 'start', 14);
+    // endoscope probe through the injector hole, camera tip + light cone on the wall
+    const tipY = 150 + 6 * Math.sin(tl * 1.6);
+    s += `<path d="M 300 0 L 300 40 Q 300 60 290 80 L 282 ${f(tipY - 12)}" fill="none" stroke="${C.yel}" stroke-width="7" stroke-linecap="round"/>`;
+    s += `<circle cx="282" cy="${f(tipY)}" r="10" fill="${C.yel}" stroke="#000" stroke-width="2"/>`;
+    s += `<path d="M 276 ${f(tipY)} L ${X0 + 4} ${f(tipY - 46)} L ${X0 + 4} ${f(tipY + 46)} Z" fill="${C.yel}" opacity="${f(.13 + .05 * Math.sin(tl * 5))}"/>`;
+    s += T(316, 64, 'CAMERĂ', { s: 13, c: C.yel }) + T(316, 80, 'ENDOSCOPICĂ', { s: 13, c: C.yel });
+    if (bad) { // oil up past the rings, gas down past the rings
+      for (let i = 0; i < 6; i++) { const q = ((tl * .6 + i / 6) % 1), side = i % 2 ? X1 - 10 : X0 + 10; s += drop(side, lerp(H - 56, py - 30, q), 5, C.oil, 1 - q * .5); }
+      for (let i = 0; i < 4; i++) { const q = ((tl * .9 + i / 4) % 1), side = i % 2 ? X0 + 14 : X1 - 14; s += `<circle cx="${f(side)}" cy="${f(lerp(py - 6, py + 70, q))}" r="${f(5 + 4 * q)}" fill="${C.smoke}" opacity="${f(.7 * (1 - q))}"/>`; }
+      s += tag(CX, 110, 'ULEIUL URCĂ ÎN CAMERĂ', C.oil, 'middle', 13, cl(pt / .3));
+    }
+    // right side: endoscope monitor, or compression per cylinder
+    const MX = 500, MY = 40, MW = 390, MH = 270;
+    if (mode !== 'comp') {
+      s += `<rect x="${MX}" y="${MY}" width="${MW}" height="${MH}" rx="16" fill="#02070D" stroke="${C.cy}" stroke-width="4"/>`;
+      s += T(MX + 16, MY + 28, '● REC · ENDOSCOP', { s: 14, c: C.red, op: f(.6 + .4 * (Math.floor(tl * 2) % 2)) });
+      const cx = MX + MW / 2, cy = MY + MH / 2 + 12, R = 108;
+      s += `<defs><clipPath id="csc"><circle cx="${cx}" cy="${cy}" r="${R}"/></clipPath></defs><g clip-path="url(#csc)"><rect x="${cx - R}" y="${cy - R}" width="${2 * R}" height="${2 * R}" fill="#3B3226"/>`;
+      for (let i = 0; i < 16; i++) { const x = cx - R + i * 14 + 3 * Math.sin(i * 2.1); s += `<line x1="${f(x)}" y1="${cy - R}" x2="${f(x + 6)}" y2="${cy + R}" stroke="#8C7A60" stroke-width="${f(1.5 + rnd(i) * 2)}" opacity=".55"/>`; }
+      s += `<ellipse cx="${cx}" cy="${cy + 64}" rx="${R}" ry="26" fill="#6E5E48" opacity=".8"/>`;
+      if (bad) for (let i = 0; i < 5; i++) { const x = cx - 50 + i * 24; s += `<line x1="${f(x)}" y1="${cy - 70}" x2="${f(x + 4)}" y2="${cy + 40}" stroke="${C.red}" stroke-width="3" opacity="${f(.5 + .4 * Math.sin(tl * 6 + i))}"/>`; }
+      s += `<circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="#000" stroke-width="30" opacity=".55"/></g><circle cx="${cx}" cy="${cy}" r="${R}" fill="none" stroke="${C.cyD}" stroke-width="3"/>`;
+      s += `<line x1="${cx - 14}" y1="${cy}" x2="${cx + 14}" y2="${cy}" stroke="${C.yel}" stroke-width="2"/><line x1="${cx}" y1="${cy - 14}" x2="${cx}" y2="${cy + 14}" stroke="${C.yel}" stroke-width="2"/>`;
+      if (bad) s += `<rect x="${cx - 66}" y="${cy - 82}" width="132" height="134" rx="8" fill="none" stroke="${C.red}" stroke-width="4" opacity="${f(.6 + .4 * Math.sin(tl * 8))}"/>`;
+    } else {
+      const low = P.low || 1, n = P.n || 4, base = MY + MH - 20, Hm = 190, bw = 62, gap = (MW - n * bw) / (n + 1);
+      s += T(MX + MW / 2, MY + 6, 'COMPRESIE PE CILINDRI', { s: 17, c: C.dim, a: 'middle' });
+      for (let i = 1; i <= n; i++) { const x = MX + gap + (i - 1) * (bw + gap), lo = i === low, g = eo(cl((pt - (i - 1) * .12) / .55)), h = Hm * (lo ? .3 : .88) * g, c = lo ? C.red : C.grn;
+        s += `<rect x="${f(x)}" y="${base - Hm}" width="${bw}" height="${Hm}" rx="8" fill="rgba(255,255,255,.06)"/><rect x="${f(x)}" y="${f(base - h)}" width="${bw}" height="${f(h)}" rx="8" fill="${c}"/>` + T(x + bw / 2, base + 26, 'C' + i, { s: 20, a: 'middle', c: lo ? C.red : C.w }); }
+      const xl = MX + gap + (low - 1) * (bw + gap) + bw / 2; s += ARW(xl, base - Hm * .3 - 70, xl, base - Hm * .3 - 12, C.red, 5);
+    }
+    const L = Object.assign({ scope: ['CONSTATARE CU CAMERA ENDOSCOPICĂ', C.yel], rings: ['PROBLEMĂ: SEGMENȚI ȘI CILINDRI', C.red], comp: [`LIPSĂ DE COMPRESIE · CILINDRUL ${P.low || 1}`, C.red] }, P.labels || {})[mode];
+    s += tag(MX + MW / 2, MY + MH + 44, L[0], L[1], 'middle', 16, cl(pt / .25));
+    return s;
+  }
+
+
+  // ---------- piston oil jets ("șprițuitoarele de ungere"): nozzles in the block spray oil under the piston; a problem on them -> weak / missing spray (VAG 2.0 TDI, 05.12.2026) ----------
+  // phases (or P.modes): 'ok' both jets spray under the piston · 'bad' the jets are marked, the spray stutters and drops (P.labels to change the texts)
+  function oilJets(tl, ph, pt, P) {
+    const mode = typeof ph === 'string' ? ph : (P.modes || ['ok', 'bad'])[ph] || 'ok';
+    const bad = mode === 'bad', H = P.h || 400, X0 = 300, X1 = 614, CX = (X0 + X1) / 2, WB = 236;
+    let s = '';
+    // block: cylinder walls, crankcase outline
+    s += `<line x1="${X0}" y1="70" x2="${X0}" y2="${WB}" stroke="${C.cy}" stroke-width="7"/><line x1="${X1}" y1="70" x2="${X1}" y2="${WB}" stroke="${C.cy}" stroke-width="7"/>`;
+    s += `<path d="M ${X0} ${WB} L 200 290 L 200 ${H - 44} M ${X1} ${WB} L 714 290 L 714 ${H - 44}" fill="none" stroke="${C.cyD}" stroke-width="5"/>`;
+    // crank + connecting rod + piston
+    const a = tl * 3.2, r = 30, cr = [CX, 318], pin = [cr[0] + r * Math.sin(a), cr[1] - r * Math.cos(a)];
+    const py = 76 + r * (1 - Math.cos(a)), pp = [CX, py + 58];
+    s += `<circle cx="${cr[0]}" cy="${cr[1]}" r="40" fill="${C.body}" stroke="${C.steelD}" stroke-width="4"/>`;
+    s += `<line x1="${f(pin[0])}" y1="${f(pin[1])}" x2="${f(pp[0])}" y2="${f(pp[1])}" stroke="${C.steelD}" stroke-width="20" stroke-linecap="round"/><circle cx="${f(pin[0])}" cy="${f(pin[1])}" r="9" fill="${C.steel}"/>`;
+    s += `<rect x="${X0 + 6}" y="${f(py)}" width="${X1 - X0 - 12}" height="88" rx="8" fill="${C.steel}" stroke="${C.steelD}" stroke-width="3"/>`;
+    for (let i = 0; i < 3; i++) s += `<rect x="${X0 + 6}" y="${f(py + 12 + i * 12)}" width="${X1 - X0 - 12}" height="5" fill="${C.steelD}"/>`;
+    s += `<circle cx="${f(pp[0])}" cy="${f(pp[1])}" r="9" fill="${C.steelD}"/>`;
+    // oil gallery along the bottom, feeding both nozzles
+    s += `<rect x="120" y="${H - 34}" width="674" height="14" rx="6" fill="${C.body2}" stroke="${C.cyD}" stroke-width="2"/>`;
+    for (let i = 0; i < 8; i++) { const q = ((tl * .5 + i / 8) % 1); s += `<circle cx="${f(lerp(126, 788, q))}" cy="${H - 27}" r="4" fill="${C.oil}"/>`; }
+    // the two jets under the bore, spraying up under the piston crown
+    const strength = bad ? (.2 + .3 * Math.max(0, Math.sin(tl * 7))) * (1 - .5 * eo(pt / 1.2)) : 1;
+    [[X0 + 24, 1], [X1 - 24, -1]].forEach(([x, dir]) => {
+      const y = 288, c = bad ? C.red : C.cy, pulse = bad ? 1 + .06 * Math.sin(tl * 9) : 1;
+      s += `<line x1="${x}" y1="${H - 34}" x2="${x}" y2="${y + 6}" stroke="${C.steelD}" stroke-width="10"/>`;
+      s += `<g transform="translate(${x} ${y}) rotate(${-20 * dir}) scale(${f(pulse)})"><path d="M -11 6 L 11 6 L 7 -24 L -7 -24 Z" fill="${C.body2}" stroke="${c}" stroke-width="3"/></g>`;
+      const sx = x + 9 * dir, sy = y - 22, tx = CX - dir * 56, ty = py + 88, n = Math.round(11 * strength);
+      for (let i = 0; i < n; i++) { const q = ((tl * 1.7 + i / 11) % 1); const x2 = lerp(sx, tx, q) + (rnd(i) - .5) * 14 * q, y2 = lerp(sy, ty, q);
+        s += `<circle cx="${f(x2)}" cy="${f(y2)}" r="${f(3.5 + 2 * q)}" fill="${C.oil}" opacity="${f(.95 - .35 * q)}"/>`; }
+      if (bad) s += `<circle cx="${x}" cy="${y - 8}" r="28" fill="none" stroke="${C.red}" stroke-width="3" opacity="${f(.5 + .5 * Math.sin(tl * 8))}"/>`;
+      s += T(x - 46 * dir, y + 30, 'ȘPRIȚUITOR', { s: 14, c: bad ? C.red : C.dim, a: dir > 0 ? 'end' : 'start' });
+    });
+    s += T(X0 - 14, 112, 'PISTON', { s: 14, c: C.dim, a: 'end' }) + T(126, H - 42, 'ULEI SUB PRESIUNE', { s: 13, c: C.oil });
+    const L = Object.assign({ ok: ['ULEI PULVERIZAT SUB PISTON', C.cy], bad: ['PROBLEMĂ PE ȘPRIȚUITOARELE DE UNGERE', C.red] }, P.labels || {})[mode];
+    s += tag(CX, 34, L[0], L[1], 'middle', 16, cl(pt / .25));
+    return s;
+  }
+
+
+  // ---------- engine symptom map: the engine in the middle, the symptoms light up around it as they are named; then "diagnoză" in the middle (Turbo Doctor, 05.12.2026) ----------
+  // P.items = [[t, 'LABEL', emoji, 'SUB'?], ...] (absolute seconds, up to 6, placed clockwise from top-left) · P.dx = [t, 'DIAGNOZĂ'] the centre badge turns green · P.sub2 = [t, index, 'TEXT'] extra line under one item
+  function symptomMap(tl, ph, pt, P, t) {
+    let s = ''; const H = P.h || 420, CX = 457, CY = H / 2 + 6, items = P.items || [];
+    const POS = [[160, 78], [754, 78], [160, CY + 4], [754, CY + 4], [160, H - 60], [754, H - 60]];
+    const dxOn = P.dx && t >= P.dx[0], kd = dxOn ? eo((t - P.dx[0]) / .4) : 0;
+    // links from the engine to each lit symptom
+    items.forEach(([ti], i) => { if (t < ti) return; const [x, y] = POS[i], k = eo((t - ti) / .35);
+      const ex = lerp(CX, x, k), ey = lerp(CY, y, k); s += `<line x1="${CX}" y1="${CY}" x2="${f(ex)}" y2="${f(ey)}" stroke="${dxOn ? C.grn : C.red}" stroke-width="4" stroke-dasharray="10 8" stroke-dashoffset="${f(-tl * 40)}" opacity=".8"/>`; });
+    // engine block icon (generic)
+    const pulse = 1 + (items.some(([ti]) => t >= ti && t - ti < .4) ? .05 * Math.sin(tl * 30) : 0), ec = dxOn ? C.grn : items.some(([ti]) => t >= ti) ? C.red : C.cy;
+    s += `<g transform="translate(${CX} ${CY}) scale(${f(pulse)})"><rect x="-108" y="-50" width="216" height="128" rx="16" fill="${C.body}" stroke="${ec}" stroke-width="6"/><rect x="-96" y="-98" width="192" height="54" rx="10" fill="${C.body2}" stroke="${ec}" stroke-width="5"/>`;
+    for (let i = 0; i < 4; i++) s += `<circle cx="${-66 + i * 44}" cy="-71" r="14" fill="none" stroke="${ec}" stroke-width="4"/>`;
+    s += `<path d="M -80 78 L 80 78 L 62 112 L -62 112 Z" fill="${C.body2}" stroke="${ec}" stroke-width="5"/>`;
+    if (dxOn) s += `<g transform="scale(${f(eb2(kd))})"><circle cx="0" cy="14" r="40" fill="#16A34A"/>` + emoji(0, 14, 50, 'stethoscope') + '</g>';
+    s += '</g>';
+    if (dxOn) s += tag(CX, CY + 138, P.dx[1] || 'DIAGNOZĂ', C.grn, 'middle', 19, kd);
+    // symptom nodes
+    items.forEach(([ti, lab, em, sub], i) => { if (t < ti) return; const [x, y] = POS[i], k = eo((t - ti) / .3), c = dxOn ? C.grn : C.red;
+      s += `<g transform="translate(${x} ${y}) scale(${f(eb2(k))})"><rect x="-150" y="-38" width="300" height="76" rx="16" fill="rgba(7,20,37,.95)" stroke="${c}" stroke-width="4"/>` + emoji(-114, 0, 46, em) + T(-82, sub ? -2 : 8, lab, { s: lab.length > 14 ? 17 : 20, c: C.w }) + (sub ? T(-82, 24, sub, { s: 14, c: C.yel }) : '') + '</g>'; });
+    if (P.sub2 && t >= P.sub2[0]) { const [, i, txt] = P.sub2, [x, y] = POS[i]; s += tag(x, y - 56, txt, C.yel, 'middle', 15, eo((t - P.sub2[0]) / .3)); }
+    return s;
+  }
+  function eb2(p) { p = cl(p); const c1 = 1.9, c3 = c1 + 1; return 1 + c3 * Math.pow(p - 1, 3) + c1 * Math.pow(p - 1, 2); }
+
+
+  // ---------- turbo lubrication: oil feed from the engine to the bearings; oil leaks on the turbo; obstructed feed (sludge plug) -> bearings starve (Opel Astra H 1.7, 05.12.2026) ----------
+  // phases (or P.modes): 'ok' clean oil to the bearings and back to the sump · 'leak' oil leaking on the turbo · 'clog' the feed line closes with deposits, the drops stop, the bearings overheat (red)
+  function turboLube(tl, ph, pt, P) {
+    const mode = typeof ph === 'string' ? ph : (P.modes || ['ok', 'leak', 'clog'])[ph] || 'ok';
+    const leak = mode === 'leak' || (mode === 'clog' && P.keepLeak !== false), clog = mode === 'clog';
+    const k = clog ? eo(pt / 1.4) : 0;  // how closed the feed line is
+    let s = '';
+    // feed line: engine oil gallery (left, top) -> down into the bearing housing inlet
+    const LY = 46, IX = 457;
+    s += `<rect x="20" y="${LY - 30}" width="150" height="60" rx="12" fill="${C.body2}" stroke="${C.cyD}" stroke-width="3"/>` + T(95, LY + 6, 'MOTOR', { s: 15, c: C.dim, a: 'middle' });
+    s += `<path d="M 170 ${LY} L ${IX - 18} ${LY} Q ${IX} ${LY} ${IX} ${LY + 18} L ${IX} 104" fill="none" stroke="${C.steelD}" stroke-width="22" stroke-linejoin="round"/>`;
+    s += `<path d="M 170 ${LY} L ${IX - 18} ${LY} Q ${IX} ${LY} ${IX} ${LY + 18} L ${IX} 104" fill="none" stroke="${C.bg}" stroke-width="12" stroke-linejoin="round"/>`;
+    // deposit plug growing inside the line (from the bend towards the engine)
+    if (k > 0) { const L = 60 + 170 * k; s += `<path d="M ${IX} 100 L ${IX} ${LY + 18} Q ${IX} ${LY} ${IX - 18} ${LY} L ${f(IX - 18 - L)} ${LY}" fill="none" stroke="#2A1A08" stroke-width="12" stroke-linejoin="round"/>`;
+      for (let i = 0; i < 9; i++) { const x = IX - 30 - rnd(i) * L; s += `<circle cx="${f(x)}" cy="${f(LY + (rnd(i + 3) - .5) * 7)}" r="${f(2 + 2 * rnd(i + 7))}" fill="#4A3110"/>`; } }
+    // oil drops moving along the feed line (fewer, darker, then none when blocked)
+    const nDrops = Math.round(lerp(7, 0, k)); const path = q => { // q 0..1 along the line
+      const L1 = IX - 18 - 170, L2 = 104 - (LY + 18), T1 = L1 / (L1 + L2); if (q < T1) return [170 + q / T1 * L1, LY]; return [IX, LY + 18 + (q - T1) / (1 - T1) * L2]; };
+    for (let i = 0; i < nDrops; i++) { const q = ((tl * .55 + i / 7) % 1); const [x, y] = path(q); s += `<circle cx="${f(x)}" cy="${f(y)}" r="5" fill="${clog ? '#9A6A14' : C.oil}"/>`; }
+    s += T(250, LY - 22, clog ? 'ALIMENTARE CU ULEI' : 'ULEI DE LA MOTOR', { s: 15, c: clog ? C.red : C.oil });
+    // turbo core (side section), bearings red when starved
+    s += turboCore(0, 0, 0, { spin: tl * (clog ? lerp(2.4, 1.3, k) : 2.4), oilFeed: !clog || k < .6, bearBad: clog && k > .5 });
+    // oil inside the bearing housing -> return to the sump
+    const nIn = Math.round(lerp(6, 0, k));
+    for (let i = 0; i < nIn; i++) { const q = ((tl * .8 + i / 6) % 1); s += drop(IX, 150 + q * 150, 6, C.oil, .9); }
+    s += T(492, 330, 'RETUR ÎN BAIE', { s: 14, c: C.dim });
+    if (clog && k > .5) { const g = .5 + .5 * Math.sin(tl * 8); s += glowC(399, 215, 34 + 6 * g, C.red, .22) + glowC(517, 215, 34 + 6 * g, C.red, .22); s += tag(740, 94, 'LAGĂRE FĂRĂ ULEI', C.red, 'middle', 16, cl((k - .5) / .3)); }
+    // external leak: drops running down the housing
+    if (leak) { for (let i = 0; i < 5; i++) { const q = ((tl * .7 + i / 5) % 1); const x = i % 2 ? 566 : 348; s += drop(x + (i % 2 ? 6 : -6) * q, lerp(240, 400, q), 6, C.oil, 1 - q * .7); }
+      s += `<ellipse cx="457" cy="${(P.h || 420) - 14}" rx="${f(150 + 8 * Math.sin(tl * 3))}" ry="9" fill="${C.oil}" opacity=".35"/>`; }
+    const Lb = Object.assign({ ok: ['ULEI CURAT SPRE LAGĂRE', C.grn], leak: ['PIERDERI DE ULEI', C.red], clog: ['UNGERE OBTURATĂ', C.red] }, P.labels || {})[mode];
+    s += tag(740, 46, Lb[0], Lb[1], 'middle', 18, cl(pt / .25));
+    return s;
+  }
+
+
+  // ---------- valve train with roller finger followers: camshaft lobe -> roller rocker (culbutor) -> valve, pivoting on the hydraulic lash adjuster (tachet hidraulic) (Opel / Ford 1.5 diesel, 05.12.2026) ----------
+  // phases (or P.modes): 'ok' how it works · 'cam' / 'tap' / 'rock' = the parts named one after another (they stay yellow) · 'worn' = all three damaged (worn lobe, flat roller, sparks, small valve lift) · 'new' = all replaced (green)
+  // legend on the right (1 AX CAME · 2 TACHEȚI · 3 CULBUTORI, in the order Sabin says them); P.labels overrides the status tag, P.names the legend rows
+  function valvetrain(tl, ph, pt, P) {
+    const mode = typeof ph === 'string' ? ph : (P.modes || ['ok', 'cam', 'tap', 'rock', 'worn', 'new'])[ph] || 'ok';
+    const worn = mode === 'worn', nw = mode === 'new', H = P.h || 380;
+    const order = ['cam', 'tap', 'rock'], lit = order.indexOf(mode);
+    const st = k => worn ? 'bad' : nw ? 'new' : (lit >= 0 && order.indexOf(k) <= lit) ? 'h' : 'n';
+    const pulse = .5 + .5 * Math.sin(tl * 9);
+    const col = k => ({ n: C.cy, h: C.yel, bad: C.red, new: C.grn })[st(k)];
+    const wear = worn ? eo(pt / 1.2) : 0;
+    let s = '';
+    // geometry (pivot on the lash adjuster, roller under the cam, valve tip on the right)
+    const PV = [110, 212], R0 = [310, 186], V0 = [430, 208], CAM = [310, 120], BASE = 46, RR = 22, LOBE = 24 * (1 - .7 * wear);
+    const ang = tl * (worn ? 2.0 : 2.4) + 1.2;  // lobe direction (screen angle)
+    const lobe = d => { const c = Math.cos(d); return c > 0 ? Math.pow(c, 3) * LOBE : 0; };
+    const lift = lobe(Math.PI / 2 - ang);           // lift at the contact point (straight below the cam centre)
+    const th = Math.asin(cl(lift / (R0[0] - PV[0]), -.5, .5));
+    const rot = (p) => { const dx = p[0] - PV[0], dy = p[1] - PV[1]; return [PV[0] + dx * Math.cos(th) - dy * Math.sin(th), PV[1] + dx * Math.sin(th) + dy * Math.cos(th)]; };
+    const R = rot(R0), V = rot(V0), vl = V[1] - V0[1];
+    // cylinder head body + combustion chamber
+    s += `<rect x="40" y="236" width="470" height="112" rx="14" fill="${C.body}" opacity=".55" stroke="${C.cyD}" stroke-width="2" stroke-dasharray="10 7"/>`;
+    s += `<line x1="40" y1="${H - 26}" x2="510" y2="${H - 26}" stroke="${C.cyD}" stroke-width="3"/>` + T(275, H - 6, 'CAMERĂ DE ARDERE', { s: 13, c: C.dim, a: 'middle' });
+    // oil gallery feeding the lash adjuster
+    s += `<rect x="20" y="292" width="76" height="14" rx="5" fill="${C.body2}" stroke="${C.cyD}" stroke-width="2"/>`;
+    for (let i = 0; i < 4; i++) { const k = ((tl * .55 + i / 4) % 1); s += `<circle cx="${f(lerp(26, 92, k))}" cy="299" r="4.5" fill="${C.oil}" opacity="${f(.9 - .4 * k)}"/>`; }
+    s += T(24, 284, 'ULEI', { s: 13, c: C.oil });
+    // hydraulic lash adjuster (tachet)
+    { const c = col('tap'); const pz = st('tap') === 'h' ? 1 + .03 * pulse : 1;
+      s += `<g transform="translate(${PV[0]} 268) scale(${f(pz)}) translate(${-PV[0]} -268)"><rect x="${PV[0] - 19}" y="${PV[1] + 6}" width="38" height="104" rx="7" fill="${C.body2}" stroke="${c}" stroke-width="4"/>`;
+      s += `<rect x="${PV[0] - 11}" y="${PV[1] + 14}" width="22" height="46" rx="5" fill="${C.steelD}" stroke="${c}" stroke-width="2"/><line x1="${PV[0] - 11}" y1="${PV[1] + 66}" x2="${PV[0] + 11}" y2="${PV[1] + 66}" stroke="${C.oil}" stroke-width="3"/></g>`;
+      s += `<circle cx="${PV[0]}" cy="${PV[1]}" r="12" fill="${C.steel}" stroke="${c}" stroke-width="3"/>`;
+      if (worn) s += DBL(PV[0] - 34, PV[1] - 4, PV[0] - 34, PV[1] + 30, C.red, 3); }
+    // valve: stem, spring between the retainer (moves) and the seat (fixed), head
+    { const sx = V0[0], top = V[1] + 4, head = V0[1] + 128 + vl, seatY = 300, ret = V[1] + 22;
+      s += `<line x1="${sx - 34}" y1="${V0[1] + 128}" x2="${sx - 52}" y2="${V0[1] + 142}" stroke="${C.cy}" stroke-width="4"/><line x1="${sx + 34}" y1="${V0[1] + 128}" x2="${sx + 52}" y2="${V0[1] + 142}" stroke="${C.cy}" stroke-width="4"/>`;
+      let sp = `M ${sx - 22} ${f(ret)}`; const n = 7; for (let i = 1; i <= n; i++) sp += ` L ${i % 2 ? sx + 22 : sx - 22} ${f(lerp(ret, seatY, i / n))}`;
+      s += `<path d="${sp}" fill="none" stroke="${C.steel}" stroke-width="4" stroke-linejoin="round"/>`;
+      s += `<rect x="${sx - 5}" y="${f(top)}" width="10" height="${f(head - top - 8)}" fill="${C.steel}"/>`;
+      s += `<rect x="${sx - 26}" y="${f(ret - 6)}" width="52" height="10" rx="4" fill="${C.steelD}" stroke="${C.steel}" stroke-width="2"/><rect x="${sx - 28}" y="${seatY}" width="56" height="8" rx="3" fill="${C.steelD}"/>`;
+      s += `<path d="M ${sx - 6} ${f(head - 12)} L ${sx - 34} ${f(head)} L ${sx + 34} ${f(head)} L ${sx + 6} ${f(head - 12)} Z" fill="${C.steel}" stroke="${C.steelD}" stroke-width="2"/>`;
+      s += T(sx + 40, 262, 'SUPAPĂ', { s: 14, c: C.dim });
+      if (vl > 6 && !worn) for (let i = 0; i < 3; i++) { const k = ((tl * 1.4 + i / 3) % 1); s += `<circle cx="${f(sx - 46 + i * 46)}" cy="${f(lerp(head - 6, H - 30, k))}" r="4" fill="${C.cy}" opacity="${f(.8 * (1 - k) * cl(vl / 20))}"/>`; } }
+    // roller finger follower (culbutor)
+    { const c = col('rock'), w = st('rock') === 'h' ? 30 + 2 * pulse : 30;
+      s += `<line x1="${PV[0]}" y1="${PV[1]}" x2="${f(V[0] + 6)}" y2="${f(V[1])}" stroke="${c}" stroke-width="${f(w + 6)}" stroke-linecap="round"/><line x1="${PV[0]}" y1="${PV[1]}" x2="${f(V[0] + 6)}" y2="${f(V[1])}" stroke="${C.body2}" stroke-width="${f(w - 2)}" stroke-linecap="round"/>`;
+      s += `<circle cx="${PV[0]}" cy="${PV[1]}" r="10" fill="${C.steel}"/>`;
+      // roller (flat spot when worn)
+      if (worn) { const fa = tl * 3.1; let rp = ''; for (let i = 0; i <= 40; i++) { const a = i / 40 * 2 * Math.PI; let r = RR; const dd = Math.cos(a - fa); if (dd > .82) r = RR * .82 / dd; rp += (i ? 'L' : 'M') + f(R[0] + Math.cos(a) * r) + ' ' + f(R[1] + Math.sin(a) * r); }
+        s += `<path d="${rp} Z" fill="${C.steelD}" stroke="${C.red}" stroke-width="4"/>`; }
+      else s += `<circle cx="${f(R[0])}" cy="${f(R[1])}" r="${RR}" fill="${C.steelD}" stroke="${c}" stroke-width="4"/>`;
+      s += `<circle cx="${f(R[0])}" cy="${f(R[1])}" r="6" fill="${C.steel}"/>`; }
+    // camshaft lobe
+    { const c = col('cam'); let d = '';
+      for (let i = 0; i <= 90; i++) { const a = i / 90 * 2 * Math.PI; const rel = a - ang; let r = BASE + lobe(rel); if (wear > 0 && lobe(rel) > .5) r += wear * 1.4 * Math.sin(a * 47) - wear * 1.2; d += (i ? 'L' : 'M') + f(CAM[0] + Math.cos(a) * r) + ' ' + f(CAM[1] + Math.sin(a) * r); }
+      const pz = st('cam') === 'h' ? 1 + .035 * pulse : 1;
+      s += `<g transform="translate(${CAM[0]} ${CAM[1]}) scale(${f(pz)}) translate(${-CAM[0]} ${-CAM[1]})"><path d="${d} Z" fill="${C.body2}" stroke="${c}" stroke-width="5"/><circle cx="${CAM[0]}" cy="${CAM[1]}" r="17" fill="${C.steelD}" stroke="${c}" stroke-width="3"/></g>`;
+      if (worn) s += spark(R[0], R[1] - RR, tl * 8, C.yel, 7, 24); }
+    // number badges on the parts (match the legend)
+    const badge = (x, y, k, nr) => { const c = col(k); return `<circle cx="${f(x)}" cy="${f(y)}" r="17" fill="${C.bg}" stroke="${c}" stroke-width="3"/>` + T(x, y + 7, nr, { s: 19, c, a: 'middle', ls: 0 }); };
+    const mid = rot([222, 210]);
+    s += badge(CAM[0] - 78, CAM[1] - 50, 'cam', '1') + badge(PV[0] + 50, PV[1] + 84, 'tap', '2') + badge(mid[0], mid[1] + 44, 'rock', '3');
+    // legend (right)
+    const names = P.names || ['AX CU CAME', 'TACHEȚI', 'CULBUTORI'];
+    order.forEach((k, i) => { const y = 72 + i * 74, c = col(k), stt = st(k);
+      s += `<rect x="560" y="${y - 30}" width="334" height="60" rx="14" fill="rgba(7,20,37,.9)" stroke="${c}" stroke-width="${stt === 'n' ? 2 : 3.5}"/>`;
+      s += `<circle cx="592" cy="${y}" r="17" fill="${stt === 'n' ? C.bg : c}" stroke="${c}" stroke-width="3"/>` + T(592, y + 7, String(i + 1), { s: 19, c: stt === 'n' ? c : C.bg, a: 'middle', ls: 0 });
+      s += T(622, y + 8, names[i], { s: 21, c: stt === 'n' ? C.w : c });
+      if (stt === 'bad') s += xmark(864, y, 12, C.red, 6);
+      if (stt === 'new') s += check(864, y, 13, C.grn, 6);
+      if (stt === 'h') s += `<circle cx="864" cy="${y}" r="${f(8 + 3 * pulse)}" fill="${C.yel}"/>`; });
+    const L = Object.assign({ ok: ['CAMA APASĂ CULBUTORUL', C.cy], cam: ['CONSTATARE', C.yel], tap: ['CONSTATARE', C.yel], rock: ['CONSTATARE', C.yel],
+      worn: ['DETERIORAȚI COMPLET', C.red], new: ['TOTUL ÎNLOCUIT', C.grn] }, P.labels || {})[mode];
+    s += tag(727, 300, L[0], L[1], 'middle', 19, cl(pt / .25));
+    if (mode === 'ok') s += T(727, 344, 'SUPAPA SE DESCHIDE', { s: 15, c: C.dim, a: 'middle' });
+    if (worn) s += T(727, 344, 'CURSA SUPAPEI SCADE', { s: 15, c: C.red, a: 'middle', op: f(cl((pt - .6) / .4)) });
+    if (nw && P.newSub !== '') s += T(727, 344, P.newSub || 'PIESE NOI', { s: 15, c: C.grn, a: 'middle' });  // P.newSub: '' = fără rândul de sub tag (când tagul spune deja „PIESE NOI”)
+    return s;
+  }
+
+  return { valvetrain, turboLube, symptomMap, oilJets, cylScope, chainKit, shelfFill, dpfRecon, coreMaterial, dpfCoating, vagEgrDpf, waterCooler, photoId, popsBangs, madeInRo, commonRail, injectorParts, combustionTest, timingKit, intakeFlow, vacuumCapsule, causeEffect, _gauge, dpfBackpressure, euro7Kit, euro7Line, valueVsLabor, injectorSet, turboBlowby, turboPlay, turboOil, injectorSpray, chainSkip, wastegate, pistonSeize, systemMap, oilPaths, railPressure, engineSwap, camTiming, coolingHybrid, oilFilter, camWear, route, sensorFeedback, fuelFilterFlow, pressureLag, tankCondens, liveData, injectorReturn, supplyChain, controlLoop, scopeTrace, wearCurve, dpfFlow, regenModes, postInject, egrLoop, filingsSpread, pumpLube, decanterFilter };
 })();
