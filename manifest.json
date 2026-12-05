@@ -4390,6 +4390,11 @@
   "downloader": "curl"
  },
  {
+  "id": "vntS3",
+  "source_url": "https://elevenlabsusercontent.com/database/workspace/b31dce87b5ba4a21a4f89afb57404666/content_generation/content_asset/uM94pwmUP8FUw2wd1iGk/asset_preview.mp3",
+  "downloader": "curl"
+ },
+ {
   "id": "si2L03b",
   "source_url": "https://elevenlabsusercontent.com/database/workspace/b31dce87b5ba4a21a4f89afb57404666/content_generation/2ZABf2OF6PqTIgzc8gSf/Rr5csIZfyzHCHwFctisH/content.mp3",
   "downloader": "curl"
