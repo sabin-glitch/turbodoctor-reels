@@ -2350,6 +2350,11 @@
   "downloader": "curl"
  },
  {
+  "id": "vntS1",
+  "source_url": "https://elevenlabsusercontent.com/database/workspace/b31dce87b5ba4a21a4f89afb57404666/content_generation/content_asset/2GBEe8q2h9yC2vahRI5F/asset_preview.mp3",
+  "downloader": "curl"
+ },
+ {
   "id": "sp51L05b",
   "source_url": "https://elevenlabsusercontent.com/database/workspace/b31dce87b5ba4a21a4f89afb57404666/content_generation/ggDFx6Km5s4ZeT3XBNXG/O5vVJNvxIPVPyStQEfxC/content.mp3",
   "downloader": "curl"
