@@ -25,9 +25,11 @@ def main(film, rows):
     import warnings; warnings.simplefilter('ignore')
     voice = PiperVoice.load(M + '/ro_RO-mihai-medium.onnx', config_path=M + '/ro_RO-mihai-medium.onnx.json')
     d = os.path.join(sc.HERE, 'vo', 'f%02d' % film); os.makedirs(d, exist_ok=True)
+    from piper import SynthesisConfig
+    CFG = SynthesisConfig(length_scale=float(os.environ.get('LS', '1.0')))      # LS > 1 = vorbire mai rara
     dj = os.path.join(d, 'durs.json'); durs = json.load(open(dj)) if os.path.exists(dj) else [0.0] * len(R)
     for i in (rows or range(len(R))):
-        parts = [np.asarray(ch.audio_float_array, dtype=np.float32) for ch in voice.synthesize(clean(R[i]['say']))]
+        parts = [np.asarray(ch.audio_float_array, dtype=np.float32) for ch in voice.synthesize(clean(R[i]['say']), syn_config=CFG)]
         sr = voice.config.sample_rate; gap = np.zeros(int(0.16 * sr), np.float32); x = []
         for k, p in enumerate(parts):
             if k: x.append(gap)
