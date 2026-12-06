@@ -60,7 +60,7 @@ def traseu(c, r, t, a=1.0, hl=(), nums=(), ok=(), dim=(), air=1.0, boost=1.0, ga
     for n_ in range(1, 10):
         p = P(NUM[n_]); q = (p[0] - 62 * s, p[1] - 50 * s) if n_ not in (3, 8, 9, 6) else (p[0] - 50 * s, p[1])
         if n_ in hl: ring(c, p, 74 * s, t, a, RED if n_ in bad else YEL)
-        if n_ in nums or n_ in ok or n_ in bad: badge(c, q, '✓' if n_ in ok else str(n_), GREEN if n_ in ok else RED if n_ in bad else YEL, a, 20 * s)
+        if n_ in nums or n_ in ok or n_ in bad: badge(c, q, 'ok' if n_ in ok else str(n_), GREEN if n_ in ok else RED if n_ in bad else YEL, a, 20 * s)
     return {k: P(k) for k in N}
 
 

@@ -165,7 +165,7 @@ def s25(c, t, u, d):
 def s26(c, t, u, d):
     k = fa(u, 0.1, 0.6)
     with clip(c, ST_S): P = gal(c, GR, t, dep=0.9 * (1 - k), flap=0.5 + 0.5 * math.sin(t * 1.5) * k)
-    for i, p in enumerate(P['r']): badge(c, (p[0], GR[1] + GR[3] + 40), '✓', GREEN, fa(u, 0.6 + 0.07 * i, 0.66 + 0.07 * i), 22)
+    for i, p in enumerate(P['r']): badge(c, (p[0], GR[1] + GR[3] + 40), 'ok', GREEN, fa(u, 0.6 + 0.07 * i, 0.66 + 0.07 * i), 22)
     side(c, t, u, [('CURĂȚATĂ PÂNĂ LA METAL', '', GREEN), ('CLAPETELE, VERIFICATE UNA CÂTE UNA', '', GREEN), ('ȘI CANALELE DIN CHIULASĂ', '', GREEN)], r=RB, size=28, icon='ok')
 @F.shot(27, flags=(SCH,))
 def s27(c, t, u, d):
