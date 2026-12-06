@@ -12,7 +12,7 @@ M = os.environ.get('TTS_MODEL', '/home/claude/fl/tts/vits-piper-ro_RO-mihai-medi
 FON = [('common rail', 'comăn reil'), ('2.0 HDi', 'doi zero haș de i'), ('Delphi', 'Delfi'), ('1.800', 'o mie opt sute'), ('2.000', 'două mii'), ('ralanti', 'ralantí'),
        ('wastegate', 'ueistgheit'), ('intercooler', 'intercúler'), ('service', 'servis'), ('diesel', 'dizel'), ('Diesel', 'Dizel'), ('EGR', 'e ge re'), ('DPF', 'de pe fe'),
        ('AdBlue', 'ed blu'), ('P0299', 'pe zero doi nouă nouă'), ('P0087', 'pe zero zero opt șapte'), ('100.000', 'o sută de mii'), ('200.000', 'două sute de mii'),
-       ('150.000', 'o sută cincizeci de mii'), ('10–15.000', 'zece, cincisprezece mii'), ('piezo', 'piezo'), ('P0234', 'pe zero doi trei patru'), ('P0401', 'pe zero patru zero unu'), ('3.000', 'trei mii'), ('Euro 6', 'Euro șase'), ('CP4', 'ce pe patru'), ('2.0 TDI', 'doi zero te de i'), ('1,6', 'unu virgulă șase'), ('P2002', 'pe doi zero zero doi'), ('600 de grade', 'șase sute de grade'), ('zece–cincisprezece', 'zece, cincisprezece'), ('biodiesel', 'biodizel'), ('km', 'kilometri')]
+       ('150.000', 'o sută cincizeci de mii'), ('10–15.000', 'zece, cincisprezece mii'), ('piezo', 'piezo'), ('P0234', 'pe zero doi trei patru'), ('30.000', 'treizeci de mii'), ('P0401', 'pe zero patru zero unu'), ('3.000', 'trei mii'), ('Euro 6', 'Euro șase'), ('CP4', 'ce pe patru'), ('2.0 TDI', 'doi zero te de i'), ('1,6', 'unu virgulă șase'), ('P2002', 'pe doi zero zero doi'), ('600 de grade', 'șase sute de grade'), ('zece–cincisprezece', 'zece, cincisprezece'), ('biodiesel', 'biodizel'), ('km', 'kilometri')]
 
 
 def clean(t):

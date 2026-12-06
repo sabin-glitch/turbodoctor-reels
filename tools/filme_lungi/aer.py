@@ -134,3 +134,52 @@ def cyl(c, r, t, egr=0.0, hot=1.0, a=1.0, liquid=0.0):
     dots(c, reg, t * 2, n=int(34 * hot * hot * (1 - 0.3 * egr)), color=RED, r=7, seed=3, drift=(0, -8), tw=False, a=a)
     if liquid > 0: rrect(c, cx - cw / 2 + 3, py - h * 0.12 * liquid, cw - 6, h * 0.12 * liquid, 2, COOL, 0.85 * a)
     return (cx, y + h * 0.36)
+
+
+# ------------------------------------------------------------------ galeria de admisie, epuratorul, vârtejul (DESENE SCHEMATICE)
+OILV = (230, 170, 50); PASTE = (10, 9, 8); RX = (0.30, 0.48, 0.66, 0.84)
+def gal(c, r, t, dep=0.0, flap=1.0, a=1.0, egr=0.0, air=1.0, oil=0.0, deps=None, flaps=True, stuck=False, rodbad=0.0, hlf=None):
+    """galeria de admisie în secțiune: intrarea (stânga), gura EGR (sus), patru ramuri cu câte două canale, clapeta pe canalul din dreapta, tija comună și actuatorul.
+    dep = 0..1 depuneri (sau deps = câte una pe ramură); flap = 0 închisă … 1 deschisă. Întoarce punctele."""
+    x, y, w, h = r; X = lambda f: x + f * w; Y = lambda f: y + f * h; deps = deps or [dep] * 4; rw = 0.13 * w; body = (104, 114, 130)
+    rrect(c, X(0.0), Y(0.08), w * 0.98, h * 0.26, 30, body, a); rrect(c, X(0.0), Y(0.12), w * 0.96, h * 0.18, 20, (22, 27, 36), a); rrect(c, X(0.10), Y(-0.06), w * 0.10, h * 0.20, 8, body, a); rrect(c, X(0.115), Y(-0.06), w * 0.07, h * 0.24, 0, (22, 27, 36), a)
+    for i, fx in enumerate(RX):
+        cx = X(fx); rrect(c, cx - rw / 2 - 12, Y(0.28), rw + 24, h * 0.66, 12, body, a); rrect(c, cx - rw / 2, Y(0.26), rw, h * 0.68, 4, (22, 27, 36), a); c.drawLine(cx, Y(0.42), cx, Y(0.94), paint(body, a, 8))
+    md = sum(deps) / 4.0; stream(c, [(X(-0.04), Y(0.21)), (X(0.94), Y(0.21))], t, n=int(26 * air * (1 - 0.5 * md)) + 1, speed=220 * (1 - 0.4 * md), color=AIR, w=5, jit=h * 0.05 * (1 - 0.6 * md), a=a, seed=1, sm=False)
+    if egr > 0: stream(c, [(X(0.15), Y(-0.08)), (X(0.15), Y(0.16)), (X(0.30), Y(0.22)), (X(0.90), Y(0.22))], t, n=int(14 * egr) + 1, speed=170, color=GREYG, w=5, jit=6, a=a, seed=2, sm=True)
+    if oil > 0: stream(c, [(X(-0.04), Y(0.25)), (X(0.90), Y(0.27))], t, n=int(12 * oil) + 1, speed=120, color=OILV, w=4, jit=4, a=a, seed=3, sm=False)
+    for i, fx in enumerate(RX):
+        cx = X(fx); d = deps[i]; op = flap
+        for sg in (-1, 1):
+            k = air * (1 - 0.85 * d) * (1.0 if sg < 0 or not flaps else (0.05 + 0.95 * op)); xx = cx + sg * rw / 4
+            stream(c, [(xx, Y(0.24)), (xx, Y(0.96))], t, n=int(5 * k) + (1 if k > 0.1 else 0), speed=200 * (0.3 + 0.7 * k), color=AIR, w=4.5, jit=rw * 0.06, a=a, seed=10 + i * 2 + sg, sm=False)
+            if d > 0:
+                th = d * rw * 0.2; rrect(c, cx + sg * rw / 2 - (th if sg > 0 else 0), Y(0.30), th, h * 0.64, 3, (104, 72, 36), a); rrect(c, cx - (th * 0.8 if sg < 0 else 0) + (4 if sg > 0 else -4), Y(0.44), th * 0.8, h * 0.50, 3, (104, 72, 36), a)
+        if flaps:
+            px, py = cx + rw / 4, Y(0.58); c.save(); c.rotate(-80 * op, px, py); rrect(c, px - rw * 0.22, py - 5, rw * 0.44, 10, 4, RED if stuck else YEL, a); c.restore(); c.drawCircle(px, py, 7, paint(MET, a))
+    if md > 0: rrect(c, X(0.20), Y(0.30) - md * h * 0.07, w * 0.74, md * h * 0.07, 3, (104, 72, 36), a); rrect(c, X(0.20), Y(0.12), w * 0.74, md * h * 0.05, 3, (104, 72, 36), a); dots(c, (X(0.12), Y(0.10), w * 0.84, h * 0.22), 0.0, n=int(120 * md), color=(104, 72, 36), r=7, seed=4, tw=False, a=a)
+    if flaps:
+        ry = Y(0.58) + rodbad * 6 * math.sin(t * 9); c.drawLine(X(RX[0]) + rw / 4, ry, X(0.955), ry, paint(MET, 0.8 * a, 5)); rrect(c, X(0.94), Y(0.50), w * 0.07, h * 0.16, 8, (40, 46, 56), a); rrect(c, X(0.94), Y(0.50), w * 0.07, h * 0.16, 8, RED if stuck else LINE, a, 3)
+    rrect(c, X(0.58), Y(0.0), w * 0.05, h * 0.10, 6, (40, 46, 56), a); rrect(c, X(0.58), Y(0.0), w * 0.05, h * 0.10, 6, LINE, a, 3)
+    return dict(egr=(X(0.15), Y(0.10)), intr=(X(0.03), Y(0.21)), senz=(X(0.605), Y(0.06)), act=(X(0.975), Y(0.58)), flap=(X(RX[1]) + rw / 4, Y(0.58)), r=[(X(f), Y(0.7)) for f in RX], mix=(X(0.24), Y(0.22)))
+def epur(c, r, t, clog=0.0, a=1.0, mist=0.15):
+    """epuratorul (separatorul de ulei), ca ciclon: gazele de carter intră, uleiul cade înapoi în baie, gazele pleacă spre admisie."""
+    x, y, w, h = r; cx = x + w / 2; pa = skia.Path(); pa.moveTo(cx - w * 0.3, y + h * 0.15); pa.lineTo(cx + w * 0.3, y + h * 0.15); pa.lineTo(cx + w * 0.08, y + h * 0.85); pa.lineTo(cx - w * 0.08, y + h * 0.85); pa.close()
+    c.drawPath(pa, paint(DARK, a)); c.drawPath(pa, paint(RED if clog > 0.5 else LINE, a, 5))
+    stream(c, [(x - 20, y + h * 0.25), (cx - w * 0.28, y + h * 0.25)], t, n=8, speed=140, color=GREYG, w=5, jit=8, a=a, seed=1, sm=False)
+    for i in range(28):
+        ph = (t * 0.5 + i / 28.0) % 1.0; an = ph * 14 + i; rr = w * 0.26 * (1 - 0.7 * ph); c.drawCircle(cx + rr * math.cos(an), y + h * (0.2 + 0.6 * ph), 5, paint(OILV if i % 3 == 0 else GREYG, a * (1 - 0.5 * ph)))
+    stream(c, [(cx, y + h * 0.85), (cx, y + h * 1.05)], t, n=int(6 * (1 - clog)) + 1, speed=90, color=OILV, w=7, jit=3, a=a, seed=2, sm=False)
+    stream(c, [(cx, y + h * 0.3), (cx, y + h * 0.02), (x + w + 30, y + h * 0.02)], t, n=9, speed=150, color=AIR, w=5, jit=5, a=a, seed=3, sm=False)
+    stream(c, [(cx, y + h * 0.3), (cx, y + h * 0.04), (x + w + 30, y + h * 0.04)], t, n=int(22 * min(1.0, mist + clog)) + 1, speed=140, color=OILV, w=4, jit=8, a=a, seed=4, sm=False)
+    if clog > 0: dots(c, (cx - w * 0.2, y + h * 0.5, w * 0.4, h * 0.35), 0.0, n=int(90 * clog), color=PASTE, r=6, seed=5, tw=False, a=a)
+    return dict(intr=(x, y + h * 0.25), ulei=(cx, y + h * 0.95), ies=(x + w, y + h * 0.03))
+def swirl(c, cx, cy, R, t, k=1.0, a=1.0):
+    """cilindrul văzut de sus: cele două supape de admisie; k = 1 vârtej (un singur canal), 0 = ambele canale."""
+    c.drawCircle(cx, cy, R, paint(DARK, a)); c.drawCircle(cx, cy, R, paint(MET, a, 8))
+    for sg in (-1, 1): c.drawCircle(cx + sg * R * 0.4, cy - R * 0.45, R * 0.2, paint((40, 46, 56), a)); c.drawCircle(cx + sg * R * 0.4, cy - R * 0.45, R * 0.2, paint(AIR if (sg < 0 or k < 0.5) else RED, a, 5))
+    for i in range(40):
+        ph = (t * 0.6 + i / 40.0) % 1.0
+        if k >= 0.5: an = -2.2 + ph * 9; rr = R * (0.85 - 0.6 * ph); p = (cx + rr * math.cos(an), cy + rr * math.sin(an))
+        else: sg = 1 if i % 2 else -1; p = (cx + sg * R * 0.4 * (1 - 0.3 * ph) + 20 * math.sin(i), cy - R * 0.45 + ph * R * 1.2)
+        c.drawCircle(p[0], p[1], 6, paint(AIR, a * (1 - 0.6 * ph)))
