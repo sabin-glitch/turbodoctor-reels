@@ -1,6 +1,6 @@
 #!/bin/bash
 # render.sh <film> <nume fișier>  — două procese pe cadre, lipire, voce (normalizată la -15 LUFS)
-f=$1; name=$2; cd /home/claude/work/promo; O=/home/claude/work/out
+f=$1; name=$2; cd /home/claude/work/promo; O=/home/claude/work/out; export PRESET=${PRESET:-veryfast} CRF=${CRF:-18}
 nf=$(python3 pk.py $f info 2>/dev/null | grep -o 'cadre [0-9]*' | cut -d' ' -f2); h=$((nf/2))
 python3 pk.py $f seg 0 $h $O/${f}_a.mp4 > $O/${f}_a.log 2>&1 &
 python3 pk.py $f seg $h $nf $O/${f}_b.mp4 > $O/${f}_b.log 2>&1 &

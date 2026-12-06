@@ -389,19 +389,24 @@ def header(cv, F, cap, prog, scurt):
 
 
 def headline(cv, ecr, t, d, vd=0.0):
-    """Titlul de pe ecran (sub scenă): rândul 1 mare, rândul 2 mic; cifrele „bubuie” în galben."""
-    if not ecr: return
+    """Titlul de pe ecran (sub scenă): rândul 1 mare, rândul 2 mic; cifrele și cârligul „bubuie” (intrare mare, blitz, undă)."""
+    if not ecr or t < 0: return
     ls = ecr.split('|'); l1 = ls[0]; l2 = ls[1] if len(ls) > 1 else ''
-    a = cl(t / .16) * (1 - ramp(t, d - .22, .2)); big = l1[:1].isdigit() or l1.startswith('PESTE 2')
-    size = fit_size(l1, 150 if big else 84, 1000, 'anton'); k = 1 + (1 - eout(cl(t / .32))) * (.9 if big else .22)
-    y1 = 1335 if big else 1305
-    cv.save(); cv.translate(W / 2, y1 - size * .36); cv.scale(k, k)
-    if big and t < .5: cv.drawCircle(0, 0, 380 * eout(cl(t / .5)), P(Y, .22 * (1 - cl(t / .5)), stroke=10))
+    out = 1 - ramp(t, d - .22, .2); a = cl(t / .12) * out; big = l1[:1].isdigit() or l1.startswith('PESTE 2'); hook = l1.endswith('?')
+    size = fit_size(l1, 150 if big else 96 if hook else 84, 1000, 'anton'); k = 1 + (1 - eout(cl(t / .30))) * (1.5 if (big or hook) else .22)
+    y1 = 1335 if big else 1305; sh = math.sin(t * 95) * 9 * (1 - cl(t / .36)) if (big or hook) else 0
+    if (big or hook) and t < .14: cv.drawRect(skia.Rect.MakeWH(W, H), P(WH, .30 * (1 - t / .14)))          # blitz
+    cv.save(); cv.translate(W / 2 + sh, y1 - size * .36); cv.scale(k, k)
+    if (big or hook) and t < .6:
+        for j in range(2): cv.drawCircle(0, 0, (300 + 160 * j) * eout(cl(t / .6)), P(Y if big else WH, .26 * (1 - cl(t / .6)), stroke=10 - 4 * j))
     txt(cv, l1, 0, size * .36, size, 'anton', Y if big else WH, a, 'c', shadow=10)
     cv.restore()
-    if l2:
-        t2 = .46 * vd if l1.endswith('?') else .22                      # la cârlig, răspunsul apare odată cu a doua frază
-        a2 = ramp(t, t2, .25) * (1 - ramp(t, d - .22, .2)); sz = 40 if l1.endswith('?') else 34; lines = wrap(l2, sz, 1000, 'm8')
+    if l2 and hook:                                                  # răspunsul la întrebarea din cârlig: apare odată cu a doua frază, mare, galben
+        t2 = .46 * vd; a2 = cl((t - t2) / .12) * out; sz = fit_size(l2, 64, 1000, 'anton'); k2 = 1 + (1 - eout(cl((t - t2) / .3))) * 1.1
+        if 0 <= t - t2 < .14: cv.drawRect(skia.Rect.MakeWH(W, H), P(Y, .22 * (1 - (t - t2) / .14)))
+        cv.save(); cv.translate(W / 2, 1400); cv.scale(k2, k2); txt(cv, l2, 0, 0, sz, 'anton', Y, a2, 'c', shadow=8); cv.restore()
+    elif l2:
+        a2 = ramp(t, .22, .25) * out; sz = 34; lines = wrap(l2, sz, 1000, 'm8')
         if len(lines) > 2: sz = 29; lines = wrap(l2, sz, 1000, 'm8')
         for i, ln in enumerate(lines[:2]):
             txt(cv, ln, W / 2, (1392 if big else 1368) + i * (sz + 10), sz, 'm8', Y if not big else WH, a2, 'c', shadow=6)
@@ -422,6 +427,7 @@ def sub_chunks(text, maxc=30):
 
 
 def subtitle(cv, text, t, vd):
+    if t < 0: return
     f = cl(t / max(.1, vd)) if t < vd + .25 else 2
     for a0, a1, c in sub_chunks(text):
         if a0 <= f < a1 or (f >= 1 and a1 >= .999 and f < 2):
@@ -455,7 +461,7 @@ class Film:
     def __init__(self, fid):
         self.F = SCR.BY[fid]; self.id = fid; self.rows = self.F['rows']; self.n = len(self.rows)
         self.durs = json.load(open(os.path.join(VO, fid, 'durs.json')))
-        cap0 = [c[0] for c in self.F['caps']]; t = 0.30; self.t0 = []
+        cap0 = [c[0] for c in self.F['caps']]; t = 0.12; self.t0 = []
         for i in range(self.n):
             if (i + 1) in cap0 and i > 0: t += 0.30
             self.t0.append(t); t += self.durs[i] + (0.26 if i < 5 else 0.40)
