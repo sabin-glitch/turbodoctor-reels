@@ -1,7 +1,7 @@
 # Filmele lungi explicative (seria de 10, pornită pe 5.12.2026)
 
 Zece filme de 6–7 minute, landscape 1920×1080, pe scripturile din documentul Claude „10 filme lungi explicative” (câte o filă pe film).
-Stare la 6.12.2026: **filmele 3 (presiunea din rampă) și 4 (simptome injector defect) sunt montate ca previzualizare, cu voce de test**; celelalte opt nu sunt începute. `f04.py` refolosește modelele din `f03.py`; vocea filmului 4 este generată cu `LS=1.12` (mai rar).
+Stare la 6.12.2026: **filmele 3 (presiunea din rampă) și 4 (simptome injector defect) și 6 (motorina din ulei) sunt montate ca previzualizare, cu voce de test**; celelalte șapte nu sunt începute. Filmul 6 folosește și planșele `blender_dpf/layers.tar` (T1_sec, TB_sec, ca `dpf_*.png`) și bucla `C_pompa_ulei` (60 de cadre). `f04.py` refolosește modelele din `f03.py`; vocea filmului 4 este generată cu `LS=1.12` (mai rar).
 
 ## Fișiere
 - `scripturi/fNN.md` – fila filmului, exportată din document (tabel: # | Text rostit | Imagine | Pe ecran | Sursa); `sc.py` o citește.
