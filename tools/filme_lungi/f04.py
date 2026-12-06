@@ -15,7 +15,7 @@ L2 = (40.0, 110.0, 565.0, 840.0); R2 = (625.0, 110.0, 565.0, 840.0)
 def noz(c, rect, t, lift=0.0, spray=0.0, v=NV, a=1.0, weak=(), rich=1.0):
     """duza: acul (stratul g2) urca cu lift; jeturile pornesc din gaurile duzei. weak = gaurile infundate."""
     V = pview(rect, 'cri_nozzle_plate', v); Q = lambda x, y: V.P(x / 1080.0, y / 1920.0)
-    V.draw(c, plate('cri_nozzle_plate'), a); V.draw(c, plate('cri_nozzle_fuel_hp'), a, tint=HP); V.draw(c, plate('cri_nozzle_fuel_sac'), a * (0.25 + 0.75 * lift), tint=(255, 200, 90))
+    V.draw(c, plate('cri_nozzle_plate'), a); V.draw(c, plate('cri_nozzle_fuel_hp'), a, tint=HP); V.draw(c, plate('cri_nozzle_fuel_sac'), a * (0.25 + 0.75 * lift), tint=(255, 200, 90)); glowdraw(V, c, plate('cri_nozzle_fuel_hp'), HP, 0.4 * a)
     c.save(); c.translate(0, (Q(0, DPX)[1] - Q(0, 0)[1]) * lift); V.draw(c, plate('cri_nozzle_g2'), a); c.restore()
     if spray > 0:
         for i, (p0, p1, _) in enumerate(HOLES):
@@ -63,13 +63,14 @@ LEAK = [(540, 985), (540, 900), (540, 800), (440, 760), (440, 620), (540, 520), 
 # ---- 0 · carligul
 @F.shot(1)
 def s1(c, t, u, d):
-    with clip(c, ST_S): loop(c, ST_S, 'A_motor', t, ENG, speed=0.5)
+    with clip(c, ST_S, zoom=(1.10, 1.24), focus=(615, 400), shake=3.2 * (1 - fa(u, 0.60, 0.66))):
+        loop(c, ST_S, 'A_motor', t, ENG, speed=0.5); dots(c, (600, 110, 560, 360), t, n=int(70 * fa(u, 0.18, 0.3)), color=(72, 72, 78), r=18, seed=3, drift=(30, -70), a=0.45, tw=False)
     facts(c, (1230, 352, 650, 300), [('TREPIDEAZĂ', '', RED), ('ȚĂCĂNE', '', RED), ('FUMEGĂ', '', RED)], u, t0=0.03, dt=0.09, size=30, icon='x')
     status(c, 1230, 650, 650, 'UN INJECTOR SCHIMBAT', '', GREEN, fa(u, 0.55, 0.62), 36); status(c, 1230, 770, 650, 'NU SE SCHIMBĂ NIMIC', '', RED, fa(u, 0.74, 0.8), 36)
-@F.shot(2, 'W')
+@F.shot(2)
 def s2(c, t, u, d):
-    k = fa(u, 0.45, 0.55); four(c, t, u, marks=[('?', YEL, fa(u, 0.12 + 0.06 * i, 0.18 + 0.06 * i)) for i in range(4)], a=1 - k)
-    flow(c, (120, 380, 1680, 260), [('CE SE STRICĂ ÎN EL', RED), ('CE SIMȚI LA FIECARE DEFECT', AMBER), ('CELE TREI PROBE', GREEN)], u, t0=0.50, dt=0.07)
+    with clip(c, ST_S, zoom=(1.0, 1.04)): B.injfull(c, ST_S, cut=ease(seg(u, 0.12, 0.60)))
+    side(c, t, u, [('CE SE STRICĂ ÎN EL', '', RED), ('CE SIMȚI LA FIECARE DEFECT', '', AMBER), ('CELE TREI PROBE', 'care arată adevărul', GREEN)], r=(1230, 352, 650, 500), size=30)
 
 # ---- 1 · cum lucreaza un injector
 @F.shot(3)
@@ -78,8 +79,8 @@ def s3(c, t, u, d):
     side(c, t, u, [('O SUPAPĂ FOARTE RAPIDĂ', 'deschide și închide în mai puțin de o miime de secundă', YEL), ('DE MAI MULTE ORI LA O ARDERE', 'injecția pilot, apoi cea principală', HP)], r=(1230, 352, 650, 500), size=28)
 @F.shot(4)
 def s4(c, t, u, d):
-    with clip(c, ST_S): V, Q = inj(c, ST_S, t, CV2)
-    lab(c, Q(540, 987), 'CAMERA DE COMANDĂ', 200, -60, fa(u, 0.30, 0.38), AMBER); lab(c, Q(500, 1290), 'PISTONUL DE COMANDĂ', 210, 40, fa(u, 0.55, 0.63)); lab(c, Q(382, 640), 'BOBINA', -150, -40, fa(u, 0.08, 0.16))
+    with clip(c, ST_S): res = B.dive(c, ST_S, seg(now('tc'), 0.3, 2.7), 'valve', CV2, lambda r, v: inj(c, r, t, v))
+    if res: V, Q = res; lab(c, Q(540, 987), 'CAMERA DE COMANDĂ', 200, -60, fa(u, 0.40, 0.48), AMBER); lab(c, Q(500, 1290), 'PISTONUL DE COMANDĂ', 210, 40, fa(u, 0.55, 0.63)); lab(c, Q(382, 640), 'BOBINA', -150, -40, fa(u, 0.28, 0.36))
     side(c, t, u, [('ACUL NU ESTE RIDICAT DE BOBINĂ', '', YEL), ('PRESIUNEA MOTORINEI ÎL ȚINE ÎNCHIS', 'apasă pe pistonul de comandă, deasupra acului', AMBER)], r=(1230, 352, 650, 500), size=27)
 @F.shot(5)
 def s5(c, t, u, d):
@@ -97,7 +98,7 @@ def s5(c, t, u, d):
     side(c, t, u, [('BOBINA DESCHIDE SUPAPA CU BILĂ', '', YEL), ('PRESIUNEA DE DEASUPRA PISTONULUI CADE', '', AMBER), ('PRESIUNEA DE LA VÂRF RIDICĂ ACUL', '', HP)], r=(1230, 352, 650, 560), size=26)
 @F.shot(6)
 def s6(c, t, u, d):
-    with clip(c, ST_S): V, Q = inj(c, ST_S, t); stream(c, [Q(*p) for p in LEAK], t, n=10, speed=260, color=RET, w=4, jit=3, a=pulse(t)[1], seed=2, sm=False)
+    with clip(c, ST_S): V, Q = inj(c, ST_S, t, cyc=1.0); stream(c, [Q(*p) for p in LEAK], t, n=10, speed=260, color=RET, w=4, jit=3, a=pulse(t)[1], seed=2, sm=False)
     lab(c, Q(540, 300), 'RETUR', 170, -40, fa(u, 0.10, 0.18), LP); lab(c, Q(540, 839), 'SUPAPA CU BILĂ', 210, -30, fa(u, 0.3, 0.38))
     side(c, t, u, [('MOTORINA FOLOSITĂ LA COMANDĂ', 'pleacă pe retur', LP), ('ȚINE MINTE RETURUL', 'este primul lucru care se schimbă când injectorul se uzează', YEL)], r=(1230, 352, 650, 500), size=27)
 
@@ -116,8 +117,9 @@ def s8(c, t, u, d):
 def s9(c, t, u, d):
     k = fa(u, 0.3, 0.5); sp = 0.5 + 0.5 * math.sin(t * 5) ** 2
     with clip(c, ST_S):
-        V, Q = noz(c, ST_S, t, lift=1.0, spray=sp, weak=(1, 2, 5) if k > 0.5 else ()); p0 = Q(505, 985); p1 = Q(575, 1035); dots(c, (p0[0], p0[1], p1[0] - p0[0], p1[1] - p0[1]), t, n=int(46 * k), color=(26, 22, 20), r=4.0, seed=3, tw=False)
-    lab(c, Q(*TIP), 'GĂURILE DUZEI: CAM CÂT UN FIR DE PĂR', 150, -170, fa(u, 0.10, 0.18)); lab(c, Q(520, 1010), 'CALAMINĂ: JET STRÂMB, SLAB', -160, 150, fa(u, 0.42, 0.5), RED)
+        res = B.dive(c, ST_S, seg(now('tc'), 0.2, 2.4), 'nozzle', NV, lambda r, v: noz(c, r, t, lift=1.0, spray=sp, weak=(1, 2, 5) if k > 0.5 else (), v=v))
+        if res: V, Q = res; p0 = Q(505, 985); p1 = Q(575, 1035); dots(c, (p0[0], p0[1], p1[0] - p0[0], p1[1] - p0[1]), t, n=int(46 * k), color=(26, 22, 20), r=4.0, seed=3, tw=False)
+    if res: lab(c, Q(*TIP), 'GĂURILE DUZEI: CAM CÂT UN FIR DE PĂR', 150, -170, fa(u, 0.30, 0.38)); lab(c, Q(520, 1010), 'CALAMINĂ: JET STRÂMB, SLAB', -160, 150, fa(u, 0.42, 0.5), RED)
     side(c, t, u, [('SE ÎNGUSTEAZĂ', 'de la calamină', RED), ('SAU SE LĂRGESC', 'de la uzură', RED)], r=(1230, 352, 650, 500), size=28)
 @F.shot(10, flags=(SIM,))
 def s10(c, t, u, d):
@@ -194,11 +196,11 @@ def s19(c, t, u, d):
     right(c, u, [('ARATĂ CILINDRUL CU PROBLEMA', '', YEL), ('NU ARATĂ CAUZA', 'injectorul sau compresia?', RED)], t0=0.3)
 @F.shot(20, 'W', flags=(SCH,))
 def s20(c, t, u, d):
-    a = fa(u, 0.03, 0.1); sch.panel(c, (60, 225, 1160, 700), a); f = seg(u, 0.2, 1.0); tubes(c, (120, 290, 1040, 600), [0.22 * f, 0.25 * f, 0.20 * f, 0.24 * f], t, a)
+    a = fa(u, 0.03, 0.1); sch.panel(c, (60, 225, 1160, 700), a); f = seg(u, 0.2, 1.0); rettest(c, (120, 245, 1040, 665), [0.22 * f, 0.25 * f, 0.20 * f, 0.24 * f], t, a)
     right(c, u, [('PROBA 2, TOT PE MAȘINĂ', 'testul de retur', GREEN), ('CÂTE O EPRUBETĂ LA FIECARE INJECTOR', 'cu motorul pornit sau învârtit la demaror', LP)])
 @F.shot(21, 'W', flags=(SCH, ILU))
 def s21(c, t, u, d):
-    sch.panel(c, (60, 225, 1160, 700), 1.0); f = seg(u, 0.0, 0.7); tubes(c, (120, 290, 1040, 600), [0.22 + 0.04 * f, 0.25 + 0.04 * f, min(1.0, 0.2 + 1.2 * f), 0.24 + 0.04 * f], t, 1.0, bad=2 if f > 0.4 else None)
+    sch.panel(c, (60, 225, 1160, 700), 1.0); f = seg(u, 0.0, 0.7); rettest(c, (120, 245, 1040, 665), [0.22 + 0.04 * f, 0.25 + 0.04 * f, min(1.0, 0.2 + 1.2 * f), 0.24 + 0.04 * f], t, 1.0, bad=2 if f > 0.4 else None)
     right(c, u, [('UMPLE EPRUBETA CU MULT ÎNAINTEA CELORLALTE', '', RED), ('SUPAPA DE COMANDĂ ESTE UZATĂ', '', RED)], t0=0.25)
 @F.shot(22, flags=(SCH, ILU))
 def s22(c, t, u, d):

@@ -41,16 +41,17 @@ def temp(c, r, v, a=1.0, title='TEMPERATURA GAZELOR, LA FILTRU'): meter(c, r, ti
 def tach(c, v, s, a=1.0): sch.gauge(c, 1555, 545, 170, v, 'TURAȚIE', s, a=a, redzone=0.78)
 
 # ---- 0
-@F.shot(1, flags=(SCH,))
+@F.shot(1, flags=(SCH, SIM))
 def s1(c, t, u, d):
-    with clip(c, ST_S): eng(c, t, 0.0)
-    joja(c, (1230, 352, 330, 560), 0.9 + 0.55 * ease(seg(u, 0.1, 0.45)), fa(u, 0.03, 0.1)); facts(c, (1580, 380, 300, 500), [('NU AI COMPLETAT NIMIC', '', YEL), ('MIROASE A MOTORINĂ', '', RED)], u, t0=0.45, dt=0.25, size=24)
+    k = ease(seg(u, 0.1, 0.45))
+    with clip(c, ST_S, zoom=(1.15, 1.5), focus=(610, 800)): Q = eng(c, t, 0.0); bath(c, Q, t, 0.50 + 0.42 * k, 0.0)
+    joja(c, (1230, 352, 330, 560), 0.9 + 0.55 * k, fa(u, 0.03, 0.1)); facts(c, (1580, 380, 300, 500), [('NU AI COMPLETAT NIMIC', '', YEL), ('MIROASE A MOTORINĂ', '', RED)], u, t0=0.45, dt=0.25, size=24)
 @F.shot(2, flags=(SIM,))
 def s2(c, t, u, d):
     k = fa(u, 0.1, 0.4)
     with clip(c, ST_S): Q = eng(c, t, 0.5 + 2.0 * fa(u, 0.6, 0.95)); bath(c, Q, t, 0.62, 0.30 * k)
     lab(c, Q(520, SY0 - 30), 'MOTORINĂ ÎN BAIA DE ULEI', 150, -330, fa(u, 0.25, 0.33), LP)
-    v = fa(u, 0.6, 0.95); tach(c, 0.2 + 0.7 * v, 'URCĂ SINGURĂ' if v > 0.3 else 'RALANTI', fa(u, 0.5, 0.58))
+    v = fa(u, 0.6, 0.95); tach(c, 0.2 + 0.7 * v, 'URCĂ SINGURĂ' if v > 0.3 else 'RALANTI', fa(u, 0.5, 0.58)); alarm(c, ST_S, t, v)
     facts(c, (1230, 745, 650, 200), [('NU MAI POATE FI OPRIT DIN CHEIE', '', RED)], u, t0=0.7, size=26, icon='x')
 @F.shot(3, 'W')
 def s3(c, t, u, d): B4.flow(c, (120, 380, 1680, 260), [('DE UNDE VINE MOTORINA', LP), ('CE STRICĂ PE DRUM', RED), ('CE FACI DACĂ ȚI SE ÎNTÂMPLĂ', GREEN)], u, t0=0.08, dt=0.25)
@@ -170,8 +171,8 @@ def s20(c, t, u, d):
     side(c, t, u, [('UN DIESEL NU ARE NEVOIE DE SCÂNTEIE', '', YEL), ('DACĂ PRIMEȘTE PE ADMISIE CEVA CARE ARDE', 'arde', RED)], r=(1230, 352, 650, 500), size=27)
 @F.shot(21, flags=(SIM,))
 def s21(c, t, u, d):
-    with clip(c, ST_S): Q = eng(c, t, 2.4); dots(c, (60, 120, 1100, 300), t, n=140, color=(60, 60, 64), r=16, seed=3, drift=(40, -60), a=0.5 * fa(u, 0.1, 0.3), tw=False)
-    tach(c, 0.86 + 0.04 * math.sin(t * 9), 'ÎN ROȘU', 1.0); status(c, 1230, 745, 650, 'CHEIA SCOASĂ: NU SE OPREȘTE', 'cheia taie doar motorina de la injectoare', RED, fa(u, 0.45, 0.53), 32)
+    with clip(c, ST_S, zoom=(1.0, 1.12), shake=4.0): Q = eng(c, t, 2.4); dots(c, (60, 120, 1100, 300), t, n=140, color=(60, 60, 64), r=16, seed=3, drift=(40, -60), a=0.5 * fa(u, 0.1, 0.3), tw=False)
+    alarm(c, ST_S, t, 1.0); tach(c, 0.86 + 0.04 * math.sin(t * 9), 'ÎN ROȘU', 1.0); status(c, 1230, 745, 650, 'CHEIA SCOASĂ: NU SE OPREȘTE', 'cheia taie doar motorina de la injectoare', RED, fa(u, 0.45, 0.53), 32)
 @F.shot(22, flags=(SIM,))
 def s22(c, t, u, d):
     te = d * 2.4 * (min(u, 0.6) - min(u, 0.6) ** 2 / 1.2)
@@ -183,7 +184,7 @@ def s22(c, t, u, d):
 @F.shot(23, 'W', flags=(SCH,))
 def s23(c, t, u, d):
     B4.flow(c, (60, 330, 1800, 300), [('TREAPTA CEA MAI MARE', YEL), ('FRÂNA APĂSATĂ PÂNĂ LA CAPĂT', YEL), ('AMBREIAJUL ELIBERAT', YEL)], u, t0=0.2, dt=0.2)
-    note(c, 'LA CUTIE MANUALĂ · MOTORUL TREBUIE ÎNECAT', 960, 760, fa(u, 0.75, 0.83), RED, 50)
+    note(c, 'LA O MAȘINĂ CU CUTIE MANUALĂ', 960, 290, fa(u, 0.0, 0.05), WHITE, 46); note(c, 'MOTORUL TREBUIE ÎNECAT', 960, 760, fa(u, 0.75, 0.83), RED, 56)
 @F.shot(24, 'W')
 def s24(c, t, u, d):
     a = fa(u, 0.05, 0.13); rrect(c, 260, 300, 1400, 200, 20, (16, 21, 29), 0.95 * a); rrect(c, 260, 300, 1400, 200, 20, RED, a, 4); text(c, 'NU STA LÂNGĂ MOTOR', 960, 435, 'anton', 100, RED, a, 'c', shadow=False)

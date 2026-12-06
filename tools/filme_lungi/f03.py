@@ -19,7 +19,7 @@ def side(c, t, u, items, hl=None, icon=None, size=27, r=FB, **kw):
     y = facts(c, r, items, u, t0=0.08, dt=0.22, size=size, icon=icon)
     if hl is not None: mini(c, t, hl, **kw)
     return y
-def lab(c, p, s, dx, dy, a, color=YEL, size=24): label2(c, p, s, dx, dy, a, color, size, BS)
+def lab(c, p, s, dx, dy, a, color=YEL, size=24): label2(c, cam_pt(p), s, dx, dy, sync(s, a), color, size, BS)
 def rowtiles(n, y=250.0, h=420.0, x0=60.0, x1=1860.0, gap=30.0):
     w = (x1 - x0 - gap * (n - 1)) / n; return [(x0 + i * (w + gap), y, w, h) for i in range(n)]
 
@@ -55,11 +55,64 @@ def filt(c, rect, t, level=128.0, flow=1.0, a=1.0, clog=0.0):
         stream(c, [V.M(fx, 44), V.M(fx, 150), V.M(1160, 150)], t, n=int(9 * flow * (1 - 0.75 * clog)) + 1, speed=130 * (0.3 + 0.7 * flow) * (1 - 0.6 * clog), color=(150, 205, 255), w=4, jit=2, a=a, seed=3, sm=False)
     return V
 def pump(c, rect, t, speed=1.0, a=1.0): return loop(c, rect, 'B_pompa_inalta', t, PMP, speed=speed, a=a)
-CV = (0.52, 0.455, 0.40); TINT = dict(fuel_hp=HP, fuel_ctrl=AMBER, fuel_lp=LP)
-def inj(c, rect, t, v=CV, a=1.0):
-    V = pview(rect, 'cri_valve_plate', v)
-    for l in ('plate', 'fuel_hp', 'fuel_ctrl', 'fuel_lp', 'coil', 'g1', 'g2', 'spr_arm'): V.draw(c, plate('cri_valve_' + l), a, tint=TINT.get(l))
+CV = (0.52, 0.455, 0.40); TINT = dict(fuel_hp=HP, fuel_ctrl=AMBER, fuel_lp=LP, fuel_sac=(255, 200, 90))
+def pulse(t, per=2.6):
+    """ciclul comenzii injectorului: (bobina, bila, acul), fiecare 0..1."""
+    p = (t % per) / per; return seg(p, 0.12, 0.16) * (1 - seg(p, 0.55, 0.59)), seg(p, 0.16, 0.22) * (1 - seg(p, 0.57, 0.63)), seg(p, 0.24, 0.34) * (1 - seg(p, 0.62, 0.72))
+def inj(c, rect, t, v=CV, a=1.0, cyc=0.0):
+    """supapa de comanda (camera valve). cyc > 0: bobina se aprinde, iar armatura cu bila urca, in ciclul lui pulse."""
+    V = pview(rect, 'cri_valve_plate', v); co, ba, _ = pulse(t); co *= cyc; ba *= cyc
+    for l in ('plate', 'fuel_hp', 'fuel_ctrl', 'fuel_lp', 'coil', 'g1', 'g2', 'spr_arm'):
+        if l == 'g1' and ba > 0: c.save(); c.translate(0, -12.0 * V.k * ba); V.draw(c, plate('cri_valve_g1'), a); c.restore(); continue
+        V.draw(c, plate('cri_valve_' + l), a, tint=TINT.get(l))
+        if l == 'coil' and co > 0: V.draw(c, plate('cri_valve_coil'), 0.7 * co * a, tint=YEL)
+    glowdraw(V, c, plate('cri_valve_fuel_hp'), HP, 0.32 * a); glowdraw(V, c, plate('cri_valve_fuel_ctrl'), AMBER, 0.22 * a)
     return V, (lambda x, y: V.P(x / 1080.0, y / 1920.0))
+CIF = json.load(open(os.path.join(PLD, 'cri_info.json'))); SQ = 1440.0
+FL = ('plate', 'fuel_hp', 'fuel_ctrl', 'fuel_lp', 'fuel_sac', 'coil', 'g1', 'g2', 'spr_noz', 'spr_arm')
+def _sq(rect): x, y, w, h = rect; return (x + w / 2 - SQ / 2, y + h / 2 - SQ / 2, SQ, SQ)
+def injfull(c, rect, v=None, a=1.0, cut=1.0, rot=-90.0):
+    """injectorul intreg (camera full), culcat (rot = -90, varful spre dreapta) sau in picioare (0). v = (cx, cy, zh raportat la inaltimea scenei).
+    cut: 0 = exteriorul .. 1 = toata sectiunea; taietura inainteaza de la cap spre varf."""
+    x, y, w, h = rect; v = v or (0.5, 0.345, 0.46); R = _sq(rect); V = pview(R, 'cri_full_plate', (v[0], v[1], v[2] * SQ / h))
+    c.save(); c.rotate(rot, x + w / 2, y + h / 2)
+    if cut > 0:
+        for l in FL: V.draw(c, plate('cri_full_' + l), a, tint=TINT.get(l))
+        glowdraw(V, c, plate('cri_full_fuel_hp'), HP, 0.45 * a)
+    if cut < 1:
+        yc = V.P(0.5, 0.05 + 0.60 * cut)[1]
+        c.save(); c.clipRect(skia.Rect.MakeLTRB(R[0], yc, R[0] + SQ, R[1] + SQ)); V.draw(c, plate('cri_full_ext'), a); c.restore()
+        if cut > 0:
+            x0 = V.P(0.36, 0)[0]; x1 = V.P(0.64, 0)[0]; p = paint(YEL, 0.9 * a, 14.0); p.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 9.0)); c.drawLine(x0, yc, x1, yc, p); c.drawLine(x0, yc, x1, yc, paint(WHITE, a, 3.0))
+    c.restore(); return V
+def dive(c, rect, k, cam, v1, draw, v0=(0.5, 0.345, 0.46)):
+    """din injectorul intreg, culcat, camera intra in detaliu si il ridica in picioare: k = 0 .. 1. draw(rect, v) deseneaza detaliul (camera cam) si intoarce (V, Q).
+    Camerele full, valve si nozzle au aceeasi axa, deci trecerea este un zoom exact. Intoarce (V, Q) abia cand detaliul este la locul lui."""
+    if k >= 1.0 or not FX: return draw(rect, v1)
+    A = CIF['full']['anch']; Bn = CIF[cam]['anch']; q = (Bn['needle_tip'][1] - Bn['ball'][1]) / (A['needle_tip'][1] - A['ball'][1]); x, y, w, h = rect
+    vt = ((A['ball'][0] + (v1[0] * 1080 - Bn['ball'][0]) / q) / 1080.0, (A['ball'][1] + (v1[1] * 1920 - Bn['ball'][1]) / q) / 1920.0, v1[2] / q)
+    zh = v0[2] * (vt[2] / v0[2]) ** ease(k); f = (zh - vt[2]) / (v0[2] - vt[2]); v = (vt[0] + (v0[0] - vt[0]) * f, vt[1] + (v0[1] - vt[1]) * f, zh)
+    rot = -90.0 * (1 - ease(seg(k, 0.0, 0.8))); injfull(c, rect, v, rot=rot); kk = fa(k, 0.45, 0.9)
+    if kk > 0:
+        vd = ((Bn['ball'][0] + (v[0] * 1080 - A['ball'][0]) * q) / 1080.0, (Bn['ball'][1] + (v[1] * 1920 - A['ball'][1]) * q) / 1920.0, v[2] * q * SQ / h)
+        c.saveLayerAlpha(skia.Rect.MakeXYWH(x, y, w, h), int(255 * kk)); c.rotate(rot, x + w / 2, y + h / 2); draw(_sq(rect), vd); c.restore()
+    return None
+N6 = ('POMPA DIN REZERVOR', 'FILTRUL DE MOTORINĂ', 'POMPA DE ÎNALTĂ PRESIUNE', 'REGULATORUL', 'SENZORUL DE PRESIUNE', 'INJECTOARELE')
+def six(c, t, u, a, t0=0.56, dt=0.045):
+    """cele sase locuri, fiecare cu piesa lui in 3D."""
+    for i in range(6):
+        r = (60 + (i % 3) * 607, 225 + (i // 3) * 362, 587, 342); al = a * fa(u, t0 + dt * i, t0 + dt * i + 0.06)
+        if al <= 0: continue
+        c.saveLayerAlpha(skia.Rect.MakeXYWH(*r), int(255 * al)); sch.panel(c, r, 1.0); rr = (r[0] + 8, r[1] + 8, r[2] - 16, r[3] - 16)
+        with clip(c, rr, False, zoom=(1.0, 1.0)):
+            if i == 0: tank(c, rr, t, 'P', box=PBX)
+            elif i == 1: filt(c, rr, t)
+            elif i == 2: pump(c, rr, t, speed=0.6)
+            elif i == 3: rail(c, rr, t, box=RBX)
+            elif i == 4: rail(c, rr, t, box=SBX)
+            else: inj(c, rr, t)
+        rrect(c, r[0] + 8, r[1] + r[3] - 62, r[2] - 16, 54, 10, INK, 0.85); badge(c, (r[0] + 42, r[1] + r[3] - 35), str(i + 1), YEL, 1.0, 20); text(c, N6[i], r[0] + 76, r[1] + r[3] - 24, 'anton', 30, WHITE, 1.0, shadow=False)
+        c.restore()
 def regulator(c, r, t, x_open=0.0, leak=0.0, a=1.0):
     """regulatorul de presiune de pe rampa, in sectiune (desen schematic): bobina, armatura cu ac, arc, scaun; motorina din rampa (portocaliu) si returul (albastru deschis)."""
     if a <= 0: return
@@ -89,10 +142,11 @@ def regulator(c, r, t, x_open=0.0, leak=0.0, a=1.0):
 # ------------------------------------------------------------------ 0 · carligul
 @F.shot(1)
 def s1(c, t, u, d):
-    with clip(c, ST_S): loop(c, ST_S, 'A_motor', t, ENG, speed=0.55)
+    with clip(c, ST_S, zoom=(1.0, 1.10)): loop(c, ST_S, 'A_motor', 0.45 * t + 0.04 * math.sin(t * 11.0), ENG, speed=1.0)
+    alarm(c, ST_S, t, 0.8 * fa(u, 0.42, 0.52))
     screen(c, (1230, 360, 650, 300), 'TESTER DE DIAGNOZĂ', [('COD DE EROARE', 'P0087', RED), ('PRESIUNE ÎN RAMPĂ', 'PREA MICĂ', RED)], fa(u, 0.42, 0.52), t, blink=0)
     facts(c, (1230, 690, 650, 250), [('DEMARORUL ÎNVÂRTE', 'motorul nu pornește', RED), ('SAU PORNEȘTE ABIA DUPĂ ZECE SECUNDE', '', AMBER)], u, t0=0.04, dt=0.2, icon='x')
-@F.shot(2, 'W', flags=(SCH,))
+@F.shot(2, 'W')
 def s2(c, t, u, d):
     k = fa(u, 0.50, 0.60)
     if k < 1:
@@ -103,8 +157,7 @@ def s2(c, t, u, d):
             status(c, x + 60, y + 170, w - 120, 'SCHIMBAT', '', GREEN, al * fa(u, 0.08 + 0.11 * i, 0.13 + 0.11 * i), 40)
             status(c, x + 60, y + 290, w - 120, 'P0087 RĂMÂNE', '', RED, al * fa(u, 0.11 + 0.11 * i, 0.16 + 0.11 * i), 40)
         note(c, 'UNEORI, DEGEABA', 960, 790, (1 - k) * fa(u, 0.38, 0.46), RED, 64)
-    circuit(c, (60, 225, 1800, 700), t, a=k, big=True, names=True)
-    note(c, 'PRESIUNEA SE POATE PIERDE ÎN 6 LOCURI', 960, 250, k * fa(u, 0.70, 0.78), YEL, 40)
+    six(c, t, u, k)
 @F.shot(3, 'W', flags=(SCH,))
 def s3(c, t, u, d):
     n = 1 + min(5, int(seg(u, 0.18, 0.95) * 6)); circuit(c, (60, 225, 1800, 700), t, hl=(n,), big=True, names=True)
@@ -143,7 +196,7 @@ def s7(c, t, u, d):
 PBX = (PX - 135.0, PX + 160.0, -4.0, 304.0)
 @F.shot(8)
 def s8(c, t, u, d):
-    with clip(c, ST_S): V = tank(c, ST_S, t, 'P', box=PBX)
+    with clip(c, ST_S): V = tank(c, ST_S, t, 'P', box=PBX); locate(c, ST_S, 1)
     lab(c, V.M(PX + 14, 84), 'POMPA ELECTRICĂ', 150, -40, fa(u, 0.10, 0.18), LP); lab(c, V.M(PX - 36, 13), 'SITA POMPEI', -90, -90, fa(u, 0.26, 0.34))
     lab(c, V.M(PX + 54, 40), 'VASUL POMPEI', 130, 30, fa(u, 0.40, 0.48)); lab(c, V.M(PX + 70, 268), 'SPRE MOTOR', 60, -50, fa(u, 0.54, 0.62), LP); lab(c, V.M(PX + 110, 296), 'RETUR', 70, 60, fa(u, 0.62, 0.70), RET)
     side(c, t, u, [('POMPA ELECTRICĂ DIN REZERVOR', 'împinge motorina spre motor', LP), ('PRESIUNE JOASĂ: CÂȚIVA BARI', '', LP)], hl=(1,))
@@ -165,6 +218,7 @@ def s10(c, t, u, d):
             p0 = V.M(inf['fx'] + (-41 if sg < 0 else 31), 112); p1 = V.M(inf['fx'] + (-31 if sg < 0 else 41), 36)
             dots(c, (p0[0], p0[1], p1[0] - p0[0], p1[1] - p0[1]), t, n=int(150 * k), color=(48, 36, 26), r=5.5, seed=5 + sg, tw=False)
             dots(c, (p0[0] - 8, p0[1], p1[0] - p0[0] + 16, p1[1] - p0[1]), t, n=int(90 * w), color=(240, 240, 232), r=5.0, seed=9 + sg, tw=False, a=0.9)
+        locate(c, ST_S, 2)
     lab(c, V.M(inf['fx'] - 30, 80), 'ELEMENTUL DE HÂRTIE, ÎNFUNDAT', -60, -260, fa(u, 0.20, 0.28), RED); lab(c, V.M(inf['fx'] + 37, 60), 'PARAFINĂ, PE GER', 110, 90, w, WAT)
     lab(c, V.M(1140, 150), 'DEBIT MIC SPRE POMPĂ', -40, -90, fa(u, 0.36, 0.44), RED)
     side(c, t, u, [('FILTRU ÎNFUNDAT', 'strânge debitul, la fel ca o pompă slabă', RED), ('IARNA: PARAFINA', 'se depune în filtru, pe ger', WAT)], hl=(2,))
@@ -185,7 +239,7 @@ def s11(c, t, u, d):
 DOZ = (432, 566); PLG = (540, 640); CAM = (540, 1010)
 @F.shot(12)
 def s12(c, t, u, d):
-    with clip(c, ST_S): Q = pump(c, ST_S, t, speed=0.6)
+    with clip(c, ST_S): Q = pump(c, ST_S, t, speed=0.6); locate(c, ST_S, 3)
     lab(c, Q(*PLG), 'PISTONAȘ', 170, -30, fa(u, 0.12, 0.20)); lab(c, Q(*CAM), 'CAMĂ', 200, 60, fa(u, 0.24, 0.32)); lab(c, Q(540, 440), 'SPRE RAMPĂ', 150, -80, fa(u, 0.50, 0.58), HP)
     side(c, t, u, [('INTRĂ: CÂȚIVA BARI', '', LP), ('IESE: PESTE O MIE DE BARI', '', HP)], hl=(3,))
 @F.shot(13)
@@ -212,7 +266,7 @@ def s15(c, t, u, d):
 RBX = (0.52, 0.04, 0.99, 0.62); SBX = (0.02, 0.04, 0.50, 0.62)
 @F.shot(16, flags=(SCH,))
 def s16(c, t, u, d):
-    with clip(c, ST_S): V = rail(c, ST_S, t, box=RBX); ring(c, V.P(*RP['regulator']), 85, t, fa(u, 0.05, 0.12))
+    with clip(c, ST_S): V = rail(c, ST_S, t, box=RBX); ring(c, V.P(*RP['regulator']), 85, t, fa(u, 0.24, 0.32)); locate(c, ST_S, 4)
     lab(c, V.P(*RP['regulator']), 'REGULATORUL DE PRESIUNE', -330, 240, fa(u, 0.08, 0.16))
     x = 0.5 + 0.5 * math.sin(t * 1.6); regulator(c, (1230, 352, 650, 330), t, x_open=max(0.0, x) * fa(u, 0.3, 0.4), a=fa(u, 0.12, 0.2))
     mini(c, t, (4,))
@@ -231,7 +285,7 @@ def s18(c, t, u, d):
     facts(c, (1268, 240, 604, 600), [('MOTORUL PORNEȘTE GREU', 'mai ales cald', RED), ('PRESIUNEA CERUTĂ', 'nu se face la demaror', RED)], u, t0=0.30, dt=0.25, size=30, icon='x')
 @F.shot(19, flags=(ILU,))
 def s19(c, t, u, d):
-    with clip(c, ST_S): V = rail(c, ST_S, t, box=SBX); ring(c, V.P(*RP['senzor']), 85, t, fa(u, 0.04, 0.12))
+    with clip(c, ST_S): V = rail(c, ST_S, t, box=SBX); ring(c, V.P(*RP['senzor']), 85, t, fa(u, 0.24, 0.32)); locate(c, ST_S, 5)
     lab(c, V.P(*RP['senzor']), 'SENZORUL DE PRESIUNE', 150, 250, fa(u, 0.06, 0.14)); k = fa(u, 0.60, 0.68); a1 = fa(u, 0.26, 0.34) * (1 - k)
     bars(c, (1230, 352, 650, 210), [('PRESIUNEA REALĂ', 0.6, GREEN, ''), ('CE ARATĂ SENZORUL: MAI PUȚIN', 0.36, RED, '')], a1, size=22)
     status(c, 1230, 575, 650, 'CALCULATORUL CERE ȘI MAI MULTĂ PRESIUNE', '', RED, a1 * fa(u, 0.38, 0.46), 27)
@@ -256,10 +310,12 @@ def s21(c, t, u, d):
 @F.shot(22)
 def s22(c, t, u, d):
     with clip(c, ST_S):
-        V, Q = inj(c, ST_S, t); p = max(0.0, math.sin(t * 2.2)) ** 6
-        stream(c, [Q(540, 985), Q(540, 900), Q(540, 800), Q(440, 760), Q(440, 620), Q(540, 520), Q(540, 320)], t, n=10, speed=260, color=RET, w=4, jit=3, a=p * fa(u, 0.5, 0.6), seed=2, sm=False)
-    lab(c, Q(540, 987), 'CAMERA DE COMANDĂ', 190, 60, fa(u, 0.14, 0.22), AMBER); lab(c, Q(540, 839), 'SUPAPA CU BILĂ', 210, -30, fa(u, 0.28, 0.36)); lab(c, Q(382, 555), 'BOBINA', -150, -60, fa(u, 0.38, 0.46))
-    lab(c, Q(540, 300), 'RETUR', 170, -40, fa(u, 0.52, 0.6), LP)
+        res = dive(c, ST_S, seg(now('tc'), 1.7, 3.9), 'valve', CV, lambda r, v: inj(c, r, t, v, cyc=1.0 if now('tc') > 4.3 else 0.0)); p = pulse(t)[1] if now('tc') > 4.3 else 0.0
+        if res: V, Q = res; stream(c, [Q(540, 985), Q(540, 900), Q(540, 800), Q(440, 760), Q(440, 620), Q(540, 520), Q(540, 320)], t, n=10, speed=260, color=RET, w=4, jit=3, a=p, seed=2, sm=False)
+        locate(c, ST_S, 6)
+    if res:
+        lab(c, Q(540, 987), 'CAMERA DE COMANDĂ', 190, 60, fa(u, 0.34, 0.42), AMBER); lab(c, Q(540, 839), 'SUPAPA CU BILĂ', 210, -30, fa(u, 0.42, 0.5)); lab(c, Q(382, 555), 'BOBINA', -150, -60, fa(u, 0.48, 0.56))
+        lab(c, Q(540, 300), 'RETUR', 170, -40, fa(u, 0.52, 0.6), LP)
     side(c, t, u, [('O PARTE DIN MOTORINA SUB PRESIUNE', 'comandă acul injectorului', AMBER), ('PARTEA ACEEA PLEACĂ PE RETUR', '', LP)], hl=(6,))
 @F.shot(23, flags=(SIM,))
 def s23(c, t, u, d):
@@ -274,7 +330,7 @@ def s23(c, t, u, d):
 @F.shot(24, 'W', flags=(SCH, ILU))
 def s24(c, t, u, d):
     a = fa(u, 0.03, 0.10); sch.panel(c, (60, 225, 1160, 700), a); f = seg(u, 0.10, 0.85)
-    tubes(c, (120, 290, 1040, 600), [0.20 * f, 0.24 * f, min(1.0, 1.9 * f), 0.18 * f], t, a, bad=2 if u > 0.5 else None)
+    rettest(c, (120, 245, 1040, 665), [0.20 * f, 0.24 * f, min(1.0, 1.9 * f), 0.18 * f], t, a, bad=2 if u > 0.5 else None)
     facts(c, (1268, 240, 604, 600), [('TESTUL DE RETUR', 'câte o eprubetă la fiecare injector', LP), ('CEL CARE O UMPLE PRIMUL', 'cu mult înaintea celorlalte: el este cel cu probleme', RED)], u, t0=0.10, dt=0.40, size=30)
 @F.shot(25, flags=(SCH,))
 def s25(c, t, u, d):

@@ -22,3 +22,17 @@ Stare la 6.12.2026: **filmele 3 (presiunea din rampă) și 4 (simptome injector 
 ## Ce este desenat la montaj (marcat pe ecran)
 Stările de defect (sita și filtrul înfundate, parafina, aerul tras, dozatorul blocat, pilitura, regulatorul și bila care nu etanșează, condensul) = STARE SIMULATĂ;
 schema circuitului, regulatorul în secțiune, injectorul piezo, standul, eprubetele = DESEN SCHEMATIC; presiunile de pe panouri și graficele = VALORI ILUSTRATIVE.
+
+## Varianta 2 a montajului (6.12.2026): camera, strălucire, reflector, sincronizare cu vocea
+Cerută de Sabin („efect wow explicativ”), după analiza celor trei previzualizări (`analiza.py` măsoară, pe rând, cât din scenă se mișcă între două cadre).
+Toate sunt în `flk.py` și se aplică oricărui film; `FX=0` le oprește.
+- **Camera scenei** (`clip`): zoom lent pe durata rândului (`zoom=(de la, până la)`), punct de `focus`, tremur (`shake`). Etichetele (`lab`) urmăresc camera prin `cam_pt`.
+- **Strălucire**: `stream` are un strat aditiv estompat; `glowdraw` face la fel pentru straturile de lichid (motorina din injector).
+- **Reflector**: orice `ring` desenat într-o scenă întunecă restul scenei și lasă luminată doar piesa.
+- **Sincronizare cu vocea**: `lab` și `facts` apar când vocea le rostește primul cuvânt important (`spoken_u`: potrivire pe rădăcină, timp socotit după poziția cuvântului în frază).
+  La vocea finală se pot pune timpii reali ai cuvintelor (unealta `vo_whisper.py` din filmele pentru clienți).
+- **Harta → piesa** (`locate`): la fiecare „loc” din filmul 3, harta drumului motorinei apare o secundă și camera intră în nodul ei.
+- **Injectorul deschis și coborârea în detaliu** (`f03.injfull`, `f03.dive`): injectorul întreg, culcat, se deschide în secțiune cu o tăietură care înaintează;
+  apoi camera intră în supapa de comandă sau în duză și îl ridică în picioare (camerele full, valve, nozzle au aceeași axă, deci trecerea este un zoom exact).
+- `f03.six` (cele șase locuri, fiecare cu piesa lui 3D), `rettest` (testul de retur pe cele patru injectoare), `alarm` (chenar roșu la avarie), `inj(cyc=1)` (bobina și bila în ciclu).
+Randarea unui film durează acum 13–17 minute pe 2 nuclee (`rall.sh "3 4 6"`).

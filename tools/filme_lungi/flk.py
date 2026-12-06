@@ -3,7 +3,7 @@
 Un film = scripturi/fNN.md (textul) + vo/fNN (vocea) + fNN.py (cadrele, cate o functie pe rand, cu @F.shot(n, mod)).
 Moduri de cadru: 'S' = scena in stanga + coloana cu titlul si panoul in dreapta; 'W' = scena lata sub titlu; 'F' = tot ecranul.
   python3 fNN.py still <rand> <u> <out.png> | seg <a> <b> <out.mp4> | audio <out.wav> | info"""
-import os, sys, json, math, subprocess
+import os, sys, json, math, subprocess, re, unicodedata
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'film_vnt'))
 os.environ.setdefault('PLATES', '/home/claude/fl/pl')
@@ -19,12 +19,33 @@ LP = (70, 160, 255); HP = (255, 138, 36); RET = (110, 215, 235); WAT = (150, 235
 SIM = 'STARE SIMULATĂ'; SCH = 'DESEN SCHEMATIC'; ILU = 'VALORI ILUSTRATIVE'
 
 
+NOW = dict(t=0.0, tc=0.0, d=1.0, u=0.0, off=0.0, lead=0.0, dur=1.0, say='')   # randul curent (pus de Film.content)
+CAM = None; SPOTS = []; SPOT_ON = True
+FX = os.environ.get('FX', '1') != '0'          # FX=0: fara efectele v2 (camera, stralucire, reflector, sincronizare cu vocea)
+
+
 class clip:
-    def __init__(s, c, rect, frame=True): s.c = c; s.r = rect; s.f = frame
+    """scena decupata, cu camera ei: zoom lent (zoom = de la, pana la, pe durata randului) in jurul punctului focus; shake = tremur, in pixeli.
+    Inelele (ring) desenate inauntru aprind un reflector: restul scenei se intuneca."""
+    def __init__(s, c, rect, frame=True, zoom=(1.0, 1.07), focus=None, shake=0.0): s.c = c; s.r = rect; s.f = frame; s.zoom = zoom; s.focus = focus; s.shake = shake
     def __enter__(s):
+        global CAM
         if s.f: stage_frame(s.c, s.r)
         s.c.save(); s.c.clipRRect(skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(*s.r), 18, 18), True)
-    def __exit__(s, *a): s.c.restore()
+        x, y, w, h = s.r; n = NOW; k = clamp(n['t'] / max(0.1, n['d'])); z = s.zoom[0] + (s.zoom[1] - s.zoom[0]) * k if FX else 1.0
+        fx, fy = s.focus or (x + w / 2, y + h / 2); jx = jy = 0.0
+        if s.shake and FX: jx = s.shake * (math.sin(n['t'] * 61.0) + 0.5 * math.sin(n['t'] * 97.0)); jy = s.shake * (math.cos(n['t'] * 71.0) + 0.5 * math.sin(n['t'] * 113.0))
+        s.c.translate(fx + jx, fy + jy); s.c.scale(z, z); s.c.translate(-fx, -fy); CAM = (fx, fy, z, jx, jy); del SPOTS[:]
+        return s
+    def __exit__(s, *a):
+        if SPOTS and FX:
+            al = max(q[2] for q in SPOTS); x, y, w, h = s.r; b = skia.Rect.MakeXYWH(x - 80, y - 80, w + 160, h + 160)
+            s.c.saveLayer(b, None); s.c.drawRect(b, paint((3, 5, 9), 0.50 * al))
+            for p, r, a_ in SPOTS:
+                sh = skia.GradientShader.MakeRadial(skia.Point(float(p[0]), float(p[1])), float(r), [0xFF000000, 0xFF000000, 0x00000000], [0.0, 0.5, 1.0])
+                s.c.drawCircle(float(p[0]), float(p[1]), float(r), skia.Paint(AntiAlias=True, Shader=sh, BlendMode=skia.BlendMode.kDstOut))
+            s.c.restore()
+        del SPOTS[:]; s.c.restore()
 
 
 # ------------------------------------------------------------------ plansele ortografice (lucreaza in milimetri)
@@ -218,6 +239,79 @@ def circuit(c, r, t, hl=(), a=1.0, flow=1.0, nums=True, names=False, ret=True, h
     return pos
 
 
+# ------------------------------------------------------------------ v2: stralucire, reflector, sincronizare cu vocea, harta -> piesa
+def now(k): return NOW[k]
+def cam_pt(p):
+    """punctul p al scenei, mutat de camera scenei curente (zoom lent, tremur): pentru etichetele desenate dupa scena."""
+    if CAM is None: return p
+    fx, fy, z, jx, jy = CAM; return (fx + (p[0] - fx) * z + jx, fy + (p[1] - fy) * z + jy)
+_stream = stream
+def stream(c, pts, t, **kw):
+    """curgerea din eng2, cu o stralucire aditiva dedesubt."""
+    if FX and kw.get('a', 1.0) > 0.05 and len(pts) >= 2:
+        xs = [float(p[0]) for p in pts]; ys = [float(p[1]) for p in pts]; m = 36.0
+        gp = skia.Paint(ImageFilter=skia.ImageFilters.Blur(6.0, 6.0), BlendMode=skia.BlendMode.kPlus); gp.setAlphaf(0.6)
+        c.saveLayer(skia.Rect.MakeLTRB(min(xs) - m, min(ys) - m, max(xs) + m, max(ys) + m), gp); k2 = dict(kw); k2['w'] = kw.get('w', 4.0) * 1.7; _stream(c, pts, t, **k2); c.restore()
+    return _stream(c, pts, t, **kw)
+_ring = ring
+def ring(c, p, r, t, a=1.0, color=YEL):
+    """inelul din eng; intr-o scena (clip) aprinde si reflectorul pe piesa."""
+    if CAM is not None and SPOT_ON and a > 0.02: SPOTS.append((p, r * 2.5 + 40.0, a))
+    _ring(c, p, r, t, a, color)
+STOP = {'acest', 'aceasta', 'aceea', 'acela', 'poate', 'pentru', 'foarte', 'numai', 'atunci', 'prima', 'primul', 'peste', 'dintre', 'unele', 'inainte'}
+def _norm(s): return ''.join(ch for ch in unicodedata.normalize('NFD', s.lower()) if unicodedata.category(ch) != 'Mn')
+def spoken_u(text):
+    """u-ul la care vocea rosteste primul cuvant important al textului (potrivire pe radacina); None daca nu il rosteste.
+    Timpul cuvantului este socotit dupa pozitia lui in fraza (vocea de test); la vocea finala se pot pune timpii reali ai cuvintelor."""
+    n = NOW; say = _norm(n['say'])
+    for w in re.findall(r'[a-z]{5,}', _norm(text)):
+        if w in STOP: continue
+        i = say.find(w[:max(4, len(w) - 2)])
+        if i < 0: return None
+        return (n['lead'] + n['dur'] * i / max(1, len(say)) - 0.20 - n['off']) / max(0.1, n['d'] - n['off'])
+    return None
+def sync(text, a):
+    """alfa unei etichete: apare cand vocea ii rosteste cuvantul; altfel ramane alfa dat."""
+    uw = spoken_u(text) if FX else None
+    return a if uw is None else fa(NOW['u'], uw, uw + 0.25 / max(0.1, NOW['d'] - NOW['off']))
+_facts = facts
+def facts(c, r, items, u, t0=0.10, dt=0.20, size=28, gap=16, icon=None):
+    """cardurile din sch2, fiecare aparand cand vocea ii rosteste titlul (altfel dupa t0 + dt * i)."""
+    x, y, w, h = r
+    for i, it in enumerate(items):
+        uw = spoken_u(it[0]) if FX else None; y = _facts(c, (x, y, w, h), [it], u, t0 + dt * i if uw is None else uw, 0.0, size, gap, icon)
+    return y
+def alarm(c, rect, t, a=1.0, color=RED):
+    """chenar rosu, difuz, care pulseaza (avarie)."""
+    if a <= 0 or not FX: return
+    x, y, w, h = rect; rr_ = skia.RRect.MakeRectXY(skia.Rect.MakeXYWH(x, y, w, h), 18, 18); p = paint(color, a * (0.45 + 0.35 * math.sin(t * 6.0)), 40.0); p.setMaskFilter(skia.MaskFilter.MakeBlur(skia.kNormal_BlurStyle, 34.0))
+    c.save(); c.clipRRect(rr_, True); c.drawRRect(rr_, p); c.restore()
+def glowdraw(V, c, im, color, a=0.5, sigma=9.0):
+    """stralucirea unui strat de lichid: stratul colorat, estompat si adunat peste imagine."""
+    if not FX or a <= 0: return
+    gp = skia.Paint(ImageFilter=skia.ImageFilters.Blur(sigma, sigma), BlendMode=skia.BlendMode.kPlus); gp.setAlphaf(clamp(a))
+    c.saveLayer(skia.Rect.MakeXYWH(*V.rect), gp); V.draw(c, im, 1.0, tint=color); c.restore()
+LOC = {1: 'pj', 2: 'fil', 3: 'pi', 4: 'reg', 5: 'sen', 6: 'ram'}
+def locate(c, rect, n, T=1.8):
+    """inaintea piesei: harta drumului motorinei cu locul n, in care camera intra (se deseneaza peste scena, in primele T secunde ale randului)."""
+    tl = NOW['tc']
+    if not FX or tl >= T: return
+    x, y, w, h = rect; a = 1.0 - fa(tl, T - 0.45, T); z = 1.0 + 2.4 * ease(seg(tl, T * 0.45, T)); r = (x + 30, y + 70, w - 60, h - 140)
+    px = r[0] + CN[LOC[n]][0] * r[2]; py = r[1] + CN[LOC[n]][1] * r[3]
+    c.saveLayerAlpha(skia.Rect.MakeXYWH(x, y, w, h), int(255 * a)); c.drawRect(skia.Rect.MakeXYWH(x, y, w, h), paint((12, 16, 22), 1.0))
+    c.translate(px, py); c.scale(z, z); c.translate(-px, -py); globals()['SPOT_ON'] = False; circuit(c, r, NOW['t'], hl=(n,), big=True, names=True); globals()['SPOT_ON'] = True; c.restore()
+def rettest(c, r, levels, t, a=1.0, bad=None):
+    """testul de retur: injectoarele, fiecare cu furtunul si eprubeta lui."""
+    if a <= 0: return
+    x, y, w, h = r; n = len(levels); hi = h * 0.52; im = plate('cri_full_ext')
+    for i in range(n):
+        cx = x + w * (i + 0.5) / n; colr = RED if bad == i else LP; V = pview((cx - 100, y, 200, hi), 'cri_full_ext', (0.5, 0.345, 0.60)); V.draw(c, im, a)
+        P = [(cx + 16, y + hi * 0.13), (cx + 74, y + hi * 0.13), (cx + 74, y + hi + 8), (cx, y + hi + 8), (cx, y + hi + 30)]
+        for k in range(len(P) - 1): c.drawLine(P[k][0], P[k][1], P[k + 1][0], P[k + 1][1], paint(colr, 0.45 * a, 6))
+        stream(c, P, t, n=3 if bad != i else 9, speed=120, color=colr, w=3.5, jit=1.5, a=a, seed=60 + i, sm=False)
+    tubes(c, (x, y + hi, w, h - hi), levels, t, a, bad=bad)
+
+
 # ------------------------------------------------------------------ filmul
 class Film:
     GAP = 0.70; LEAD = 0.15; CH = 1.7; XF = 0.45; END = 4.6
@@ -240,7 +334,8 @@ class Film:
         text(c, 'CADRU ÎN LUCRU', 960, 560, 'anton', 60, GREY, 1.0, 'c')
     def content(s, c, j, tt):
         sh = s._sh(j); r = s.rows[j]; off = s.CH * 0.75 if r['first'] else 0.0; tc = max(0.0, tt - off)
-        c.save(); c.clipRect(skia.Rect.MakeLTRB(0, 100, FW, 956)); s.row = r; s.j = j; sh['f'](c, tt, clamp(tc / (r['d'] - off)), r['d']); c.restore()
+        u = clamp(tc / (r['d'] - off)); globals().update(CAM=None, NOW=dict(t=tt, tc=tc, d=r['d'], u=u, off=off, lead=r['lead'], dur=s.dur[j], say=r['say']))
+        c.save(); c.clipRect(skia.Rect.MakeLTRB(0, 100, FW, 956)); s.row = r; s.j = j; sh['f'](c, tt, u, r['d']); c.restore()
         ttl = sh['title'] if sh['title'] is not None else r['scr']
         if sh['mode'] == 'S': title_col(c, ttl)
         elif sh['mode'] == 'W': title_wide(c, ttl)
