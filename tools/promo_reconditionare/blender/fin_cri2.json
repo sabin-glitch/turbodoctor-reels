@@ -1,0 +1,1 @@
+{"blend": "/home/claude/work/src/cri2/tools/blender_cri2/injector_bosch_cri2.blend", "cam": "cam_full", "res": [1080, 1920], "groups": [{"name": "noz2", "obj": ["nozzle_body", "needle", "nozzle_spring"]}], "pct": 200, "spp": 32, "out": "/home/claude/work/pl/cri/new"}

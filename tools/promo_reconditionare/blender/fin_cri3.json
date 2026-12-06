@@ -1,0 +1,1 @@
+{"blend": "/home/claude/work/src/cri2/tools/blender_cri2/injector_bosch_cri2.blend", "cam": "cam_valve", "res": [1080, 1920], "groups": [{"name": "valveV", "obj": ["valve_piece", "armature", "ball_guide", "ball", "arm_spring"]}], "pct": 100, "spp": 48, "out": "/home/claude/work/pl/cri/new"}
