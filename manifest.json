@@ -1275,6 +1275,11 @@
   "downloader": "curl"
  },
  {
+  "id": "cc_pilot00",
+  "source_url": "https://elevenlabsusercontent.com/database/workspace/b31dce87b5ba4a21a4f89afb57404666/content_generation/content_asset/3p4dQydU7EZdqoMQqz1k/asset_preview.mp3",
+  "downloader": "curl"
+ },
+ {
   "id": "dr_L24b",
   "source_url": "https://elevenlabsusercontent.com/database/workspace/b31dce87b5ba4a21a4f89afb57404666/content_generation/24c1isjMcoQ6RDUKkXf9/nrh4UGlrn5Yc3FBDw1kG/content.mp3",
   "downloader": "curl"
