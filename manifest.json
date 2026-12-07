@@ -5620,6 +5620,11 @@
   "downloader": "curl"
  },
  {
+  "id": "cc_p06_11",
+  "source_url": "https://elevenlabsusercontent.com/database/workspace/b31dce87b5ba4a21a4f89afb57404666/content_generation/content_asset/OGDdrZ9bFjUyrCH9xTzf/asset_preview.mp3",
+  "downloader": "curl"
+ },
+ {
   "id": "pilit_L08b",
   "source_url": "https://elevenlabsusercontent.com/database/workspace/b31dce87b5ba4a21a4f89afb57404666/content_generation/G4ngsYV3doDUM3KEjBxg/JKvTKCyeEUAERnRgYhZW/content.mp3",
   "downloader": "curl"
