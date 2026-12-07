@@ -7295,6 +7295,11 @@
   "downloader": "curl"
  },
  {
+  "id": "cc_p18_23",
+  "source_url": "https://elevenlabsusercontent.com/database/workspace/b31dce87b5ba4a21a4f89afb57404666/content_generation/content_asset/54Xnd5M1RYsvo6E1vLRW/asset_preview.mp3",
+  "downloader": "curl"
+ },
+ {
   "id": "sp43L02b",
   "source_url": "https://elevenlabsusercontent.com/database/workspace/b31dce87b5ba4a21a4f89afb57404666/content_generation/rP8B906YpNWRJLg351d9/AHb4GvgQWC0IFuNhPKJW/content.mp3",
   "downloader": "curl"
