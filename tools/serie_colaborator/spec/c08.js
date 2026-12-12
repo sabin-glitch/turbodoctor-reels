@@ -1,0 +1,15 @@
+    const M = aw(1, 'Au') - .08, B = upto(aw(3, 'sărit'), 2.0);
+    return { tag: 'ÎNAINTE DE DRUM · MAȘINA?', hookEnd: M,
+      hook: [{ t: .06, end: M, txt: 'REZERVAREA:', y: 1120, size: 118, sparks: true }, { t: aw(0, 'de') - .03, end: M, txt: 'VERIFICATĂ DE 3 ORI', y: 1250, size: 96, col: '#4ADE80' }],
+      booms: [{ t: aw(3, 'sărit') - .03, end: B, txt: 'A SĂRIT', y: 1120, size: 150, col: '#FF4B4B', big: true }, { t: aw(3, 'un') - .03, end: B, txt: 'UN INJECTOR!', y: 1290, size: 136, col: '#FF4B4B' }],
+      stages: [[aw(1, 'Au'), 'PREGĂTIRILE'], [aw(4, 'Mașina') - .05, 'MAȘINA'], [aw(7, 'Înainte') - .05, 'VERIFICAREA'], [aw(10, 'Dacă') - .05, 'PLANUL']],
+      tags: { 6: { greu: 'r', putere: 'r' }, 7: { verificate: 'g' }, 9: { verificare: 'g' }, 10: { reparatie: 'r', reorganiza: 'g' } },
+      items: [ { k: 'list', t0: aw(1, 'Au') - .05, t1: stop(aw(2, 'Ai'), .2), top: 860, ico: 'wrench', title: 'BIFATE', w: 560,
+          rows: [[aw(1, 'parcare') - .04, 'PARCARE'], [aw(1, 'ciubăr') - .04, 'CIUBĂR'], [aw(1, 'grătar') - .04, 'GRĂTAR'], [aw(2, 'șampanie') - .04, 'ȘAMPANIE'], [aw(2, 'bere') - .04, 'BERE']] },
+        KIN(aw(4, 'Mașina'), 'MAȘINA?', { size: 220, y: 1250, dur: 1.2 }),
+        { k: 'list', t0: aw(5, 'Cazarea') - .05, t1: ew(5, 'gata') + .05, top: 1005, ico: 'wrench', title: 'GATA DE DRUM', w: 600,
+          rows: [[aw(5, 'plătită') - .04, 'CAZAREA PLĂTITĂ'], [aw(5, 'făcut') - .04, 'TRASEUL FĂCUT'], [aw(5, 'bagajele') - .04, 'BAGAJELE']] },
+        { k: 'file', t0: prevCut(aw(6, 'mașina')) + .12, t1: stop(aw(6, 'mașina')), top: 800, ecg: 'crit', rows: [[prevCut(aw(6, 'mașina')) + .25, 'PACIENT', 'MAȘINA TA', '', 'automobile'],
+          [aw(6, 'greu') - .04, 'SIMPTOM', 'PORNEȘTE GREU', 'r', 'warning'], [aw(6, 'putere') - .04, 'SIMPTOM', 'PIERDE PUTERE', 'r', 'warning']] },
+        { k: 'list', t0: prevCut(aw(8, 'când')) + .1, t1: stop(aw(9, 'apoi')), top: 1005, ico: 'wrench', title: 'CE AI DE FĂCUT', w: 600,
+          rows: [[aw(8, 'când') - .04, 'NOTEAZĂ CÂND APAR'], [aw(8, 'observi') - .04, 'CE OBSERVI'], [aw(9, 'verificare') - .04, 'O VERIFICARE']] } ] };
