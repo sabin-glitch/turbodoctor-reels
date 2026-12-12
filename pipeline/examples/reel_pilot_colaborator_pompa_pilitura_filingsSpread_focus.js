@@ -1,4 +1,4 @@
-// v2 – PILOT (12.12.2026, trimis lui Sabin spre aprobare, încă neaprobat): clip filmat și montat de un colaborator, „22 · Injecție · Ai schimbat pompa. Pilitura a rămas” (prezentator în cadru tot timpul, 25 fps).
+// v2 – PILOT (12.12.2026, aprobat de Sabin pe 12.12.2026): clip filmat și montat de un colaborator, „22 · Injecție · Ai schimbat pompa. Pilitura a rămas” (prezentator în cadru tot timpul, 25 fps).
 // Sursa: montajul lui, curățat cu tools/pilot_colaborator/clean22.py (subtitrările lui arse scoase prin inpainting, pictograma rotundă scoasă cu o placă curată
 // din același cadru, flash-ul galben dintre cadre înlocuit cu stop-cadru, cardul lui de final tăiat). Nimic mutat, nimic repetat: cadrele rulează în ordinea lor.
 // Capul lui stă sus în cadru (y 270–770), deci grafica merge pe piept (y 775–1330), sub față, iar subtitrările coboară cu 22 px (capTop 1312), ca să nu atingă panourile.
