@@ -851,7 +851,7 @@ function itemCues() {
     if (o.k === 'band') o.ph.slice(1).forEach(p => sfx(p[0] + .12, 'tick2', .35));
     if (o.k === 'stamp') { sfx(o.t, 'stamp', .8); sfx(o.t, 'impact', .45); }
     if (o.k === 'kin') { sfx(o.t - .02, 'impact', .7); sfx(o.t, 'glitch', .35); }
-    if (o.k === 'boom') { if (o.riser !== false) sfx(o.t - .62, 'rise', o.rg ?? .6); sfx(o.t - .03, 'boom', o.bg ?? 1); sfx(o.t, 'crack', o.cg ?? .55); sfx(o.t + .01, 'glitch', .35);
+    if (o.k === 'boom') { if (o.riser !== false) sfx(o.t - .62, 'rise', o.rg ?? .6); sfx(o.t - .03, 'boom', o.bg ?? 1); sfx(o.t, 'crack', o.cg ?? .55); sfx(o.t + .01, 'glitch', o.gg ?? .35);   // gg (12.12.2026): titlu pus pe un cuvânt rostit -> cg: 0, gg: 0 lasă doar bubuitura joasă
       if (o.cut) { sfx(o.cut[0] - .06, 'slash', 1); sfx(o.cut[0], 'crack', .4); } }
     if (o.k === 'cut') { sfx(o.t0 - .04, 'whoosh', .45); sfx(o.t0 + .06, 'pop', .5); sfx(o.cutAt - .07, 'slash', .95); sfx(o.cutAt, 'crack', .4);
       o.name.slice(1).forEach(n => sfx(n[0], 'tick2', .45)); (o.sub || []).forEach(n => sfx(n[0], 'type', .4));

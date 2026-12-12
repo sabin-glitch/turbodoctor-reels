@@ -218,7 +218,7 @@ for w in words:
             cold_words.append(dict(text=w["text"], os=round(max(0, os_), 3), oe=round(oe_, 3)))
 
 intro_words = [dict(text=w["text"], s=w["s"], e=w["e"], os=w["s"], oe=w["e"], win=-1, ph=w["ph"]) for w in INTRO["words"]] if INTRO else []
-tl = dict(fps=30, width=1080, height=1920, total=round(total, 3), story_out0=round(story_out0, 3),
+tl = dict(fps=int(_V2.get("fps", 30)), width=1080, height=1920, total=round(total, 3), story_out0=round(story_out0, 3),
           story_end=round(story_end, 3), end_card=END_CARD, segments=segments, words=intro_words + words,
           cold_words=cold_words)
 if INTRO: tl["intro"] = dict(dur=INTRO["dur"], vo_dur=INTRO["vo_dur"], bg_src=INTRO["bg_src"], phrases=INTRO["phrases"])

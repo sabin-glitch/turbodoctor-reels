@@ -1565,7 +1565,7 @@ window.SCHEM = (() => {
   // 47) filingsSpread: the whole fuel system (tank + low-pressure pump, filter, HP pump, rail + regulator, injectors);
   // states: ok | pump (the HP pump makes filings) | rail | inj | hp (the whole HP system comes off) | reg (regulator: destroyed or saved?) |
   //         lp (filings in the low-pressure side too) | hpnew (HP reconditioned, LP not cleaned) | again (filings from the tank destroy it again) | clean
-  function filingsSpread(tl, ph, pt, P) {
+  function filingsSpread(tl, ph, pt, P, tA) {
     const st = stOf(ph, P, 'ok'); let s = '';
     const A = [[100, 292], [100, 214], [270, 214]], B = [[300, 140], [300, 104], [450, 104], [450, 172]], Cc = [[510, 172], [510, 72], [580, 72]], R = [[580, 72], [866, 72]];
     const pA = PL(A), pB = PL(B), pC = PL(Cc), pR = PL(R); const injX = [636, 706, 776, 846];
@@ -1645,6 +1645,18 @@ window.SCHEM = (() => {
       hp: ['SE DEMONTEAZĂ TOT SISTEMUL', C.red], reg: ['REGULATORUL: DE VERIFICAT', C.yel], lp: ['PILITURĂ ȘI ÎN JOASĂ PRESIUNE', C.red], hpnew: ['JOASĂ PRESIUNE NECURĂȚATĂ', C.org],
       again: [pt > 2.7 ? 'SISTEMUL, DISTRUS DIN NOU' : 'PILITURA PLEACĂ DIN REZERVOR', C.red], clean: ['TOT SISTEMUL CURĂȚAT', C.grn] }, P.heads || {})[st];
       if (H && !lpZ) s += tag(16, 22, H[0], H[1], 'start', 17); }
+    // focus (12.12.2026, pilot „Ai schimbat pompa. Pilitura a rămas”): P.focus = [[t, 'tank'|'pipes'|'filter'|'pump'|'rail'|'inj'|'all', dur?]] (absolute seconds):
+    // the part he names gets a pulsing yellow frame, so the list „rezervor, conducte, injectoare” lights up on his words
+    if (P.focus && tA != null) { let F = null; for (const q of P.focus) if (tA >= q[0] && tA < q[0] + (q[2] ?? .9)) F = q;
+      if (F) { const k = tA - F[0], pop = 1 + .16 * Math.exp(-k * 14), pu = f(.75 + .25 * Math.sin(k * 16));
+        const BX = { tank: [18, 242, 220, 184], filter: [256, 128, 88, 186], pump: [408, 160, 144, 190], rail: [570, 22, 344, 78], inj: [614, 84, 254, 162] };
+        const box = ([x, y, w, h]) => { const cx = x + w / 2, cy = y + h / 2, W = w * pop, Hh = h * pop;
+          return `<rect x="${f(cx - W / 2)}" y="${f(cy - Hh / 2)}" width="${f(W)}" height="${f(Hh)}" rx="18" fill="rgba(255,210,31,.14)" stroke="rgba(255,210,31,.35)" stroke-width="14"/>` +
+            `<rect x="${f(cx - W / 2)}" y="${f(cy - Hh / 2)}" width="${f(W)}" height="${f(Hh)}" rx="18" fill="none" stroke="${C.yel}" stroke-width="5" opacity="${pu}"/>`; };
+        const pipes = () => [A, B, Cc].map(pts => { const d = pts.map((p, i) => (i ? 'L' : 'M') + p[0] + ' ' + p[1]).join(' ');
+          return `<path d="${d}" fill="none" stroke="rgba(255,210,31,.4)" stroke-width="${f(30 * pop)}" stroke-linejoin="round" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${C.yel}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" opacity="${pu}"/>`; }).join('');
+        const keys = F[1] === 'all' ? ['tank', 'filter', 'pump', 'rail', 'inj', 'pipes'] : [F[1]];
+        keys.forEach(kk => { s += kk === 'pipes' ? pipes() : (BX[kk] ? box(BX[kk]) : ''); }); } }
     return s;
   }
 
