@@ -9,7 +9,7 @@ tl = json.load(open(f"{ROOT}/out/timeline.json")); SP = tl.get("speed", 1.0)
 cfg = json.load(open(f"{ROOT}/out/v2.json")) if os.path.exists(f"{ROOT}/out/v2.json") else {}
 src, sr = sf.read(f"{ROOT}/audio/src48.wav", dtype="float32"); assert sr == SR
 if src.ndim == 1: src = np.stack([src, src], 1)
-TOTAL = tl["total"]; n_total = int(round(round(TOTAL * 30) / 30 * SR))
+TOTAL = tl["total"]; n_total = int(round(round(TOTAL * tl.get("fps", 30)) / tl.get("fps", 30) * SR))
 S0, SEND, TEND = tl["story_out0"], tl["story_end"], tl.get("tip_end", tl["story_end"])
 IE = tl["intro"]["dur"] if tl.get("intro") else 0.0  # end of the synthetic intro hook (a cold open may follow it)
 rng = np.random.default_rng(7)
@@ -24,7 +24,13 @@ for s in tl["segments"]:
     o = int(round(s["out_a"] * SP * SR)); n = min(len(x), n1 - o)
     if n > 0: v1[o:o + n] += x[:n]
 sf.write(f"{ROOT}/audio/voice1x.wav", v1, SR, subtype="FLOAT")
-chain = (f"atempo={SP}," if abs(SP - 1) > 1e-3 else "") + ("highpass=f=75,lowpass=f=14500,afftdn=nr=10:nf=-30,equalizer=f=3200:t=q:w=1.2:g=2.5,equalizer=f=250:t=q:w=1:g=-1.5,"
+# out/v2.json "presence_db" (12.12.2026, montaj primit de la un colaborator, lavalieră cu blăniță prinsă pe piept): voce înfundată, zona 2-4 kHz
+# măsurată cu 32-34 dB sub zona 300-560 Hz -> clopot mai lat la 2,8 kHz, cu câștigul dat. Fără cheie, lanțul rămâne cel de până acum (+2,5 dB la 3,2 kHz).
+PRES = f"equalizer=f=2800:t=q:w=0.9:g={float(cfg['presence_db'])}" if cfg.get("presence_db") is not None else "equalizer=f=3200:t=q:w=1.2:g=2.5"
+# out/v2.json "denoise": false (12.12.2026, același pilot): la o filmare curată (lavalieră, zgomot de fond sub -55 dBFS) reducerea de zgomot nu are ce scoate
+# și mănâncă din consoanele slabe (Whisper pe „Arunci cu banii”, vocea singură: 3 din 7 ferestre corecte cu ea, 5 din 7 fără, 6 din 7 pe sursă). Fără cheie, rămâne pornită.
+DN = "" if cfg.get("denoise") is False else "afftdn=nr=10:nf=-30,"
+chain = (f"atempo={SP}," if abs(SP - 1) > 1e-3 else "") + ("highpass=f=75,lowpass=f=14500," + DN + PRES + ",equalizer=f=250:t=q:w=1:g=-1.5,"
          "acompressor=threshold=-21dB:ratio=3:attack=8:release=160:makeup=5dB,loudnorm=I=-15:TP=-2:LRA=9")
 subprocess.run(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", f"{ROOT}/audio/voice1x.wav", "-af", chain, "-ar", str(SR), "-c:a", "pcm_f32le", f"{ROOT}/audio/voice_proc.wav"], check=True)
 vp, _ = sf.read(f"{ROOT}/audio/voice_proc.wav", dtype="float32")

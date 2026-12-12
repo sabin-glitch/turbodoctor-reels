@@ -91,7 +91,7 @@ def main():
         if args.test:
             os.makedirs("preview", exist_ok=True)
             for tt in args.test.split(","):
-                n = int(round(float(tt) * 30))
+                n = int(round(float(tt) * json.load(open("out/timeline.json"))["fps"]))
                 pg.evaluate(f"window.renderFrame({n})")
                 r = cdp.send("Page.captureScreenshot", {"format": "jpeg", "quality": 90})
                 open(f"preview/t{float(tt):06.2f}.jpg", "wb").write(base64.b64decode(r["data"]))
@@ -99,10 +99,10 @@ def main():
         if args.full:
             n_total = json.load(open("out/frames_meta.json"))["n_out"]
             end = n_total if args.end < 0 else args.end
-            enc = subprocess.Popen(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "image2pipe", "-framerate", "30",
+            enc = subprocess.Popen(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "image2pipe", "-framerate", str(json.load(open("out/timeline.json"))["fps"]),
                                     "-c:v", "mjpeg", "-i", "-", "-c:v", "libx264", "-preset", "fast", "-crf", "19",
                                     "-maxrate", "11M", "-bufsize", "22M", "-profile:v", "high", "-pix_fmt", "yuv420p",
-                                    "-r", "30", "out/video_noaudio.mp4"], stdin=subprocess.PIPE)
+                                    "-r", str(json.load(open("out/timeline.json"))["fps"]), "out/video_noaudio.mp4"], stdin=subprocess.PIPE)
             t0 = time.time()
             for n in range(args.start, end):
                 pg.evaluate(f"window.renderFrame({n})")

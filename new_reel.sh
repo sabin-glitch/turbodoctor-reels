@@ -12,7 +12,8 @@ cp "$HERE/pipeline/map.json" "$R/out/map.json"; cp -r "$HERE"/assets/* "$R/asset
 # HDR phone clips (HLG/PQ) are tone-mapped to SDR BT.709 - a raw conversion looks pale and over-lit (rejected by Sabin, 24.10.2026)
 TRC=$(ffprobe -v error -select_streams v:0 -show_entries stream=color_transfer -of csv=p=0 "$SRC" | head -1); TRC=${TRC%%,*}  # side data adds a trailing comma
 case "$TRC" in arib-std-b67|smpte2084) TM="zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=tonemap=hable:desat=0,zscale=t=bt709:m=bt709:r=tv,format=yuv420p," ;; *) TM="" ;; esac
-ffmpeg -hide_banner -loglevel error -y -i "$SRC" -vf "fps=30,${TM}format=yuv420p" -c:v libx264 -preset veryfast -crf 10 -pix_fmt yuv420p -c:a aac -b:a 256k "$R/src/cfr.mp4"
+# TD_FPS=25 pentru clipuri livrate la 25 fps (montaje primite de la colaboratori): se păstrează cadrele lor, fără dublări; apoi "fps": 25 în out/v2.json
+ffmpeg -hide_banner -loglevel error -y -i "$SRC" -vf "fps=${TD_FPS:-30},${TM}format=yuv420p" -c:v libx264 -preset veryfast -crf 10 -pix_fmt yuv420p -c:a aac -b:a 256k "$R/src/cfr.mp4"
 ffmpeg -hide_banner -loglevel error -y -i "$R/src/cfr.mp4" -vn -ac 1 -ar 16000 "$R/audio/voice16k.wav"
 ffmpeg -hide_banner -loglevel error -y -i "$R/src/cfr.mp4" -vn -ac 1 -ar 48000 "$R/audio/src48.wav"
 python3 "$R/contact.py" "$R/src/cfr.mp4" "$R/frames/contact.jpg" 3
