@@ -1,5 +1,5 @@
     const HE = upto(aw(1, 'pe'), 1.3), M = aw(1, 'Piesele') - .08;
-    return { tag: 'ÎNAINTE DE SĂRBĂTORI · PIESELE', hookEnd: HE,
+    return { stk: 'hourglass', tag: 'ÎNAINTE DE SĂRBĂTORI · PIESELE', hookEnd: HE,
       hook: [{ t: .06, end: M, txt: 'CADOURILE:', y: 1120, size: 118, sparks: true }, { t: aw(0, 'din') - .03, end: M, txt: 'DIN NOIEMBRIE', y: 1250, size: 118, col: '#4ADE80' },
         { t: aw(1, 'Piesele') - .03, end: HE, txt: 'PIESELE:', y: 1120, size: 118 }, { t: aw(1, 'pe') - .03, end: HE, txt: 'PE 23 DECEMBRIE?', y: 1280, size: 118, col: '#FF4B4B', big: true }],
       stages: [[HE + .3, 'PIESELE'], [aw(4, 'Toate') - .05, 'TIMPUL'], [aw(6, 'Termenul') - .05, 'TERMENUL']],

@@ -1,5 +1,5 @@
     const M = aw(0, 'dar') - .06, HE = upto(aw(0, 'măsurat'), 1.7);
-    return { tag: 'ANALIZĂ TEHNICĂ · REPARAȚIA DE MOTOR', hookEnd: HE,
+    return { stk: 'magnifying_glass_tilted_left', tag: 'ANALIZĂ TEHNICĂ · REPARAȚIA DE MOTOR', hookEnd: HE,
       hook: [{ t: .06, end: M, txt: 'PIESE NOI', y: 1120, size: 140, col: GRN, sparks: true }, { t: aw(0, 'pe') - .03, end: M, txt: 'PE MOTOR', y: 1260, size: 118 },
         { t: aw(0, 'măsurat') - .03, end: HE, txt: 'DAR AI MĂSURAT?', y: 1200, size: 124, col: RED, big: true }],
       stages: [[aw(0, 'La') - .05, 'MĂSURĂTORILE'], [aw(1, 'De') - .05, 'EXEMPLUL'], [aw(3, 'Măsurătorile') - .05, 'DECIZIA']],

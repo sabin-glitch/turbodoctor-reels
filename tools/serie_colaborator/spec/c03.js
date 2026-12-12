@@ -1,5 +1,5 @@
     const HE = upto(aw(0, 'tot'), 1.3), M = aw(0, 'zgomotul') - .08;
-    return { tag: 'LISTA DE CRĂCIUN · ZGOMOTUL DE MOTOR', hookEnd: HE,
+    return { stk: 'package', tag: 'LISTA DE CRĂCIUN · ZGOMOTUL DE MOTOR', hookEnd: HE,
       hook: [{ t: .06, end: M, txt: 'COZONAC', y: 1085, size: 112, sparks: true }, { t: aw(0, 'cadouri') - .03, end: M, txt: 'CADOURI', y: 1195, size: 112 }, { t: aw(0, 'portocale') - .03, end: M, txt: 'PORTOCALE', y: 1305, size: 112 },
         { t: aw(0, 'zgomotul') - .03, end: HE, txt: 'ZGOMOTUL DE MOTOR', y: 1120, size: 100, col: '#FF4B4B', big: true }, { t: aw(0, 'tot') - .03, end: HE, txt: 'TOT PE LISTĂ?', y: 1260, size: 118, col: '#FFD21F' }],
       stages: [[HE + .3, 'LISTA'], [aw(2, 'Ocupă-te') - .05, 'SIMPTOMELE'], [aw(3, 'Trece') - .05, 'PE LISTĂ']],

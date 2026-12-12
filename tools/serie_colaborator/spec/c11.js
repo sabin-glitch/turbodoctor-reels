@@ -1,5 +1,5 @@
     const HE = upto(aw(0, 'Mai'), 1.6);
-    return { tag: 'ANALIZĂ TEHNICĂ · PRESIUNEA ULEIULUI', hookEnd: HE,
+    return { stk: 'police_light', tag: 'ANALIZĂ TEHNICĂ · PRESIUNEA ULEIULUI', hookEnd: HE,
       hook: [{ t: .06, end: aw(0, 'Mai') - .06, txt: 'MARTORUL DE ULEI', y: 1120, size: 112, col: RED, sparks: true }, { t: aw(0, 'presiune') - .03, end: aw(0, 'Mai') - .06, txt: 'S-A APRINS?', y: 1250, size: 128 }],
       booms: [{ t: aw(0, 'Mai') - .03, end: HE, txt: '„MAI MERG PUȚIN”', y: 1120, size: 104 }, { t: aw(0, 'costa') - .03, end: HE, txt: 'COSTĂ MULT!', y: 1270, size: 150, col: RED, big: true }],
       stages: [[HE + .3, 'OPREȘTE'], [aw(2, 'Chiar') - .05, 'PRESIUNEA'], [aw(3, 'Contactează') - .05, 'PLATFORMA']],

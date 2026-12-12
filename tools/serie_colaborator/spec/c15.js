@@ -1,5 +1,5 @@
     const HE = upto(aw(0, 'turbina'), 1.0), B = upto(aw(1, 'Furtunurile'), 1.7);
-    return { tag: 'ANALIZĂ TEHNICĂ · TURBINA ACUZATĂ PE NEDREPT', hookEnd: HE,
+    return { stk: 'svc_turbo', tag: 'ANALIZĂ TEHNICĂ · TURBINA ACUZATĂ PE NEDREPT', hookEnd: HE,
       hook: [{ t: .06, end: HE, txt: 'NU MAI TRAGE', y: 1085, size: 124, sparks: true }, { t: aw(0, 'toată') - .03, end: HE, txt: 'TOȚI ACUZĂ', y: 1205, size: 110 },
         { t: aw(0, 'turbina') - .03, end: HE, txt: 'TURBINA!', y: 1350, size: 180, col: RED, big: true }],
       booms: [{ t: aw(1, 'Furtunurile') - .03, end: B, txt: 'FURTUNURILE?', y: 1200, size: 140, col: YEL, big: true }],

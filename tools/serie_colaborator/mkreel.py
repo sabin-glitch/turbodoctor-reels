@@ -11,11 +11,18 @@ if "--only-js" not in sys.argv:
         r = subprocess.run(c, capture_output=True, text=True)
         if r.returncode: print(c, r.stdout[-800:], r.stderr[-1500:]); sys.exit(1)
 tl = json.load(open("out/timeline.json")); cfg = json.load(open(f"{W}/cfg/v{N}.json")); words = tl["words"]; SEND = tl["story_end"]
+# deleak.py rebuilt the frames under each light leak (12.12.2026: no more stop-cadre); the real cut inside a leak is the one it found
+DJ = f"{W}/clean3/v{N}_noaudio.mp4.json" if os.path.exists(f"{W}/clean3/v{N}_noaudio.mp4.json") else f"{W}/clean2/v{N}_noaudio.mp4.json"; KIN = json.load(open(DJ))["cuts_in_leaks"] if os.path.exists(DJ) else None
 cuts = []
 for c in cfg["cuts"]:
-    lk = [l for l in cfg["leaks"] if l[0] <= c <= l[1] + 1]
+    lk = [i for i, l in enumerate(cfg["leaks"]) if l[0] <= c <= l[1] + 1]
     if lk:
-        a, b, cc = lk[0]; ins = [x for x in cfg["cuts"] if a <= x <= b + 1]; c = ins[len(ins) // 2] if len(ins) > 1 else ins[0]
+        a, b, cc = cfg["leaks"][lk[0]]
+        if KIN is not None:
+            c = KIN[lk[0]]
+            if c is None: continue
+        else:
+            ins = [x for x in cfg["cuts"] if a <= x <= b + 1]; c = ins[len(ins) // 2] if len(ins) > 1 else ins[0]
     if c < cfg["end"] - 3 and c / 25 not in cuts: cuts.append(c / 25)
 cuts = sorted(set(cuts))
 hide = []   # last word of the previous sentence must not blink one frame on the new shot

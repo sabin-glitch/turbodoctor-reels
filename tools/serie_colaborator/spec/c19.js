@@ -1,5 +1,5 @@
     const M = aw(1, 'dar') - .06, HE = upto(aw(1, 'funcționează'), 1.4);
-    return { tag: 'ANALIZĂ TEHNICĂ · INJECTOR CURĂȚAT', hookEnd: HE,
+    return { stk: 'sparkles', tag: 'ANALIZĂ TEHNICĂ · INJECTOR CURĂȚAT', hookEnd: HE,
       hook: [{ t: .06, end: M, txt: 'INJECTOR CURAT', y: 1120, size: 118, col: GRN, sparks: true }, { t: aw(0, 'arată') - .03, end: M, txt: 'ARATĂ BINE', y: 1250, size: 118 },
         { t: aw(1, 'funcționează') - .03, end: HE, txt: 'DAR FUNCȚIONEAZĂ?', y: 1200, size: 108, col: RED, big: true }],
       stages: [[aw(2, 'Curățarea') - .05, 'CURĂȚAREA'], [aw(3, 'Testarea') - .05, 'TESTAREA'], [aw(4, 'După') - .05, 'REPARAȚIA'], [aw(6, 'Aspectul') - .05, 'CONCLUZIA']],

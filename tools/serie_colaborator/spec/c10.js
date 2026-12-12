@@ -1,5 +1,5 @@
     const M = aw(0, 'deci') - .06, HE = upto(aw(0, 'motorul'), 1.1);
-    return { tag: 'ANALIZĂ TEHNICĂ · TESTERUL', hookEnd: HE,
+    return { stk: 'thinking_face', tag: 'ANALIZĂ TEHNICĂ · TESTERUL', hookEnd: HE,
       hook: [{ t: .06, end: M, txt: 'NICIO EROARE', y: 1120, size: 118, sparks: true }, { t: aw(0, 'tester') - .03, end: M, txt: 'PE TESTER', y: 1250, size: 118, col: GRN },
         { t: aw(0, 'motorul') - .03, end: HE, txt: 'MOTOR PERFECT?', y: 1200, size: 128, col: RED, big: true }],
       stages: [[aw(1, 'Citirea') - .05, 'TESTERUL'], [aw(2, 'Când') - .05, 'VERIFICĂRILE'], [aw(4, 'Un') - .05, 'MĂSURĂTORILE'], [aw(5, 'Dacă') - .05, 'SIMPTOMELE']],

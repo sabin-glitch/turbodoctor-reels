@@ -1,5 +1,5 @@
     const HE = upto(aw(0, 'nu'), 1.3);
-    return { tag: 'DE CRĂCIUN · MARTORI ÎN BORD', hookEnd: HE,
+    return { stk: 'warning', tag: 'DE CRĂCIUN · MARTORI ÎN BORD', hookEnd: HE,
       hook: [{ t: .06, end: HE, txt: 'BECURILE DE CRĂCIUN', y: 1085, size: 96, sparks: true }, { t: aw(0, 'brad') - .03, end: HE, txt: 'ÎN BRAD,', y: 1200, size: 118, col: '#4ADE80' },
         { t: aw(0, 'nu') - .03, end: HE, txt: 'NU ÎN BORD!', y: 1335, size: 150, col: '#FF4B4B', big: true }],
       stages: [[HE + .3, 'MARTORUL'], [aw(3, 'Urmează') - .05, 'VERIFICAREA'], [aw(5, 'Contactează') - .05, 'AVERTIZAREA']],

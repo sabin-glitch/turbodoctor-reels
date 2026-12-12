@@ -67,6 +67,9 @@ for B in CFG["badges"]:
     A0, B0 = B["a"] - 2, B["b"] + 4; rA, rB = A0 - 2, B0 + 2
     if not same_shot(rA, A0 + 2): rA = None
     if rB >= N_END or not same_shot(B0 - 2, rB): rB = None
+    # never take the clean plate from a light-leak frame (or the first frame after it): it carries the warm tint (red disk on v05, 12.12.2026)
+    if rA is not None and any(la <= rA <= lb + 2 for la, lb, _ in CFG["leaks"]): rA = None
+    if rB is not None and any(la - 1 <= rB <= lb + 2 for la, lb, _ in CFG["leaks"]): rB = None
     assert rA is not None or rB is not None, "badge without a clean frame in its shot"
     cx, cy, R = B["cx"], B["cy"], 136; left = cx < 540
     RX0, RX1 = (0, 420) if left else (660, 1080); RY0, RY1 = max(0, cy - 270), cy + 290

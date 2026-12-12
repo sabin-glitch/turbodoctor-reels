@@ -1,5 +1,5 @@
     const HE = upto(aw(0, 'am'), 1.2);
-    return { tag: 'ANALIZĂ TEHNICĂ · REPAR SAU SCHIMB MOTORUL?', hookEnd: HE,
+    return { stk: 'svc_motor', tag: 'ANALIZĂ TEHNICĂ · REPAR SAU SCHIMB MOTORUL?', hookEnd: HE,
       hook: [{ t: .06, end: HE, txt: 'MOTOR DIN', y: 1100, size: 118, sparks: true }, { t: aw(0, 'dezmembrări') - .03, end: HE, txt: 'DEZMEMBRĂRI', y: 1225, size: 128, col: YEL },
         { t: aw(0, 'am') - .03, end: HE, txt: 'ȘI AM SCĂPAT?', y: 1360, size: 128, col: RED, big: true }],
       stages: [[aw(1, 'Bun') - .05, 'ÎNTREBAREA'], [aw(2, 'Înainte') - .05, 'COMPARAȚIA'], [aw(5, 'Un') - .05, 'COSTUL'], [aw(7, 'Alegerea') - .05, 'ALEGEREA']],

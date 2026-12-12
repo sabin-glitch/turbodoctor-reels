@@ -1,5 +1,5 @@
     const HE = upto(aw(1, 'alt'), 1.2), M = aw(1, 'S-ar') - .08;
-    return { tag: 'ÎNAINTE DE PLECARE · DOAR O DIAGNOZĂ?', hookEnd: HE,
+    return { stk: 'snowflake', tag: 'ÎNAINTE DE PLECARE · DOAR O DIAGNOZĂ?', hookEnd: HE,
       hook: [{ t: .06, end: M, txt: 'DOAR O DIAGNOZĂ', y: 1120, size: 112, sparks: true }, { t: aw(0, 'plec') - .03, end: M, txt: 'ȘI PLEC LA MUNTE', y: 1250, size: 104, col: '#FFD21F' },
         { t: aw(1, 'alt') - .03, end: HE, txt: 'ALT PLAN?', y: 1200, size: 190, col: '#FF4B4B', big: true }],
       stages: [[HE + .3, 'DIAGNOZA'], [aw(3, 'Dacă') - .05, 'REPARAȚIA'], [aw(5, 'De') - .05, 'RISCUL'], [aw(6, 'Verificarea') - .05, 'SOLUȚIA']],

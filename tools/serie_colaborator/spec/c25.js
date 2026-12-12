@@ -1,5 +1,5 @@
     const M = aw(1, 'Oprești') - .06, B = upto(aw(1, 'dai'), 1.6);
-    return { tag: 'ANALIZĂ TEHNICĂ · PORNIRE GREA LA CALD', hookEnd: M,
+    return { stk: 'fire', tag: 'ANALIZĂ TEHNICĂ · PORNIRE GREA LA CALD', hookEnd: M,
       hook: [{ t: .06, end: M, txt: 'DIMINEAȚA', y: 1120, size: 118, sparks: true }, { t: aw(0, 'pornește') - .03, end: M, txt: 'PORNEȘTE', y: 1265, size: 150, col: GRN }],
       booms: [{ t: aw(1, 'apoi') - .03, end: B, txt: 'LA CALD:', y: 1120, size: 118 }, { t: aw(1, 'dai') - .03, end: B, txt: 'DAI LA AUTOMAT', y: 1265, size: 108, col: RED, big: true }],
       stages: [[aw(2, 'La') - .05, 'CAUZELE'], [aw(3, 'Pe') - .05, 'INJECȚIA'], [aw(6, 'Contează') - .05, 'MĂSURĂTORILE'], [aw(8, 'La') - .05, 'VERIFICAREA']],

@@ -1,5 +1,5 @@
     const HE = nextCut(aw(0, 'motorul')) - .02;
-    return {
+    return { stk: 'calendar',
       tag: 'ÎNAINTE DE SĂRBĂTORI · MOTORUL BATE',
       hook: [
         { t: .06, end: aw(0, 'Pe', 1) - .1, txt: 'PE 24 DECEMBRIE', y: 1120, size: 118, sparks: true },

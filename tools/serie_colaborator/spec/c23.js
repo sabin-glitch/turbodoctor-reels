@@ -1,5 +1,5 @@
     const M = aw(1, 'Serios') - .06, HE = upto(aw(1, 'Serios'), 1.0);
-    return { tag: 'ANALIZĂ TEHNICĂ · ULEIUL CREȘTE PE JOJĂ', hookEnd: HE,
+    return { stk: 'oil_drum', tag: 'ANALIZĂ TEHNICĂ · ULEIUL CREȘTE PE JOJĂ', hookEnd: HE,
       hook: [{ t: .06, end: M, txt: '„MAȘINA MEA', y: 1120, size: 112, sparks: true }, { t: aw(0, 'produce') - .03, end: M, txt: 'PRODUCE ULEI”', y: 1250, size: 120, col: YEL },
         { t: aw(1, 'Serios') - .03, end: HE, txt: 'SERIOS?', y: 1200, size: 200, col: RED, big: true }],
       stages: [[aw(2, 'Ieri') - .05, 'SIMPTOMUL'], [aw(4, 'Mai') - .05, 'MĂSURAREA'], [aw(5, 'Dacă') - .05, 'CAUZA']],

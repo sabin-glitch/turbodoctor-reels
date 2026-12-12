@@ -1,5 +1,5 @@
     const M = aw(0, 'ca') - .06, HE = upto(aw(0, 'ca'), 1.6);
-    return { tag: 'ANALIZĂ TEHNICĂ · MOTOR RECE', hookEnd: HE,
+    return { stk: 'snowflake', tag: 'ANALIZĂ TEHNICĂ · MOTOR RECE', hookEnd: HE,
       hook: [{ t: .06, end: M, txt: 'MOTOR RECE', y: 1120, size: 130, col: '#62D8FF', sparks: true }, { t: aw(0, 'Îi') - .03, end: M, txt: '„ÎI DAU A PATRA”', y: 1255, size: 100 },
         { t: aw(0, 'ca') - .03, end: HE, txt: 'SĂ NU URCE ÎN TURE?', y: 1200, size: 92, col: RED, big: true }],
       stages: [[aw(1, 'Turația') - .05, 'MITUL'], [aw(2, 'Când') - .05, 'EFORTUL'], [aw(3, 'Cu') - .05, 'CORECT'], [aw(5, 'Motorul') - .05, 'SIMPTOMELE']],

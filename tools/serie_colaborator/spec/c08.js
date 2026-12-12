@@ -1,5 +1,5 @@
     const M = aw(1, 'Au') - .08, B = upto(aw(3, 'sărit'), 2.0);
-    return { tag: 'ÎNAINTE DE DRUM · MAȘINA?', hookEnd: M,
+    return { stk: 'svc_injector', tag: 'ÎNAINTE DE DRUM · MAȘINA?', hookEnd: M,
       hook: [{ t: .06, end: M, txt: 'REZERVAREA:', y: 1120, size: 118, sparks: true }, { t: aw(0, 'de') - .03, end: M, txt: 'VERIFICATĂ DE 3 ORI', y: 1250, size: 96, col: '#4ADE80' }],
       booms: [{ t: aw(3, 'sărit') - .03, end: B, txt: 'A SĂRIT', y: 1120, size: 150, col: '#FF4B4B', big: true }, { t: aw(3, 'un') - .03, end: B, txt: 'UN INJECTOR!', y: 1290, size: 136, col: '#FF4B4B' }],
       stages: [[aw(1, 'Au'), 'PREGĂTIRILE'], [aw(4, 'Mașina') - .05, 'MAȘINA'], [aw(7, 'Înainte') - .05, 'VERIFICAREA'], [aw(10, 'Dacă') - .05, 'PLANUL']],

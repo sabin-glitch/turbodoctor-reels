@@ -1,5 +1,5 @@
     const M = aw(1, 'Mașina') - .06, M2 = aw(2, 'Lasă') - .06, B = upto(aw(2, 'Până'), 1.8);
-    return { tag: 'DE SĂRBĂTORI · DRUMUL DE ÎNTOARCERE', hookEnd: M2,
+    return { stk: 'automobile', tag: 'DE SĂRBĂTORI · DRUMUL DE ÎNTOARCERE', hookEnd: M2,
       hook: [{ t: .06, end: M, txt: 'AI AJUNS LA AI TĂI', y: 1150, size: 100, col: GRN, sparks: true }, { t: aw(1, 'Mașina') - .03, end: M2, txt: 'MAȘINA FACE FIGURI', y: 1200, size: 100, col: RED, big: true }],
       booms: [{ t: aw(2, 'Până') - .03, end: B, txt: '„PÂNĂ DE SĂRBĂTORI', y: 1120, size: 92 }, { t: aw(2, 'o') - .03, end: B, txt: 'O REZOLV”', y: 1255, size: 130, col: YEL }],
       stages: [[aw(3, 'Dacă') - .05, 'VACANȚA'], [aw(4, 'Nu') - .05, 'LOCAȚIILE'], [aw(5, 'Contactează') - .05, 'DISPONIBILITATEA']],

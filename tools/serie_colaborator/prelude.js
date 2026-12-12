@@ -30,11 +30,14 @@ __BODY__
     const c = CUTS.find(c => Math.abs(c - h[1]) < .1); if (c != null) h = [h[0], c + .08];     // ascuns până după tăietură, altfel subtitrarea clipește un cadru
     if (merged.length && h[0] <= merged[merged.length - 1][1] + .25) merged[merged.length - 1][1] = Math.max(merged[merged.length - 1][1], h[1]); else merged.push(h.slice()); });
   const items = (S.items || []).map(o => (o.k === 'schem' && o.top == null) ? Object.assign({ top: PT }, o) : o);
+  // hook sticker (12.12.2026): the topic as an emoji, top right, from the first frame of the hook (visible without sound, clear of the face)
+  const HEND = (S.hookEnd ?? (S.hook && S.hook.length ? S.hook[0].end : 2));
+  const STK = S.stk ? [{ k: 'stk', ico: S.stk, t0: .06, t1: Math.min(HEND, nextCut(.1)) - .12, x: S.stkX ?? 905, y: S.stkY ?? 330, size: S.stkSize ?? 150, rot: 10 }] : [];
   return {
     capTop: S.capTop ?? 1312, hideCap: merged, tags: S.tags || {},
     hook: { tag: S.tag, end: (S.hookEnd ?? (S.hook && S.hook.length ? S.hook[0].end : 2)) - .04 },
     stages: S.stages || [],
-    items: [...HB.items, ...XB.items, ...items],
+    items: [...HB.items, ...XB.items, ...STK, ...items],
     fx: [...HB.fx, ...XB.fx, ...kins.map(o => ({ k: 'punch', t: o.t + .02, a: .07, sh: 10 })), ...(S.fx || [])],
     sfx: S.sfx || [], bursts: [...HB.bursts, ...XB.bursts],
   };

@@ -1,5 +1,5 @@
     const HE = upto(aw(0, 'dimineața'), 1.3);
-    return { tag: 'ANALIZĂ TEHNICĂ · ZGOMOT LA RECE', hookEnd: HE,
+    return { stk: 'cold_face', tag: 'ANALIZĂ TEHNICĂ · ZGOMOT LA RECE', hookEnd: HE,
       hook: [{ t: .06, end: HE, txt: 'SE AUDE DOAR', y: 1120, size: 118, sparks: true }, { t: aw(0, 'dimineața') - .03, end: HE, txt: 'DIMINEAȚA', y: 1270, size: 160, col: RED, big: true }],
       stages: [[aw(1, 'Acum') - .05, 'SEZONUL RECE'], [aw(2, 'Dacă') - .05, 'DIAGNOSTICUL'], [aw(3, 'Uneori') - .05, 'ASCULTAREA'], [aw(5, 'Programează') - .05, 'CONSTATAREA']],
       tags: { 1: { rece: 'c', sunete: 'r' }, 2: { zgomot: 'r', greu: 'r' }, 3: { rece: 'c' }, 4: { nu: 'r', suficienta: 'r' }, 5: { constatare: 'g', rece: 'c' } },
