@@ -542,7 +542,7 @@ window.SCHEM = (() => {
       return `<path d="${d}" fill="none" stroke="${C.cy}" stroke-width="${w + 8}" stroke-linejoin="round" stroke-linecap="round" opacity=".9"/><path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`; };
     const A = [[105, 300], [105, 236], [258, 236]], B = [[300, 132], [300, 96], [392, 96], [392, 252], [428, 252]], Cc = [[492, 176], [492, 68], [572, 68]], R = [[572, 68], [866, 68]];
     const injX = [622, 694, 766, 838];
-    const clog = ph === 0 ? 0 : ph === 1 ? eo(pt / 1.4) : 1; const pumpBad = ph >= 3; const shav = ph >= 3; const injBad = ph >= 4;
+    const clog = ph === 0 ? 0 : ph === 1 ? eo(pt / 1.4) : 1; const pumpBad = ph >= 3; const shav = ph >= 3 && !P.noShav; const injBad = ph >= 4;   // P.noShav: the speaker didn't mention shavings
     // tank
     s += `<rect x="30" y="300" width="150" height="104" rx="14" fill="${C.body}" stroke="${C.cy}" stroke-width="5"/><rect x="36" y="350" width="138" height="48" rx="9" fill="${C.oil}" opacity=".55"/>`;
     s += T(105, 428, 'REZERVOR', { s: 16, c: C.dim, a: 'middle' });
@@ -583,7 +583,8 @@ window.SCHEM = (() => {
       s += `<path d="M ${f(x)} ${f(y - 9)} L ${f(x + 7)} ${f(y + 6)} L ${f(x - 7)} ${f(y + 6)} Z" fill="#E8EEF4" stroke="${C.red}" stroke-width="2" transform="rotate(${f(k * 540)} ${f(x)} ${f(y)})"/>`; }
     // headline tag per step
     const H = [['FILTRUL REȚINE IMPURITĂȚILE', C.grn], ['FILTRU ÎMBÂCSIT, NESCHIMBAT LA TIMP', C.org], ['IMPURITĂȚILE TREC SPRE POMPĂ', C.red], ['POMPA SE UZEAZĂ: APARE PILITURA', C.red], ['PILITURĂ ÎN RAMPĂ ȘI INJECTOARE', C.red]][Math.min(ph, 4)];
-    s += tag(250, 34, H[0], H[1], 'middle', 18);
+    const HP = P.heads && P.heads[Math.min(ph, 4)];   // P.heads: {phase: 'TEXT'} – the headline from what the speaker says
+    s += tag(250, 34, HP || H[0], H[1], 'middle', 18);
     return s;
   }
 
@@ -1345,9 +1346,9 @@ window.SCHEM = (() => {
     // scan beam (phase 1)
     if (ph === 1 && pt < SW + .3) { const x = cl(sweepX, 20, 894), op = pt < SW ? 1 : 1 - (pt - SW) / .3;
       s += `<rect x="${f(x - 26)}" y="${CY - 70}" width="52" height="140" fill="${C.cy}" opacity="${f(.18 * op)}"/><line x1="${f(x)}" y1="${CY - 72}" x2="${f(x)}" y2="${CY + 72}" stroke="${C.cy}" stroke-width="5" opacity="${f(op)}"/>`;
-      s += tag(457, 160, 'DIAGNOZĂ: VERIFICĂM FIECARE CAUZĂ', C.cy, 'middle', 16, op); }
-    if (ph >= 2) s += tag(457, 160, 'CAUZA GĂSITĂ → REPARAȚIE CU SUCCES', C.grn, 'middle', 16, cl(pt / .3));
-    if (ph === 0) s += tag(457, 160, 'EROAREA POATE VENI DIN MAI MULTE LOCURI', C.red, 'middle', 16, cl(pt / .3));
+      s += tag(457, 160, P.l1 || 'DIAGNOZĂ: VERIFICĂM FIECARE CAUZĂ', C.cy, 'middle', 16, op); }
+    if (ph >= 2) s += tag(457, 160, P.l2 || 'CAUZA GĂSITĂ → REPARAȚIE CU SUCCES', C.grn, 'middle', 16, cl(pt / .3));   // P.l0/l1/l2: the three captions, from what the speaker says
+    if (ph === 0) s += tag(457, 160, P.l0 || 'EROAREA POATE VENI DIN MAI MULTE LOCURI', C.red, 'middle', 16, cl(pt / .3));
     return s;
   }
 
