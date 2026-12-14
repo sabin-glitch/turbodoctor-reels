@@ -1,7 +1,8 @@
 name: publica-biblioteca
-# Publică un videoclip explicativ direct în Biblioteca aplicației consilierilor (videoclipuri-turbodoctor.vercel.app).
-# Videoclipul vine de pe branch-ul `media` (linkul dat de publish_media.sh). Cheia Supabase stă doar în secretul
-# SUPABASE_SERVICE_ROLE_KEY al repo-ului; Claude nu o vede. Pornire: vezi skill/INSTRUCTIUNI.md, secțiunea 7.
+# Publică un videoclip explicativ direct în Biblioteca aplicației consilierilor (ai.turbodoctor.ro/videoclipuri).
+# Videoclipul vine de pe branch-ul `media` (linkul dat de publish_media.sh). Workflow-ul nu ține nicio cheie:
+# se dovedește API-ului aplicației cu tokenul OIDC pe care GitHub îl emite pentru fiecare rulare, iar serverul
+# descarcă singur MP4-ul. Pornire: vezi skill/INSTRUCTIUNI.md, secțiunea 7.
 on:
   workflow_dispatch:
     inputs:
@@ -24,21 +25,28 @@ on:
         default: false
 permissions:
   contents: read
+  id-token: write
 jobs:
   publica:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    env:
+      API: https://ai.turbodoctor.ro/videoclipuri/api/index.php?r=publica
+      VIDEO_URL: ${{ inputs.video_url }}
+      TITLU: ${{ inputs.titlu }}
+      SUBIECT: ${{ inputs.subiect }}
+      CONCLUZIE: ${{ inputs.concluzie }}
+      DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
     steps:
-      - uses: actions/checkout@v4
-      - name: ffmpeg (pentru videoclipurile peste 48 MB)
-        run: which ffmpeg || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
       - name: Publică în bibliotecă
-        env:
-          SUPABASE_URL: https://zxgaaahqcvbfcqogpjqm.supabase.co
-          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-          VIDEO_URL: ${{ inputs.video_url }}
-          TITLU: ${{ inputs.titlu }}
-          SUBIECT: ${{ inputs.subiect }}
-          CONCLUZIE: ${{ inputs.concluzie }}
-          DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
-        run: python3 tools/publica_biblioteca.py
+        run: |
+          set -euo pipefail
+          OIDC=$(curl -sSf -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+            "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=videoclipuri-publica" | jq -r .value)
+          CORP=$(jq -nc --arg u "$VIDEO_URL" --arg t "$TITLU" --arg s "$SUBIECT" --arg c "$CONCLUZIE" --argjson d "$DRY_RUN" \
+            '{video_url:$u, titlu:$t, subiect:$s, concluzie:$c, dry_run:$d}')
+          COD=$(curl -sS -o raspuns.json -w '%{http_code}' --max-time 700 -X POST "$API" \
+            -H "x-github-oidc: $OIDC" -H 'Content-Type: application/json' -d "$CORP")
+          echo "REZULTAT_HTTP=$COD"
+          echo "REZULTAT_JSON=$(jq -c . raspuns.json 2>/dev/null || cat raspuns.json)"
+          [ "$COD" = "200" ]
