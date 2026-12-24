@@ -7,7 +7,7 @@ on:
     - cron: '7,37 * * * *'
   workflow_dispatch:
   push:
-    branches: [main, claude/tiktok-profil]
+    branches: [main]
     paths: ['tools/tiktok_profil/**', '.github/workflows/tiktok-profil.yml']
 permissions:
   contents: write
