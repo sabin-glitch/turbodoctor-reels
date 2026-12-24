@@ -77,6 +77,7 @@ def main():
     ap.add_argument("--full", action="store_true")
     ap.add_argument("--start", type=int, default=0)
     ap.add_argument("--end", type=int, default=-1)
+    ap.add_argument("--out", type=str, default="out/video_noaudio.mp4")   # parallel chunks (render_par.sh) write their own file
     args = ap.parse_args()
     write_data()
     with sync_playwright() as pw:
@@ -102,7 +103,7 @@ def main():
             enc = subprocess.Popen(["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-f", "image2pipe", "-framerate", str(json.load(open("out/timeline.json"))["fps"]),
                                     "-c:v", "mjpeg", "-i", "-", "-c:v", "libx264", "-preset", "fast", "-crf", "19",
                                     "-maxrate", "11M", "-bufsize", "22M", "-profile:v", "high", "-pix_fmt", "yuv420p",
-                                    "-r", str(json.load(open("out/timeline.json"))["fps"]), "out/video_noaudio.mp4"], stdin=subprocess.PIPE)
+                                    "-r", str(json.load(open("out/timeline.json"))["fps"]), args.out], stdin=subprocess.PIPE)
             t0 = time.time()
             for n in range(args.start, end):
                 pg.evaluate(f"window.renderFrame({n})")
