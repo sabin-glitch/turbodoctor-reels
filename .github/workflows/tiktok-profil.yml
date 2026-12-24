@@ -1,0 +1,42 @@
+name: tiktok-profil
+# La fiecare jumătate de oră citește ultimele clipuri de pe profilul TikTok @turbodoctoroficial și le scrie în profil.json,
+# pe branch-ul `tiktok-profil` (un singur commit, suprascris). Sarcina programată din Claude „Repostare TikTok pe YouTube,
+# Facebook și Instagram” îl citește la fiecare 2 ore și repostează ce lipsește. Detalii: tools/tiktok_profil/README.md.
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main, claude/tiktok-profil]
+    paths: ['tools/tiktok_profil/**', '.github/workflows/tiktok-profil.yml']
+permissions:
+  contents: write
+concurrency:
+  group: tiktok-profil
+  cancel-in-progress: false
+jobs:
+  profil:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools/tiktok_profil
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install yt-dlp
+        run: python -m pip install -q -U yt-dlp
+      - name: Citește profilul și publică profil.json
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          OUT=$(mktemp -d)
+          python tools/tiktok_profil/profil.py "$OUT/profil.json"
+          cd "$OUT"
+          git init -q -b tiktok-profil
+          git add profil.json
+          git -c user.name="github-actions" -c user.email="actions@github.com" commit -q -m "profil TikTok $(date -u +%FT%TZ)"
+          git push -q -f "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}" tiktok-profil
+          echo "publicat"
