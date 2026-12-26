@@ -1,0 +1,5 @@
+# înregistrările vocii și fișierele de lucru nu se pun în repo-ul public; arhiva e în fișierele proiectului
+lines/
+vo/*.wav
+proof/
+__pycache__/

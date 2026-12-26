@@ -1,0 +1,152 @@
+[
+ {
+  "text": "Mașina merge, în bord nu este aprins niciun martor, dar la diagnoză apare o eroare pe clapeta de evacuare.",
+  "gap": 0.4,
+  "tags": "[calm] [matter of fact]"
+ },
+ {
+  "text": "Este o piesă despre care puțini șoferi au auzit.",
+  "gap": 0.4,
+  "tags": "[calm] [matter of fact]"
+ },
+ {
+  "text": "Hai să vedem ce face, de ce nu vă anunță bordul și de ce nu este bine să o lăsați așa.",
+  "gap": 0.4,
+  "tags": "[calm] [matter of fact]"
+ },
+ {
+  "text": "Clapeta de evacuare este un disc metalic montat în țeava de evacuare, după filtrul de particule.",
+  "gap": 0.7,
+  "tags": "[calm] [matter of fact]"
+ },
+ {
+  "text": "Un mic motor electric, comandat de calculatorul motorului, o rotește.",
+  "gap": 0.4,
+  "tags": "[calm] [matter of fact]"
+ },
+ {
+  "text": "Când este deschisă, gazele ies liber. Când se închide parțial, gazele sunt frânate.",
+  "gap": 0.4,
+  "tags": "[calm] [matter of fact]"
+ },
+ {
+  "text": "Nu are nicio legătură cu zgomotul mașinii. Rolul ei ține de poluare.",
+  "gap": 0.4,
+  "tags": "[calm] [matter of fact]"
+ },
+ {
+  "text": "Motoarele diesel moderne trimit o parte din gazele de evacuare înapoi în admisie.",
+  "gap": 0.7,
+  "tags": "[calm] [matter of fact]"
+ },
+ {
+  "text": "Aceste gaze nu mai ard, așa că temperează arderea și scad oxizii de azot, cei mai nocivi poluanți ai unui diesel.",
+  "gap": 0.4,
+  "tags": "[calm] [matter of fact]"
+ },
+ {
+  "text": "La acest motor, gazele sunt luate de după filtrul de particule, deci curate, fără funingine.",
+  "gap": 0.4,
+  "tags": "[calm] [matter of fact]"
+ },
+ {
+  "text": "Numai că ele nu se întorc singure.",
+  "gap": 0.4,
+  "tags": "[calm] [matter of fact]"
+ },
+ {
+  "text": "Clapeta se închide puțin, creează o ușoară presiune în țeavă și le împinge pe conducta spre admisie.",
+  "gap": 0.4,
+  "tags": "[calm] [matter of fact]"
+ },
+ {
+  "text": "Calculatorul îi schimbă poziția tot timpul, după cât de mult gaz are nevoie.",
+  "gap": 0.4,
+  "tags": "[calm] [matter of fact]"
+ },
+ {
+  "text": "Calculatorul compară permanent poziția pe care o cere cu poziția reală a clapetei.",
+  "gap": 0.7,
+  "tags": "[calm] [matter of fact]"
+ },
+ {
+  "text": "Când cele două nu se potrivesc, memorează o eroare.",
+  "gap": 0.4,
+  "tags": "[calm] [matter of fact]"
+ },
+ {
+  "text": "Martorul din bord se aprinde abia după ce defectul se repetă și se confirmă.",
+  "gap": 0.4,
+  "tags": "[calm] [matter of fact]"
+ },
+ {
+  "text": "De aceea diagnoza vede problema înaintea bordului. Eroarea este un avertisment primit din timp.",
+  "gap": 0.4,
+  "tags": "[calm] [matter of fact]"
+ },
+ {
+  "text": "Dacă se blochează pe deschis, mașina pare că merge normal.",
+  "gap": 0.7,
+  "tags": "[calm] [matter of fact]"
+ },
+ {
+  "text": "Gazele nu mai sunt însă împinse spre admisie, arderea devine mai fierbinte și oxizii de azot cresc.",
+  "gap": 0.4,
+  "tags": "[calm] [matter of fact]"
+ },
+ {
+  "text": "Calculatorul constată că recircularea nu mai funcționează.",
+  "gap": 0.4,
+  "tags": "[calm] [matter of fact]"
+ },
+ {
+  "text": "În timp aprinde martorul de motor, poate limita puterea, iar mașina poate avea probleme la inspecția tehnică.",
+  "gap": 0.4,
+  "tags": "[calm] [matter of fact]"
+ },
+ {
+  "text": "Dacă se blochează pe închis, este mai grav. Motorul nu mai poate evacua gazele.",
+  "gap": 0.7,
+  "tags": "[calm] [matter of fact]"
+ },
+ {
+  "text": "Presiunea și temperatura cresc pe toată evacuarea. Mașina trage greu și consumă mai mult.",
+  "gap": 0.4,
+  "tags": "[calm] [matter of fact]"
+ },
+ {
+  "text": "Filtrul de particule se încarcă mai repede și se regenerează prost.",
+  "gap": 0.4,
+  "tags": "[calm] [matter of fact]"
+ },
+ {
+  "text": "Iar turbina lucrează împotriva unei presiuni pentru care nu a fost construită, ceea ce o uzează.",
+  "gap": 0.4,
+  "tags": "[calm] [matter of fact]"
+ },
+ {
+  "text": "Clapeta lucrează în gaze fierbinți, cu funingine și condens.",
+  "gap": 0.7,
+  "tags": "[calm] [matter of fact]"
+ },
+ {
+  "text": "În timp, axul ei se înțepenește sau motorul electric cedează.",
+  "gap": 0.4,
+  "tags": "[calm] [matter of fact]"
+ },
+ {
+  "text": "Clapeta și motorul ei formează o singură piesă, de aceea soluția este înlocuirea.",
+  "gap": 0.4,
+  "tags": "[calm] [matter of fact]"
+ },
+ {
+  "text": "O clapetă blocată nu se repară singură și nu rămâne fără urmări, fie că a rămas deschisă, fie închisă.",
+  "gap": 0.4,
+  "tags": "[calm] [matter of fact]"
+ },
+ {
+  "text": "Dacă se schimbă cât timp este doar o eroare în diagnoză, protejați filtrul de particule, turbina și motorul.",
+  "gap": 0.4,
+  "tags": "[calm] [matter of fact]"
+ }
+]
