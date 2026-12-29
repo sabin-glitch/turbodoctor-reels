@@ -1079,8 +1079,8 @@ function rItem(o, t) {
     typeText(el.querySelector('.v'), o.v, t, o.t0 + .42, o.cps || 34); return;
   }
   if (o.k === 'comment') {
-    const L = life(t, o.t0, o.t1, .34, .25, 2.0); if (!L) { hide(el); return; }
-    const W = el.offsetWidth || 840, H = el.offsetHeight || 260;
+    const L = life(t, o.t0, o.t1, .34, o.outD ?? .25, 2.0); if (!L) { hide(el); return; }  // outD (29.12.2026): ieșire fără fade când cardul acoperă un sticker ars și filmarea se termină la t1
+    const W = el.offsetWidth || o.w || 840, H = el.offsetHeight || 260;  // o.w: la primul cadru elementul e încă ascuns (offsetWidth 0)
     const m = o.mini ? eInOut(clamp((t - o.mini) / .4)) : 0;
     const bigS = o.s || 1, miniS = o.miniS || .5;
     const x0 = 540 - W * bigS / 2, y0 = (o.y || 330), x1 = o.miniX ?? 40, y1 = o.miniY ?? 170;
