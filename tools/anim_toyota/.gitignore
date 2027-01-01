@@ -1,0 +1,9 @@
+vo/*.wav
+proof/
+__pycache__/
+# copiate neschimbate din ../anim_blowoff (vezi README)
+make_vo.py
+vo_qc.py
+asr2.py
+mix_qc.py
+run_iso.sh
