@@ -2,7 +2,8 @@
 
 Cerut de Sabin pe 01.01.2027: videoclip explicativ cu **vocea lui din ElevenLabs**, cu hook-ul dictat de el („toată lumea spune că viitorul este electric, noi spunem că este electrificat”),
 ce crede Toyota, noile motoare 1.5 și 2.0 gândite pentru hibrid, comparația de cost inițial și de cost de exploatare și de ce merge Toyota pe hibrid.
-**Stare: trimis spre aprobare pe 01.01.2027 (99,8 s); trece pe `main` și se programează în Metricool abia după „da”.**
+**Stare: aprobat de Sabin pe 02.01.2027 („te rog să-l postezi pe toate rețelele sociale… pe toate brandurile”) și programat în Metricool pe duminică, 03.01.2027, ora 17:00,
+pe toate brandurile: Turbo Doctor (Facebook, Instagram, TikTok, YouTube), Dpf Doctor (Facebook, TikTok) și Injector doctor (Facebook). 99,8 s.**
 
 ## Cum e făcut
 
@@ -19,7 +20,7 @@ ce crede Toyota, noile motoare 1.5 și 2.0 gândite pentru hibrid, comparația d
   Eticheta scenei (pastila galbenă) e pe ecran din primul cadru al scenei, ca trecerea să nu lase ecranul gol.
 - În `reel.js` (`pipeline/examples/reel_toyota_electrificat_animatie.js`) rămân doar: titlurile `boom` din hook pe cuvintele lui (două faze), `hideCap` pe hook, `bgFix` pe toată povestea,
   culorile din subtitrări și cardul de final. Sunet: doar vocea (`out/v2.json = {"narrator": true, "orig_gain": 0, "music": false, "sfx": false}`).
-- Cardul de final e cel nou, cu WhatsApp (branch-ul `reels-2027-01-01-endcard-whatsapp`, PR #8): am lucrat cu `compositor.html` și `schem.js` de acolo. Pe `main`, până intră PR #8, iese cardul vechi.
+- Cardul de final e cel nou, cu WhatsApp (implicit în compozitor din 01.01.2027).
 
 ## Vocea (ElevenLabs)
 
@@ -53,3 +54,10 @@ După o schimbare într-o scenă: șterg din `frames_base/` cadrele acelei scene
 - Explicațiile de pe cartonașe: „se încarcă singur, din mers”, „alimentezi oriunde, ca pe benzină”, „mai puține materii prime, mai puțină greutate”;
   „+15% drum cu aceeași benzină” (ținta de +15% eficiență desenată ca distanță); „peste 20 de ani” doar cu stații rapide (calcul: 27).
 - Citatul lui Toyoda, tradus din engleză: „Oricât ar progresa electricele, cred că vor avea doar 30% din piață.” (ianuarie 2024).
+
+## Publicarea (02.01.2027)
+
+- Peste 90 s: pe Facebook merge ca postare video (`type: "POST"` cu `title`), nu ca Reel. Instagram Reel, TikTok și YouTube Short rămân la fel.
+- Vocea e generată: `isAiGenerated: true` pe Instagram și `isAigc: true` pe TikTok; pe YouTube `isAiGeneratedContent: false`.
+- Același text și aceleași hashtaguri pe toate brandurile (ca la seria din Piatra Neamț); copertă la 5.450 ms.
+- Sabin a scris „mâine la ora 5 după-amiaza” la 00:51: am întrebat o dată ce zi vrea și a ales duminică, 3 ianuarie (ziua următoare din calendar).
