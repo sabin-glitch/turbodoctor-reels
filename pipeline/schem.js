@@ -334,8 +334,8 @@ window.SCHEM = (() => {
     s += T(ox + W - 6, thr + 30, 'PRAG MINIM PENTRU INJECȚIE', { s: 16, c: C.yel, a: 'end' });
     const curve = (fn, upto, col) => { let d = ''; for (let i = 0; i <= 100; i++) { const x = i / 100; if (x > upto) break; d += (i ? 'L' : 'M') + f(ox + x * W) + ' ' + f(oy - fn(x) * H); } return `<path d="${d}" fill="none" stroke="${col}" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>`; };
     const good = x => .86 * (1 - Math.exp(-x / .09)), bad = x => .72 * (1 - Math.exp(-x / .42));
-    if (ph >= 1) { s += curve(good, ph === 1 ? eo(pt / 1.0) : 1, C.grn); if (ph > 1 || pt > .8) s += tag(ox + 160, oy - H * .97, 'INSTALAȚIE SĂNĂTOASĂ: PORNEȘTE IMEDIAT', C.grn, 'start', 16); }
-    if (ph >= 2) { s += curve(bad, ph === 2 ? eo(pt / 1.6) : 1, C.red); if (ph > 2 || pt > 1.2) s += tag(ox + W - 6, oy - H * .3, 'INJECTOARE / POMPĂ UZATE: PORNEȘTE GREU', C.red, 'end', 16); }
+    if (ph >= 1) { s += curve(good, ph === 1 ? eo(pt / 1.0) : 1, C.grn); if (ph > 1 || pt > .8) s += tag(ox + 160, oy - H * .97, P.goodLab || 'INSTALAȚIE SĂNĂTOASĂ: PORNEȘTE IMEDIAT', C.grn, 'start', 16); }
+    if (ph >= 2) { s += curve(bad, ph === 2 ? eo(pt / 1.6) : 1, C.red); if (ph > 2 || pt > 1.2) s += tag(ox + W - 6, oy - H * .3, P.badLab || 'INJECTOARE / POMPĂ UZATE: PORNEȘTE GREU', C.red, 'end', 16); }   // P.goodLab / P.badLab (01.01.2027): textele curbelor, după ce spune vorbitorul
     if (ph >= 3) { const xg = ox + .092 * W, xb = ox + .607 * W; s += `<circle cx="${f(xg)}" cy="${f(thr)}" r="9" fill="${C.grn}"/><circle cx="${f(xb)}" cy="${f(thr)}" r="9" fill="${C.red}"/>`;
       s += DBL(xg, thr + 46, xb, thr + 46, C.yel, 4); s += tag((xg + xb) / 2, thr + 46, 'SECUNDE PIERDUTE LA PORNIRE', C.yel, 'middle', 16); }
     if (ph === 0) s += tag(ox + W / 2, oy - H * .3, 'CÂT DE REPEDE CREȘTE PRESIUNEA?', C.cy, 'middle', 19);
@@ -669,7 +669,7 @@ window.SCHEM = (() => {
     s += `<line x1="${x0 + 10}" y1="${y0 + 16}" x2="${x0 + 50}" y2="${y0 + 16}" stroke="${C.yel}" stroke-width="4" stroke-dasharray="10 6"/>` + T(x0 + 60, y0 + 22, 'PRESIUNE CERUTĂ', { s: 15, c: C.yel });
     s += `<line x1="${x0 + 290}" y1="${y0 + 16}" x2="${x0 + 330}" y2="${y0 + 16}" stroke="${rc}" stroke-width="6"/>` + T(x0 + 340, y0 + 22, 'PRESIUNE CITITĂ', { s: 15, c: rc });
     s += T(x1, y0 - 22, 'VALORI REALE · LIVE', { s: 15, c: C.dim, a: 'end' });
-    const H = [['VALORI NORMALE', C.grn], ['SARE BRUSC: FIZIC IMPOSIBIL → SENZOR', C.red], ['REGLARE INSTABILĂ → REGULATOR', C.org]][Math.min(ph, 2)];
+    const H = (P.heads || [['VALORI NORMALE', C.grn], ['SARE BRUSC: FIZIC IMPOSIBIL → SENZOR', C.red], ['REGLARE INSTABILĂ → REGULATOR', C.org]])[Math.min(ph, 2)];   // P.heads (01.01.2027): textele celor trei faze, după ce spune vorbitorul
     s += tag(457, 392, H[0], H[1], 'middle', 20);
     return s;
   }
@@ -2716,5 +2716,217 @@ window.SCHEM = (() => {
     return s;
   }
 
-  return { valvetrain, turboLube, symptomMap, oilJets, cylScope, chainKit, shelfFill, dpfRecon, coreMaterial, dpfCoating, vagEgrDpf, waterCooler, photoId, popsBangs, madeInRo, commonRail, injectorParts, combustionTest, timingKit, intakeFlow, vacuumCapsule, causeEffect, _gauge, dpfBackpressure, euro7Kit, euro7Line, valueVsLabor, injectorSet, turboBlowby, turboPlay, turboOil, injectorSpray, chainSkip, wastegate, pistonSeize, systemMap, oilPaths, railPressure, engineSwap, camTiming, coolingHybrid, oilFilter, camWear, route, sensorFeedback, fuelFilterFlow, pressureLag, tankCondens, liveData, injectorReturn, supplyChain, controlLoop, scopeTrace, wearCurve, dpfFlow, regenModes, postInject, egrLoop, filingsSpread, pumpLube, decanterFilter };
+  // ---------- coolant in the cylinders (cylinder-head problem): 4-cylinder engine in section with its cooling jacket, the expansion tank with a pressure tester,
+  // the endoscope camera and its monitor; then the repair: head face machined flat, new valve stem seals (Nissan Primera 2.0 benzină, „nu mai pornește”, 01.01.2027) ----------
+  // modes (4th element of a step, or P.modes): 'ok' · 'head' the head is marked · 'c34' the cylinders P.cyl (default [3, 4]) are marked · 'press' pressure test on the expansion tank
+  // · 'scope' the endoscope goes into the marked cylinders (P.sw = seconds in the first one, default 1.5) · 'flood' coolant gets into the marked cylinders, the tank level and the pressure drop
+  // · 'skim' the head is lifted and its face machined flat · 'seals' new valve stem seals (zoom on one valve). P.labels changes the tag under the engine.
+  function headCoolant(tl, ph, pt, P) {
+    const mode = typeof ph === 'string' ? ph : (P.modes || ['ok', 'head', 'c34', 'press', 'scope', 'flood', 'skim', 'seals'])[ph] || 'ok';
+    const H = P.h || 420, BAD = P.cyl || [3, 4], CO = '#38A8FF', BW = 104, BT = 110, f2 = x => (+x).toFixed(2);
+    const X = i => 70 + (i - 1) * 128, PY = i => (i === 1 || i === 4) ? 150 : 206;
+    const fixd = mode === 'skim' || mode === 'seals', test = mode === 'press' || mode === 'scope' || mode === 'flood';
+    const marked = mode === 'c34' || mode === 'scope' || mode === 'flood', isBad = i => marked && BAD.includes(i);
+    const lift = mode === 'skim' ? 30 * eo(pt / .45) : mode === 'seals' ? 30 * (1 - eo(pt / .45)) : 0, HY = 52 - lift, HBm = HY + 52;
+    const pulse = .55 + .45 * Math.sin(tl * 7);
+    let s = '';
+    // block + cooling jacket (antigel)
+    s += `<rect x="50" y="${BT}" width="532" height="224" rx="10" fill="${C.body}" stroke="${C.cyD}" stroke-width="4"/>`;
+    const jop = fixd ? .3 : mode === 'press' ? .62 + .33 * Math.sin(tl * 9) : .62;
+    [56, X(1) + BW + 6, X(2) + BW + 6, X(3) + BW + 6, X(4) + BW + 6].forEach((x, k) => { s += `<rect x="${x}" y="${BT + 8}" width="${k ? 12 : 10}" height="138" rx="5" fill="${CO}" opacity="${f2(jop)}"/>`; });
+    // bores, pistons, coolant on the pistons of the flooded cylinders
+    for (let i = 1; i <= 4; i++) { const x = X(i), py = PY(i), bad = isBad(i), col = bad ? C.red : C.cy;
+      s += `<rect x="${x}" y="${BT}" width="${BW}" height="206" fill="${C.bg}"/>`;
+      s += `<line x1="${x}" y1="${BT}" x2="${x}" y2="${BT + 206}" stroke="${col}" stroke-width="5"/><line x1="${x + BW}" y1="${BT}" x2="${x + BW}" y2="${BT + 206}" stroke="${col}" stroke-width="5"/>`;
+      s += `<rect x="${x + BW / 2 - 11}" y="${py + 56}" width="22" height="${BT + 206 - py - 56}" fill="${C.steelD}" opacity=".8"/>`;
+      s += `<rect x="${x + 6}" y="${py}" width="${BW - 12}" height="58" rx="6" fill="${C.steelD}" stroke="${C.steel}" stroke-width="3"/>`;
+      s += `<rect x="${x + 6}" y="${py + 10}" width="${BW - 12}" height="5" fill="${C.steel}"/><rect x="${x + 6}" y="${py + 22}" width="${BW - 12}" height="5" fill="${C.steel}"/>`;
+      if (mode === 'flood' && BAD.includes(i)) { const h = 46 * eo(pt / 2.4), w = 3 * Math.sin(tl * 5 + i);
+        s += `<path d="M ${x + 3} ${py} L ${x + 3} ${f(py - h + w)} Q ${x + BW / 2} ${f(py - h - w - 5)} ${x + BW - 3} ${f(py - h - w)} L ${x + BW - 3} ${py} Z" fill="${CO}" opacity=".9"/>`;
+        [x + 10, x + BW - 10].forEach((dx, k) => { for (let j = 0; j < 3; j++) { const q = (tl * 1.2 + j / 3 + k * .17 + i * .31) % 1; s += drop(dx, lerp(BT + 8, py - h, q), 5, CO, 1 - q * .4); } }); }
+      if (bad) s += `<rect x="${x - 7}" y="${BT + 2}" width="${BW + 14}" height="212" rx="10" fill="none" stroke="${C.red}" stroke-width="4" stroke-dasharray="10 8" opacity="${f2(pulse)}"/>`;
+      s += T(x + BW / 2, 361, 'C' + i, { s: 24, a: 'middle', c: bad ? C.red : C.w });
+    }
+    // sealing plane between head and block
+    s += `<rect x="50" y="104" width="532" height="6" fill="${C.steel}" opacity=".55"/>`;
+    if (mode === 'flood') BAD.forEach(i => { s += `<rect x="${X(i) - 8}" y="102" width="${BW + 16}" height="9" rx="3" fill="${C.red}" opacity="${f2(pulse)}"/>`; });
+    // cylinder head with two valves per cylinder and their stem seals
+    const skimDone = mode === 'skim' && pt > 2.3, hcol = mode === 'ok' ? C.cy : fixd ? (mode === 'seals' || skimDone ? C.grn : C.yel) : C.red;
+    s += `<rect x="50" y="${f(HY)}" width="532" height="52" rx="10" fill="${mode === 'head' ? 'rgba(255,75,75,' + f2(.16 + .16 * pulse) + ')' : C.body2}" stroke="${hcol}" stroke-width="${mode === 'head' ? 6 : 4}"/>`;
+    s += fixd ? T(596, HY + 34, 'CHIULASĂ', { s: 18, c: hcol }) : T(56, HY - 9, 'CHIULASĂ', { s: 18, c: mode === 'ok' ? C.w : hcol });
+    for (let i = 1; i <= 4; i++) [30, 74].forEach((dx, j) => { const vx = X(i) + dx, n = (i - 1) * 2 + j;
+      s += `<line x1="${vx}" y1="${f(HY + 12)}" x2="${vx}" y2="${f(HBm - 4)}" stroke="${C.steel}" stroke-width="5"/><path d="M ${vx - 17} ${f(HBm)} L ${vx + 17} ${f(HBm)} L ${vx + 7} ${f(HBm - 8)} L ${vx - 7} ${f(HBm - 8)} Z" fill="${C.steel}"/>`;
+      const sp = mode === 'seals' ? cl((pt - .55 - n * .11) / .25) : 0, k = sp > 0 ? 1 + .55 * Math.sin(Math.PI * sp) : 1;
+      s += `<rect x="${f(vx - 8 * k)}" y="${f(HY + 6 - 3 * (k - 1))}" width="${f(16 * k)}" height="${f(10 * k)}" rx="3" fill="${sp > 0 ? C.grn : C.steelD}"/>`; });
+    // endoscope camera through the head, into the marked cylinders one after the other
+    if (mode === 'scope') { const sw = P.sw || 1.5, k = pt < sw ? 0 : 1, d = k === 0 ? (pt > sw - .28 ? 1 - eo((pt - (sw - .28)) / .28) : eo(pt / .4)) : eo((pt - sw) / .4);
+      const i = BAD[Math.min(k, BAD.length - 1)], cx = X(i) + BW / 2, tip = lerp(HY - 4, PY(i) - 30, d);
+      s += `<path d="M ${cx + 44} -6 Q ${cx} 4 ${cx} ${f(HY - 10)} L ${cx} ${f(tip - 6)}" fill="none" stroke="${C.yel}" stroke-width="6" stroke-linecap="round"/><circle cx="${cx}" cy="${f(tip)}" r="8" fill="${C.yel}" stroke="#000" stroke-width="2"/>`;
+      if (d > .6) s += `<path d="M ${cx} ${f(tip + 4)} L ${cx - 42} ${PY(i) - 2} L ${cx + 42} ${PY(i) - 2} Z" fill="${C.yel}" opacity="${f2(.17 + .06 * Math.sin(tl * 6))}"/>`; }
+    if (!fixd) {
+      // expansion tank, connected to the cooling jacket
+      const lv = mode === 'flood' ? .62 - .22 * eo(pt / 3) : .62;
+      s += `<path d="M 664 160 C 626 160 622 ${f(HY + 26)} 582 ${f(HY + 26)}" fill="none" stroke="${CO}" stroke-width="7" opacity=".75"/>`;
+      s += `<rect x="664" y="70" width="150" height="112" rx="14" fill="${C.body}" stroke="${C.cy}" stroke-width="4"/>`;
+      s += `<rect x="668" y="${f(74 + 104 * (1 - lv))}" width="142" height="${f(104 * lv)}" rx="9" fill="${CO}" opacity=".7"/><rect x="722" y="58" width="34" height="14" rx="4" fill="${C.steel}"/>`;
+      s += T(739, 207, 'VAS DE EXPANSIUNE', { s: 16, c: C.w, a: 'middle' });
+      if (test) { // pressure tester on the tank cap
+        const p = mode === 'press' ? .8 * eo(pt / 1.1) : mode === 'scope' ? .8 : .8 - .36 * eo(pt / 3), gx = 862, gy = 54, a = Math.PI + p * Math.PI, [nx, ny] = P2(gx, gy, 27, a);
+        s += `<path d="M 739 58 C 739 26 800 22 828 42" fill="none" stroke="${C.yel}" stroke-width="5"/><circle cx="${gx}" cy="${gy}" r="36" fill="#02070D" stroke="${C.yel}" stroke-width="4"/>`;
+        for (let q = 0; q <= 6; q++) { const aa = Math.PI + q / 6 * Math.PI, [x0, y0] = P2(gx, gy, 31, aa), [x1, y1] = P2(gx, gy, 24, aa); s += `<line x1="${f(x0)}" y1="${f(y0)}" x2="${f(x1)}" y2="${f(y1)}" stroke="${C.w}" stroke-width="2.5"/>`; }
+        s += `<line x1="${gx}" y1="${gy}" x2="${f(nx)}" y2="${f(ny)}" stroke="${mode === 'flood' ? C.red : C.yel}" stroke-width="4" stroke-linecap="round"/><circle cx="${gx}" cy="${gy}" r="5" fill="${C.w}"/>`;
+        s += T(gx, gy + 24, 'BAR', { s: 12, c: C.dim, a: 'middle' }) + T(gx, 114, 'TEST DE', { s: 15, c: C.yel, a: 'middle', ls: .5 }) + T(gx, 133, 'PRESIUNE', { s: 15, c: C.yel, a: 'middle', ls: .5 }); }
+      if (mode === 'scope' || mode === 'flood') { // endoscope monitor: the piston crown seen from above
+        const mx = 760, my = 306, R = 60, fl = mode === 'flood' ? eo(pt / 2.4) : 0;
+        s += T(mx, 236, '● REC · ENDOSCOP', { s: 15, c: C.red, a: 'middle', op: f2(.6 + .4 * (Math.floor(tl * 2) % 2)) });
+        s += `<defs><clipPath id="hcm"><circle cx="${mx}" cy="${my}" r="${R}"/></clipPath></defs><g clip-path="url(#hcm)"><rect x="${mx - R}" y="${my - R}" width="${2 * R}" height="${2 * R}" fill="#2B2620"/>`;
+        s += `<ellipse cx="${mx}" cy="${my + 6}" rx="48" ry="42" fill="#6E5E48"/><ellipse cx="${mx}" cy="${my + 6}" rx="30" ry="26" fill="#5A4C3A"/>`;
+        if (fl > 0) s += `<ellipse cx="${f(mx + 4 * Math.sin(tl * 2))}" cy="${my + 8}" rx="${f(10 + 40 * fl)}" ry="${f(8 + 32 * fl)}" fill="${CO}" opacity=".88"/>`;
+        s += `<circle cx="${mx}" cy="${my}" r="${R}" fill="none" stroke="#000" stroke-width="22" opacity=".5"/></g><circle cx="${mx}" cy="${my}" r="${R}" fill="none" stroke="${mode === 'flood' ? C.red : C.cyD}" stroke-width="3"/>`;
+        s += `<line x1="${mx - 12}" y1="${my}" x2="${mx + 12}" y2="${my}" stroke="${C.yel}" stroke-width="2"/><line x1="${mx}" y1="${my - 12}" x2="${mx}" y2="${my + 12}" stroke="${C.yel}" stroke-width="2"/>`;
+        if (mode === 'flood') s += tag(mx, my + R + 22, 'ANTIGEL', CO, 'middle', 17, cl(pt / .3)); }
+    } else if (mode === 'skim') { // a cutter machines the head face flat
+      const q = eio(cl((pt - .55) / 1.7)), cxr = lerp(64, 568, q);
+      if (pt > .5) s += `<line x1="54" y1="${f(HBm)}" x2="${f(cxr)}" y2="${f(HBm)}" stroke="${C.grn}" stroke-width="5" stroke-linecap="round"/>`;
+      if (pt > .45 && !skimDone) { s += `<circle cx="${f(cxr)}" cy="${f(HBm + 16)}" r="14" fill="${C.steelD}" stroke="${C.yel}" stroke-width="3"/>`;
+        for (let j = 0; j < 3; j++) { const [x1, y1] = P2(cxr, HBm + 16, 12, tl * 14 + j * Math.PI / 3), [x2, y2] = P2(cxr, HBm + 16, 12, tl * 14 + j * Math.PI / 3 + Math.PI); s += `<line x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}" stroke="${C.yel}" stroke-width="2.5"/>`; }
+        s += spark(cxr, HBm + 2, tl * 9, C.yel, 5, 13); }
+      s += T(745, 152, 'RECTIFICARE', { s: 28, c: C.yel, a: 'middle' }) + T(745, 184, 'SUPRAFAȚA CHIULASEI', { s: 17, c: C.w, a: 'middle', ls: .5 }) + T(745, 208, 'PRELUCRATĂ PLAN', { s: 17, c: C.w, a: 'middle', ls: .5 });
+      const cp = cl((pt - 2.3) / .35); if (cp > 0) s += `<g opacity="${f2(cp)}"><circle cx="745" cy="270" r="40" fill="rgba(74,222,128,.14)" stroke="${C.grn}" stroke-width="4"/>` + check(745, 270, 21) + T(745, 344, 'PLANĂ', { s: 27, c: C.grn, a: 'middle' }) + '</g>';
+    } else { // zoom on one valve: the stem seal keeps the oil from going down the stem
+      const zx = 750, k = eo(cl((pt - .5) / .4)), sy = 172 - 40 * (1 - k);
+      s += `<circle cx="${zx}" cy="214" r="104" fill="rgba(7,20,37,.62)" stroke="${C.cyD}" stroke-width="3"/>`;
+      s += `<rect x="${zx - 50}" y="206" width="100" height="90" rx="6" fill="${C.body2}" stroke="${C.cy}" stroke-width="3"/><rect x="${zx - 9}" y="124" width="18" height="188" rx="4" fill="${C.steel}"/>`;
+      for (let j = 0; j < 4; j++) { const q = (tl * .7 + j / 4) % 1, sd = j % 2 ? 17 : -17; s += drop(zx + sd, lerp(132, sy - 4, q), 5, C.oil, k * (1 - q * .7)); }
+      s += `<path d="M ${zx - 30} 206 L ${zx - 30} ${f(sy + 10)} Q ${zx - 30} ${f(sy)} ${zx - 20} ${f(sy)} L ${zx + 20} ${f(sy)} Q ${zx + 30} ${f(sy)} ${zx + 30} ${f(sy + 10)} L ${zx + 30} 206 Z" fill="${C.grn}" stroke="#fff" stroke-width="2.5" opacity="${f2(.25 + .75 * k)}"/>`;
+      s += T(zx + 40, 182, 'SIMERING', { s: 18, c: C.grn, ls: .5 }) + T(zx + 40, 203, 'NOU', { s: 18, c: C.grn, ls: .5 }) + T(zx - 28, 150, 'ULEI', { s: 17, c: C.oil, a: 'end' }) + T(zx + 58, 262, 'GHID', { s: 16, c: C.w }) + T(zx, 346, 'TIJA SUPAPEI', { s: 16, c: C.w, a: 'middle', ls: .5 });
+    }
+    const L = Object.assign({ ok: ['CONSTATARE', C.cy], head: ['PROBLEMĂ PE PARTEA DE CHIULASĂ', C.red], c34: [`LA CILINDRII ${BAD.join(' ȘI ')}`, C.red],
+      press: ['TESTARE DE PRESIUNE · VASUL DE EXPANSIUNE', C.yel], scope: ['CAMERĂ ENDOSCOPICĂ ÎN CILINDRI', C.yel], flood: [`CILINDRII ${BAD.join(' ȘI ')} SE INUNDĂ CU ANTIGEL`, C.red],
+      skim: ['CHIULASA RECTIFICATĂ', C.grn], seals: ['SIMERINGURI NOI LA SUPAPE', C.grn] }, P.labels || {})[mode];
+    if (L && L[0]) s += tag(316, H - 22, L[0], L[1], 'middle', 19, cl(pt / .25));
+    return s;
+  }
+
+  // ---------- oil in the intake + melted DPF core (Nissan Qashqai 1.6 dCi, „lipsă de putere”, 01.01.2027): the air path air filter › turbo › intake › engine,
+  // the rocker cover with its oil separator ("capac culbutori" + "filtru epurator") and the breather hose, the DPF after the engine ----------
+  // modes, cumulative in this order (4th element of a step, or P.modes): 'ok' · 'turbo' the turbo is marked · 'oil' a lot of oil in the intake · 'dpf' the ceramic core is melted
+  // · 'lab' the turbo goes to the lab · 'clean' the intake is cleaned · 'cover' rocker cover + separator replaced (the separator keeps the oil, clean gas goes to the intake). P.labels changes the tag.
+  function oilIntake(tl, ph, pt, P) {
+    const ORD = ['ok', 'turbo', 'oil', 'dpf', 'lab', 'clean', 'cover'], mode = typeof ph === 'string' ? ph : (P.modes || ORD)[ph] || 'ok', ix = ORD.indexOf(mode);
+    const H = P.h || 400, f2 = x => (+x).toFixed(2), BL = '#38BDF8', pulse = .55 + .45 * Math.sin(tl * 7);
+    const turboBad = ix >= 1 && ix <= 3, turboLab = ix >= 4, oilOn = ix >= 2 && ix <= 4, clean = ix >= 5, melt = ix >= 3, cover = ix >= 6;
+    const pipe = (d, col, w = 22) => `<path d="${d}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${C.bg}" stroke-width="${w - 8}" stroke-linecap="round" stroke-linejoin="round"/>`;
+    const along = (pts, q) => { let L = 0; const seg = []; for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); seg.push(d); L += d; }
+      let r = q * L; for (let i = 0; i < seg.length; i++) { if (r <= seg[i]) return [lerp(pts[i][0], pts[i + 1][0], r / seg[i]), lerp(pts[i][1], pts[i + 1][1], r / seg[i])]; r -= seg[i]; } return pts[pts.length - 1]; };
+    let s = '';
+    const icol = oilOn ? C.red : clean ? C.grn : C.cyD, tcol = turboBad ? C.red : turboLab ? BL : C.cy;
+    // breather hose from the separator to the intake, before the turbo
+    const HOSE = [[725, 120], [725, 58], [200, 58], [200, 178]];
+    s += `<path d="M 725 120 L 725 58 L 200 58 L 200 178" fill="none" stroke="${cover ? C.grn : C.cyD}" stroke-width="8" stroke-linejoin="round" opacity=".85"/>`;
+    // air filter › turbo › intake › engine
+    s += pipe('M 146 188 L 240 188', C.cyD) + pipe('M 282 230 L 282 288 L 474 288', icol);
+    s += `<rect x="36" y="150" width="110" height="76" rx="10" fill="${C.body}" stroke="${C.cy}" stroke-width="4"/>`;
+    for (let i = 0; i < 5; i++) s += `<line x1="${52 + i * 20}" y1="160" x2="${52 + i * 20}" y2="216" stroke="${C.cyD}" stroke-width="4"/>`;
+    s += T(91, 252, 'FILTRU AER', { s: 18, c: C.w, a: 'middle', ls: .5 });
+    s += `<rect x="474" y="258" width="88" height="60" rx="8" fill="${C.body}" stroke="${icol === C.cyD ? C.cy : icol}" stroke-width="4"/>` + T(518, 346, 'ADMISIE', { s: 19, c: oilOn ? C.red : clean ? C.grn : C.w, a: 'middle', ls: .5 });
+    // engine, rocker cover, oil separator
+    s += `<rect x="560" y="160" width="210" height="170" rx="10" fill="${C.body}" stroke="${C.cy}" stroke-width="4"/>` + T(665, 256, 'MOTOR', { s: 24, c: C.dim, a: 'middle' });
+    const ccol = cover ? (pt < .7 ? C.yel : C.grn) : C.cy;
+    s += `<rect x="560" y="110" width="210" height="52" rx="10" fill="${C.body2}" stroke="${ccol}" stroke-width="${cover ? 5 : 4}"/>` + T(570, 133, 'CAPAC', { s: 17, c: cover ? ccol : C.w, ls: .3 }) + T(570, 152, 'CULBUTORI', { s: 17, c: cover ? ccol : C.w, ls: .3 });
+    s += `<rect x="690" y="118" width="70" height="36" rx="6" fill="${C.steelD}" stroke="${ccol}" stroke-width="3"/>`;
+    for (let i = 0; i < 4; i++) s += `<line x1="${702 + i * 15}" y1="124" x2="${702 + i * 15}" y2="148" stroke="${C.steel}" stroke-width="3"/>`;
+    s += T(782, 133, 'FILTRU', { s: 17, c: cover ? ccol : C.w, ls: .3 }) + T(782, 152, 'EPURATOR', { s: 17, c: cover ? ccol : C.w, ls: .3 });
+    // turbo
+    s += `<circle cx="282" cy="188" r="46" fill="${C.body}" stroke="${tcol}" stroke-width="${turboBad ? 6 : 5}" opacity="${f2(turboBad ? .6 + .4 * pulse : 1)}"/>`;
+    for (let j = 0; j < 6; j++) { const a = tl * (turboLab ? 0 : 5) + j * Math.PI / 3, [x1, y1] = P2(282, 188, 10, a), [x2, y2] = P2(282, 188, 36, a + .5); s += `<path d="M ${f(x1)} ${f(y1)} Q ${f((x1 + x2) / 2 + 6 * Math.cos(a))} ${f((y1 + y2) / 2 + 6 * Math.sin(a))} ${f(x2)} ${f(y2)}" fill="none" stroke="${C.steel}" stroke-width="5" stroke-linecap="round"/>`; }
+    s += `<circle cx="282" cy="188" r="9" fill="${C.steel}"/>` + T(282, 130, 'TURBINĂ', { s: 19, c: turboBad ? C.red : turboLab ? BL : C.w, a: 'middle', ls: .5 });
+    if (turboLab) s += tag(282, 92, 'LA LABORATOR', BL, 'middle', 16, cl(pt / .3));
+    // exhaust + DPF
+    s += pipe('M 770 292 L 808 292', C.cyD, 18);
+    s += `<rect x="806" y="250" width="96" height="84" rx="14" fill="${C.body}" stroke="${melt ? (ix >= 4 ? C.yel : C.red) : C.cy}" stroke-width="4"/>` + T(854, 240, 'DPF', { s: 20, c: melt ? (ix >= 4 ? C.yel : C.red) : C.w, a: 'middle' });
+    if (!melt) { for (let i = 0; i < 6; i++) s += `<line x1="${820 + i * 13.5}" y1="262" x2="${820 + i * 13.5}" y2="322" stroke="${C.steel}" stroke-width="4"/>`; }
+    else { const m = mode === 'dpf' ? eo(pt / 1.2) : 1, gl = .5 + .5 * Math.sin(tl * 9);
+      for (let i = 0; i < 6; i++) { const x = 820 + i * 13.5, mid = i > 0 && i < 5; s += `<path d="M ${x} 262 Q ${f(x + (mid ? 9 * m * Math.sin(i * 2.3) : 0))} ${f(292 + (mid ? 10 * m : 0))} ${f(x + (mid ? 5 * m * Math.cos(i * 1.7) : 0))} 322" fill="none" stroke="${C.steel}" stroke-width="4" opacity="${f2(mid ? 1 - .55 * m : 1)}"/>`; }
+      s += `<path d="M 834 280 Q 854 ${f(268 - 4 * m)} 876 284 Q ${f(884 + 4 * m)} 304 868 ${f(314 + 6 * m)} Q 852 ${f(324 + 6 * m)} 838 312 Q 826 298 834 280 Z" fill="${ix >= 4 ? C.org : C.red}" opacity="${f2(m * (ix >= 4 ? .75 : .7 + .25 * gl))}"/>`;
+      s += tag(904, 358, ix >= 4 ? 'SE ÎNLOCUIEȘTE' : 'MONOLIT TOPIT', ix >= 4 ? C.yel : C.red, 'end', 15, cl(pt / .3) * (mode === 'dpf' || ix >= 4 ? 1 : 0) + (ix >= 4 ? 1 : 0)); }
+    // air on its way to the engine
+    const AIR = [[146, 188], [240, 188], [282, 188], [282, 288], [474, 288], [560, 288]];
+    for (let i = 0; i < 7; i++) { const [x, y] = along(AIR, (tl * .32 + i / 7) % 1); s += `<circle cx="${f(x)}" cy="${f(y)}" r="5" fill="${C.cy}" opacity=".85"/>`; }
+    // oil in the intake: a pool along the pipe and in the manifold, drops carried by the air
+    if (oilOn) { const g = mode === 'oil' ? eo(pt / 1.4) : 1;
+      s += `<path d="M 288 293 L ${f(288 + 186 * g)} 293" stroke="${C.oil}" stroke-width="7" stroke-linecap="round"/><rect x="478" y="${f(314 - 26 * g)}" width="80" height="${f(26 * g)}" rx="4" fill="${C.oil}" opacity=".9"/>`;
+      for (let i = 0; i < 5; i++) { const [x, y] = along([[282, 236], [282, 288], [474, 288], [540, 288]], (tl * .45 + i / 5) % 1); s += drop(x, y + 2, 5, C.oil, g); }
+      s += `<path d="M 262 222 Q 282 236 304 222" fill="none" stroke="${C.oil}" stroke-width="6" stroke-linecap="round" opacity="${f2(g)}"/>`;
+      s += tag(356, 324, 'FOARTE MULT ULEI', C.oil, 'middle', 17, cl((pt - (mode === 'oil' ? .5 : 0)) / .3)); }
+    if (clean) { const k = mode === 'clean' ? cl(pt / .5) : 1; s += tag(366, 324, 'CURĂȚATĂ', C.grn, 'middle', 17, k);
+      if (mode === 'clean') for (let i = 0; i < 3; i++) { const q = (pt * .6 + i / 3) % 1; s += spark(lerp(290, 540, q), 288, tl * 6 + i, C.grn, 5, 12); } }
+    // new separator at work: the oil falls back into the engine, clean gas goes through the hose to the intake
+    if (cover) { for (let i = 0; i < 3; i++) { const q = (tl * .8 + i / 3) % 1; s += drop(706 + i * 18, lerp(156, 200, q), 4, C.oil, 1 - q); }
+      for (let i = 0; i < 6; i++) { const [x, y] = along(HOSE, (tl * .25 + i / 6) % 1); s += `<circle cx="${f(x)}" cy="${f(y)}" r="4" fill="${C.grn}" opacity=".9"/>`; }
+      if (pt > .7) s += tag(725, 86, 'NOI', C.grn, 'middle', 16, cl((pt - .7) / .25)); }
+    const L = Object.assign({ ok: ['TRASEUL AERULUI SPRE MOTOR', C.cy], turbo: ['PROBLEMĂ PE PARTEA DE TURBINĂ', C.red], oil: ['PE ADMISIE: FOARTE MULT ULEI', C.red], dpf: ['DPF: MONOLITUL CERAMIC ESTE TOPIT', C.red],
+      lab: ['TURBINA: LA LABORATOR, PENTRU VERIFICĂRI', BL], clean: ['ADMISIA: CURĂȚARE PROFESIONALĂ', C.grn], cover: ['CAPAC CULBUTORI + FILTRU EPURATOR: SE ÎNLOCUIESC', C.grn] }, P.labels || {})[mode];
+    if (L && L[0]) s += tag(400, H - 19, L[0], L[1], 'middle', 18, cl(pt / .25));
+    return s;
+  }
+
+  // ---------- variable-geometry turbo + boost gauge: "eroare tip underboost" and "geometrie blocată" (Nissan Juke 1.5 dCi, 01.01.2027) ----------
+  // left: the vane ring around the turbine wheel, moved by the actuator rod; right: boost pressure, requested by the ECU (yellow mark) vs real (needle).
+  // modes (4th element of a step, or P.modes): 'ok' the vanes move, the real pressure follows the requested one · 'under' the real pressure stays below the requested one
+  // · 'stuck' the vanes are blocked by deposits, the rod can't move them, the pressure stays low · 'fixed' cleaned / reconditioned, green. P.labels changes the tag.
+  // P.bi (Volvo XC60 2.4 biturbo, 01.01.2027): the left side is a two-stage assembly (small + large turbo) instead of the vane ring; modes 'ok' | 'under' | 'fixed'.
+  function vntBoost(tl, ph, pt, P) {
+    const mode = typeof ph === 'string' ? ph : (P.modes || ['ok', 'under', 'stuck', 'fixed'])[ph] || 'ok';
+    const H = P.h || 400, f2 = x => (+x).toFixed(2), cx = 236, cy = 192, stuck = mode === 'stuck', low = mode === 'under' || stuck, ok = mode === 'ok' || mode === 'fixed';
+    const pulse = .55 + .45 * Math.sin(tl * 7), vcol = stuck ? C.red : mode === 'fixed' ? C.grn : C.cy;
+    let s = '';
+    if (P.bi) { // two-stage assembly: a small and a large turbo in series (no vane ring)
+      const col = low ? C.red : mode === 'fixed' ? C.grn : C.cy, wheel = (x, y, r, sp) => { let g = `<circle cx="${x}" cy="${y}" r="${r}" fill="${C.body}" stroke="${col}" stroke-width="5" opacity="${f2(low ? .65 + .35 * pulse : 1)}"/>`;
+        for (let j = 0; j < 8; j++) { const a = tl * sp + j * Math.PI / 4, [x1, y1] = P2(x, y, r * .16, a), [x2, y2] = P2(x, y, r * .8, a + .7), [qx, qy] = P2(x, y, r * .55, a + .1); g += `<path d="M ${f(x1)} ${f(y1)} Q ${f(qx)} ${f(qy)} ${f(x2)} ${f(y2)}" fill="none" stroke="${C.steel}" stroke-width="6" stroke-linecap="round"/>`; }
+        return g + `<circle cx="${x}" cy="${y}" r="${f(r * .15)}" fill="${C.steel}"/>`; };
+      s += `<path d="M 40 250 L 100 250 M 250 210 C 290 190 300 170 318 150 M 392 110 L 450 110" fill="none" stroke="${C.cyD}" stroke-width="20" stroke-linecap="round"/><path d="M 40 250 L 100 250 M 250 210 C 290 190 300 170 318 150 M 392 110 L 450 110" fill="none" stroke="${C.bg}" stroke-width="12" stroke-linecap="round"/>`;
+      s += wheel(170, 236, 96, low ? 1.6 : 4) + wheel(354, 118, 60, low ? 2.4 : 7);
+      for (let i = 0; i < 6; i++) { const q = (tl * (low ? .3 : .7) + i / 6) % 1, x = lerp(40, 450, q), y = q < .15 ? 250 : q < .55 ? lerp(250, 236, (q - .15) / .4) : q < .8 ? lerp(210, 130, (q - .55) / .25) : 110; s += `<circle cx="${f(x)}" cy="${f(y)}" r="5" fill="${C.cy}" opacity=".85"/>`; }
+      s += T(170, 364, 'TURBINA MARE', { s: 17, c: low ? C.red : C.w, a: 'middle', ls: .5 }) + T(354, 44, 'TURBINA MICĂ', { s: 17, c: low ? C.red : C.w, a: 'middle', ls: .5 }) + T(40, 34, 'ANSAMBLU BITURBO', { s: 19, c: low ? C.red : mode === 'fixed' ? C.grn : C.w, ls: .5 });
+      if (mode === 'fixed' && pt > .5) s += tag(354, 212, 'RECONDIȚIONAT', C.grn, 'middle', 18, cl((pt - .5) / .3));
+    } else {
+    // turbine housing, vane ring, wheel
+    s += `<circle cx="${cx}" cy="${cy}" r="152" fill="${C.body}" stroke="${C.cyD}" stroke-width="5"/><circle cx="${cx}" cy="${cy}" r="66" fill="${C.bg}" stroke="${C.cyD}" stroke-width="3"/>`;
+    const va = stuck ? 64 + 1.2 * Math.sin(tl * 30) * (pt < 1.6 ? 1 : .4) : 44 + 20 * Math.sin(tl * 1.9);   // vane angle (deg) against the radius
+    for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5, [px, py] = P2(cx, cy, 108, a), d = a * 180 / Math.PI + va;
+      s += `<g transform="translate(${f(px)} ${f(py)}) rotate(${f(d)})"><rect x="-30" y="-7" width="60" height="14" rx="7" fill="${stuck ? '#5A2A2A' : C.steelD}" stroke="${vcol}" stroke-width="3"/></g><circle cx="${f(px)}" cy="${f(py)}" r="5" fill="${vcol}"/>`;
+      if (stuck) { const k = eo(pt / .8); s += `<circle cx="${f(px + 9 * Math.cos(a + 1))}" cy="${f(py + 9 * Math.sin(a + 1))}" r="${f(9 * k + 2 * rnd(i))}" fill="#15110E" stroke="#3A2C20" stroke-width="2" opacity="${f2(.9 * k)}"/><circle cx="${f(px - 12 * Math.cos(a - .6))}" cy="${f(py - 12 * Math.sin(a - .6))}" r="${f(6 * k)}" fill="#15110E" opacity="${f2(.85 * k)}"/>`; } }
+    const w = tl * (low ? 2.2 : 7);
+    for (let j = 0; j < 9; j++) { const a = w + j * 2 * Math.PI / 9, [x1, y1] = P2(cx, cy, 12, a), [x2, y2] = P2(cx, cy, 58, a + .7), [qx, qy] = P2(cx, cy, 40, a + .1); s += `<path d="M ${f(x1)} ${f(y1)} Q ${f(qx)} ${f(qy)} ${f(x2)} ${f(y2)}" fill="none" stroke="${C.steel}" stroke-width="6" stroke-linecap="round"/>`; }
+    s += `<circle cx="${cx}" cy="${cy}" r="13" fill="${C.steel}"/>`;
+    // exhaust gas through the vanes onto the wheel
+    for (let i = 0; i < 8; i++) { const q = (tl * (low ? .35 : .8) + i / 8) % 1, a = i * Math.PI / 4 + q * 1.6, [x, y] = P2(cx, cy, lerp(146, 70, q), a); s += `<circle cx="${f(x)}" cy="${f(y)}" r="5" fill="${C.org}" opacity="${f2(.9 * (1 - q * .5))}"/>`; }
+    // actuator rod
+    const rx = stuck ? 2 * Math.sin(tl * 30) : 12 * Math.sin(tl * 1.9);
+    s += `<line x1="${f(70 + rx)}" y1="356" x2="${f(148 + rx * .6)}" y2="296" stroke="${vcol}" stroke-width="7" stroke-linecap="round"/><rect x="${f(22 + rx)}" y="338" width="62" height="34" rx="10" fill="${C.body2}" stroke="${vcol}" stroke-width="4"/>`;
+    s += T(120, 392, 'ACȚIONARE', { s: 16, c: C.w, ls: .5 }) + T(cx, 26, 'GEOMETRIA VARIABILĂ', { s: 19, c: stuck ? C.red : C.w, a: 'middle', ls: .5 });
+    if (stuck && pt > .5) s += xmark(cx, cy, 26, C.red, 10);
+    }
+    // boost gauge: requested vs real
+    const gx = 668, gy = 250, R = 150, tgt = .74, real = low ? .36 + .015 * Math.sin(tl * 6) : tgt + .02 * Math.sin(tl * 3);
+    const nd = mode === 'under' ? lerp(tgt, real, eo(pt / .9)) : real;
+    const arc = (a0, a1, r, col, sw, op = 1) => { const [x0, y0] = P2(gx, gy, r, Math.PI + a0 * Math.PI), [x1, y1] = P2(gx, gy, r, Math.PI + a1 * Math.PI); return `<path d="M ${f(x0)} ${f(y0)} A ${r} ${r} 0 0 1 ${f(x1)} ${f(y1)}" fill="none" stroke="${col}" stroke-width="${sw}" opacity="${op}"/>`; };
+    s += arc(0, 1, R, 'rgba(255,255,255,.1)', 26);
+    s += low ? arc(0, nd, R, C.red, 22) + arc(nd, tgt, R, C.red, 22, f2(.25 + .25 * pulse)) : arc(0, nd, R, C.grn, 22);
+    for (let i = 0; i <= 10; i++) { const a = Math.PI + i / 10 * Math.PI, [x0, y0] = P2(gx, gy, R - 18, a), [x1, y1] = P2(gx, gy, R - (i % 5 ? 30 : 40), a); s += `<line x1="${f(x0)}" y1="${f(y0)}" x2="${f(x1)}" y2="${f(y1)}" stroke="${C.w}" stroke-width="${i % 5 ? 3 : 5}" opacity=".7"/>`; }
+    { const a = Math.PI + tgt * Math.PI, [tx, ty] = P2(gx, gy, R + 20, a), [b1x, b1y] = P2(gx, gy, R + 44, a - .09), [b2x, b2y] = P2(gx, gy, R + 44, a + .09);
+      s += `<path d="M ${f(tx)} ${f(ty)} L ${f(b1x)} ${f(b1y)} L ${f(b2x)} ${f(b2y)} Z" fill="${C.yel}"/>` + T(tx + 16, ty - 34, 'CERUTĂ', { s: 17, c: C.yel, a: 'middle', ls: .5 }); }
+    { const a = Math.PI + nd * Math.PI, [nx, ny] = P2(gx, gy, R - 34, a), [p1x, p1y] = P2(gx, gy, 13, a + Math.PI / 2), [p2x, p2y] = P2(gx, gy, 13, a - Math.PI / 2);
+      s += `<path d="M ${f(p1x)} ${f(p1y)} L ${f(nx)} ${f(ny)} L ${f(p2x)} ${f(p2y)} Z" fill="${low ? C.red : C.grn}"/><circle cx="${gx}" cy="${gy}" r="20" fill="#0B1F36" stroke="${C.w}" stroke-width="5"/>`;
+      const [lx, ly] = P2(gx, gy, R - 88, a - .42); s += T(lx, ly + 6, 'REALĂ', { s: 17, c: low ? C.red : C.grn, a: 'middle', ls: .5 }); }
+    s += T(gx, gy + 52, 'PRESIUNE TURBO', { s: 19, c: C.w, a: 'middle', ls: .5 });
+    if (low) s += tag(gx, 46, 'UNDERBOOST', C.red, 'middle', 22, mode === 'under' ? cl((pt - .5) / .3) : 1);
+    const L = Object.assign({ ok: ['TURBINĂ CU GEOMETRIE VARIABILĂ', C.cy], under: ['UNDERBOOST: PRESIUNE REALĂ SUB CEA CERUTĂ', C.red], stuck: ['GEOMETRIE BLOCATĂ: PALETELE NU SE MAI MIȘCĂ', C.red],
+      fixed: ['GEOMETRIE CURĂȚATĂ: PRESIUNE CORECTĂ', C.grn] }, P.bi ? { ok: ['ANSAMBLU BITURBO: DOUĂ TURBINE ÎN SERIE', C.cy], under: ['UNDERBOOST PE ANSAMBLUL BITURBO', C.red], fixed: ['ANSAMBLUL BITURBO: RECONDIȚIONAT', C.grn] } : {}, P.labels || {})[mode];
+    if (L && L[0]) s += tag(520, H - 19, L[0], L[1], 'middle', 18, cl(pt / .25));
+    return s;
+  }
+
+  return { headCoolant, oilIntake, vntBoost, valvetrain, turboLube, symptomMap, oilJets, cylScope, chainKit, shelfFill, dpfRecon, coreMaterial, dpfCoating, vagEgrDpf, waterCooler, photoId, popsBangs, madeInRo, commonRail, injectorParts, combustionTest, timingKit, intakeFlow, vacuumCapsule, causeEffect, _gauge, dpfBackpressure, euro7Kit, euro7Line, valueVsLabor, injectorSet, turboBlowby, turboPlay, turboOil, injectorSpray, chainSkip, wastegate, pistonSeize, systemMap, oilPaths, railPressure, engineSwap, camTiming, coolingHybrid, oilFilter, camWear, route, sensorFeedback, fuelFilterFlow, pressureLag, tankCondens, liveData, injectorReturn, supplyChain, controlLoop, scopeTrace, wearCurve, dpfFlow, regenModes, postInject, egrLoop, filingsSpread, pumpLube, decanterFilter };
 })();
