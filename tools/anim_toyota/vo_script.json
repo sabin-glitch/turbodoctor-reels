@@ -1,0 +1,14 @@
+[
+ {"text": "Toată lumea spune că viitorul este electric. Noi spunem că este electrificat.", "gap": 0.3, "tags": "[serious] [matter of fact] [conversational tone]"},
+ {"text": "Hai să vedem ce crede Toyota, gigantul industriei auto, și de ce nu pariază totul pe mașina {full|ful} electrică.", "gap": 0.5},
+ {"text": "Akio Toyoda, nepotul fondatorului, a spus-o direct: electricele nu vor trece de {30%|treizeci la sută} din piață. Dușmanul este carbonul, nu motorul.", "gap": 0.55},
+ {"text": "Argumentul lor se numește regula {1:6:90.|unu, șase, nouăzeci.}", "gap": 0.55},
+ {"text": "Cu materiile prime din bateria unei singure electrice, faci baterii pentru {6|șase} hibride {plug-in|plag-in} sau pentru {90|nouăzeci} de hibride.", "gap": 0.35},
+ {"text": "De aceea, Toyota dezvoltă motoare noi pe benzină, {1.5|unu cinci} și {2.0,|doi zero,} gândite din start pentru hibrid.", "gap": 0.6},
+ {"text": "Patru cilindri, cu sau fără turbo, mai mici și mai joase. Iar noul sistem hibrid promite un consum mai bun cu {15%.|cincisprezece la sută.}", "gap": 0.4},
+ {"text": "Acum, banii. Aceeași marcă, aceeași clasă: hibridul pleacă de la {33.000|treizeci și trei de mii} de euro, electrica, de la {38.500.|treizeci și opt de mii cinci sute.}", "gap": 0.7},
+ {"text": "La suta de kilometri, hibridul costă cam {42|patruzeci și doi} de lei. Electrica: {21|douăzeci și unu} dacă încarci acasă, {35|treizeci și cinci} la stația rapidă.", "gap": 0.5},
+ {"text": "Diferența de preț o scoți în vreo {10|zece} ani. Și doar dacă ai unde să încarci acasă.", "gap": 0.5},
+ {"text": "De asta merge Toyota pe hibrid: costă mai puțin, nu depinde de priză și are o baterie de {70|șaptezeci} de ori mai mică.", "gap": 0.6},
+ {"text": "Electrica are locul ei. Dar viitorul nu este doar electric. Este electrificat.", "gap": 0.6}
+]
